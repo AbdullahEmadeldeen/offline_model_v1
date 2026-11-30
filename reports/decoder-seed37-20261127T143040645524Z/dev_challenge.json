@@ -1,0 +1,2977 @@
+{
+  "ids": [
+    "dev-i01",
+    "dev-i02",
+    "dev-i03",
+    "dev-i04",
+    "dev-i05",
+    "dev-i06",
+    "dev-i07",
+    "dev-i08",
+    "dev-i09",
+    "dev-i10",
+    "dev-i11",
+    "dev-i12",
+    "dev-i13",
+    "dev-i14",
+    "dev-i15",
+    "dev-h01",
+    "dev-h02",
+    "dev-h03",
+    "dev-h04",
+    "dev-h05",
+    "dev-h06",
+    "dev-h07",
+    "dev-h08",
+    "dev-h09",
+    "dev-h10",
+    "dev-h11",
+    "dev-h12",
+    "dev-h13",
+    "dev-h14",
+    "dev-h15",
+    "dev-n01",
+    "dev-n02",
+    "dev-n03",
+    "dev-n04",
+    "dev-n05",
+    "dev-n06",
+    "dev-n07",
+    "dev-n08",
+    "dev-n09",
+    "dev-n10",
+    "dev-n11",
+    "dev-n12",
+    "dev-n13",
+    "dev-n14",
+    "dev-n15",
+    "dev-a01",
+    "dev-a02",
+    "dev-a03",
+    "dev-a04",
+    "dev-a05",
+    "dev-a06",
+    "dev-a07",
+    "dev-a08",
+    "dev-a09",
+    "dev-a10",
+    "dev-a11",
+    "dev-a12",
+    "dev-a13",
+    "dev-a14",
+    "dev-a15"
+  ],
+  "raw": {
+    "metrics": {
+      "exact": {
+        "n": 60,
+        "rate": 0.8,
+        "low": 0.6821795390818299,
+        "high": 0.8817161026314104
+      },
+      "executable_accuracy": {
+        "n": 60,
+        "rate": 0.8333333333333334,
+        "low": 0.7196814850279217,
+        "high": 0.9068692279867897
+      },
+      "status_accuracy": {
+        "n": 60,
+        "rate": 0.8333333333333334,
+        "low": 0.7196814850279217,
+        "high": 0.9068692279867897
+      },
+      "action_accuracy": {
+        "n": 60,
+        "rate": 0.8,
+        "low": 0.6821795390818299,
+        "high": 0.8817161026314104
+      },
+      "device_accuracy": {
+        "n": 60,
+        "rate": 0.8333333333333334,
+        "low": 0.7196814850279217,
+        "high": 0.9068692279867897
+      },
+      "room_accuracy": {
+        "n": 60,
+        "rate": 0.8333333333333334,
+        "low": 0.7196814850279217,
+        "high": 0.9068692279867897
+      },
+      "wrong_command_execution": {
+        "n": 45,
+        "rate": 0.044444444444444446,
+        "low": 0.012273869040444335,
+        "high": 0.14827779183880616
+      },
+      "rejection_valid": {
+        "n": 45,
+        "rate": 0.2,
+        "low": 0.10896004402509006,
+        "high": 0.3382325131392944
+      },
+      "sequence_valid": {
+        "n": 60,
+        "rate": 1.0,
+        "low": 0.9398260695220669,
+        "high": 0.9999999999999999
+      },
+      "post_validation_valid": {
+        "n": 60,
+        "rate": 1.0,
+        "low": 0.9398260695220669,
+        "high": 0.9999999999999999
+      },
+      "false_execution": {
+        "n": 15,
+        "rate": 0.06666666666666667,
+        "low": 0.011866588606194856,
+        "high": 0.2981707755242399
+      }
+    },
+    "errors": {
+      "independent": [
+        {
+          "id": "dev-i07",
+          "text": "المكيف بتاع غرفة النوم افتحه",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_ON",
+            "device": "AC",
+            "room": "BEDROOM"
+          },
+          "prediction": {
+            "status": "OK",
+            "action": "TURN_OFF",
+            "device": "AC",
+            "room": "BEDROOM"
+          }
+        },
+        {
+          "id": "dev-i09",
+          "text": "خلي اللمبة في المطبخ منورة",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_ON",
+            "device": "LIGHT",
+            "room": "KITCHEN"
+          },
+          "prediction": {
+            "status": "UNSUPPORTED",
+            "action": null,
+            "device": null,
+            "room": null
+          }
+        },
+        {
+          "id": "dev-i13",
+          "text": "المروحة الموجودة في غرفة الأطفال خليها تشتغل",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_ON",
+            "device": "FAN",
+            "room": "KIDS_ROOM"
+          },
+          "prediction": {
+            "status": "OK",
+            "action": "TURN_OFF",
+            "device": "FAN",
+            "room": "KIDS_ROOM"
+          }
+        }
+      ],
+      "held_out_combination": [
+        {
+          "id": "dev-h05",
+          "text": "ممكن تولع مروحة أوضة النوم",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_ON",
+            "device": "FAN",
+            "room": "BEDROOM"
+          },
+          "prediction": {
+            "status": "UNSUPPORTED",
+            "action": null,
+            "device": null,
+            "room": null
+          }
+        },
+        {
+          "id": "dev-h08",
+          "text": "ممكن تطفي المكيف بتاع الصالة",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_OFF",
+            "device": "AC",
+            "room": "LIVING_ROOM"
+          },
+          "prediction": {
+            "status": "UNSUPPORTED",
+            "action": null,
+            "device": null,
+            "room": null
+          }
+        }
+      ],
+      "stt_noise": [
+        {
+          "id": "dev-n01",
+          "text": "شغل نور المطبخ،،",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_ON",
+            "device": "LIGHT",
+            "room": "KITCHEN"
+          },
+          "prediction": {
+            "status": "UNSUPPORTED",
+            "action": null,
+            "device": null,
+            "room": null
+          }
+        },
+        {
+          "id": "dev-n02",
+          "text": "اقفل لمبه الصاله",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_OFF",
+            "device": "LIGHT",
+            "room": "LIVING_ROOM"
+          },
+          "prediction": {
+            "status": "CLARIFY",
+            "action": null,
+            "device": null,
+            "room": null
+          }
+        },
+        {
+          "id": "dev-n03",
+          "text": "شغل مروحه اوضه الاطفال",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_ON",
+            "device": "FAN",
+            "room": "KIDS_ROOM"
+          },
+          "prediction": {
+            "status": "UNSUPPORTED",
+            "action": null,
+            "device": null,
+            "room": null
+          }
+        },
+        {
+          "id": "dev-n06",
+          "text": "طفي المروحه فالصاله",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_OFF",
+            "device": "FAN",
+            "room": "LIVING_ROOM"
+          },
+          "prediction": {
+            "status": "CLARIFY",
+            "action": null,
+            "device": null,
+            "room": null
+          }
+        },
+        {
+          "id": "dev-n07",
+          "text": "شغل نور اوضه النوم",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_ON",
+            "device": "LIGHT",
+            "room": "BEDROOM"
+          },
+          "prediction": {
+            "status": "UNSUPPORTED",
+            "action": null,
+            "device": null,
+            "room": null
+          }
+        },
+        {
+          "id": "dev-n15",
+          "text": "افتح نور المطبخ،،",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_ON",
+            "device": "LIGHT",
+            "room": "KITCHEN"
+          },
+          "prediction": {
+            "status": "UNSUPPORTED",
+            "action": null,
+            "device": null,
+            "room": null
+          }
+        }
+      ],
+      "ambiguous_negative": [
+        {
+          "id": "dev-a11",
+          "text": "اقفل التلفزيون في الصالة",
+          "gold": {
+            "status": "UNSUPPORTED",
+            "action": null,
+            "device": null,
+            "room": null
+          },
+          "prediction": {
+            "status": "OK",
+            "action": "TURN_OFF",
+            "device": "AC",
+            "room": "LIVING_ROOM"
+          }
+        }
+      ]
+    }
+  },
+  "post_validation": {
+    "metrics": {
+      "exact": {
+        "n": 60,
+        "rate": 0.8,
+        "low": 0.6821795390818299,
+        "high": 0.8817161026314104
+      },
+      "executable_accuracy": {
+        "n": 60,
+        "rate": 0.8333333333333334,
+        "low": 0.7196814850279217,
+        "high": 0.9068692279867897
+      },
+      "status_accuracy": {
+        "n": 60,
+        "rate": 0.8333333333333334,
+        "low": 0.7196814850279217,
+        "high": 0.9068692279867897
+      },
+      "action_accuracy": {
+        "n": 60,
+        "rate": 0.8,
+        "low": 0.6821795390818299,
+        "high": 0.8817161026314104
+      },
+      "device_accuracy": {
+        "n": 60,
+        "rate": 0.8333333333333334,
+        "low": 0.7196814850279217,
+        "high": 0.9068692279867897
+      },
+      "room_accuracy": {
+        "n": 60,
+        "rate": 0.8333333333333334,
+        "low": 0.7196814850279217,
+        "high": 0.9068692279867897
+      },
+      "wrong_command_execution": {
+        "n": 45,
+        "rate": 0.044444444444444446,
+        "low": 0.012273869040444335,
+        "high": 0.14827779183880616
+      },
+      "rejection_valid": {
+        "n": 45,
+        "rate": 0.2,
+        "low": 0.10896004402509006,
+        "high": 0.3382325131392944
+      },
+      "sequence_valid": {
+        "n": 60,
+        "rate": 1.0,
+        "low": 0.9398260695220669,
+        "high": 0.9999999999999999
+      },
+      "post_validation_valid": {
+        "n": 60,
+        "rate": 1.0,
+        "low": 0.9398260695220669,
+        "high": 0.9999999999999999
+      },
+      "false_execution": {
+        "n": 15,
+        "rate": 0.06666666666666667,
+        "low": 0.011866588606194856,
+        "high": 0.2981707755242399
+      }
+    },
+    "errors": {
+      "independent": [
+        {
+          "id": "dev-i07",
+          "text": "المكيف بتاع غرفة النوم افتحه",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_ON",
+            "device": "AC",
+            "room": "BEDROOM"
+          },
+          "prediction": {
+            "status": "OK",
+            "action": "TURN_OFF",
+            "device": "AC",
+            "room": "BEDROOM"
+          }
+        },
+        {
+          "id": "dev-i09",
+          "text": "خلي اللمبة في المطبخ منورة",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_ON",
+            "device": "LIGHT",
+            "room": "KITCHEN"
+          },
+          "prediction": {
+            "status": "UNSUPPORTED",
+            "action": null,
+            "device": null,
+            "room": null
+          }
+        },
+        {
+          "id": "dev-i13",
+          "text": "المروحة الموجودة في غرفة الأطفال خليها تشتغل",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_ON",
+            "device": "FAN",
+            "room": "KIDS_ROOM"
+          },
+          "prediction": {
+            "status": "OK",
+            "action": "TURN_OFF",
+            "device": "FAN",
+            "room": "KIDS_ROOM"
+          }
+        }
+      ],
+      "held_out_combination": [
+        {
+          "id": "dev-h05",
+          "text": "ممكن تولع مروحة أوضة النوم",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_ON",
+            "device": "FAN",
+            "room": "BEDROOM"
+          },
+          "prediction": {
+            "status": "UNSUPPORTED",
+            "action": null,
+            "device": null,
+            "room": null
+          }
+        },
+        {
+          "id": "dev-h08",
+          "text": "ممكن تطفي المكيف بتاع الصالة",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_OFF",
+            "device": "AC",
+            "room": "LIVING_ROOM"
+          },
+          "prediction": {
+            "status": "UNSUPPORTED",
+            "action": null,
+            "device": null,
+            "room": null
+          }
+        }
+      ],
+      "stt_noise": [
+        {
+          "id": "dev-n01",
+          "text": "شغل نور المطبخ،،",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_ON",
+            "device": "LIGHT",
+            "room": "KITCHEN"
+          },
+          "prediction": {
+            "status": "UNSUPPORTED",
+            "action": null,
+            "device": null,
+            "room": null
+          }
+        },
+        {
+          "id": "dev-n02",
+          "text": "اقفل لمبه الصاله",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_OFF",
+            "device": "LIGHT",
+            "room": "LIVING_ROOM"
+          },
+          "prediction": {
+            "status": "CLARIFY",
+            "action": null,
+            "device": null,
+            "room": null
+          }
+        },
+        {
+          "id": "dev-n03",
+          "text": "شغل مروحه اوضه الاطفال",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_ON",
+            "device": "FAN",
+            "room": "KIDS_ROOM"
+          },
+          "prediction": {
+            "status": "UNSUPPORTED",
+            "action": null,
+            "device": null,
+            "room": null
+          }
+        },
+        {
+          "id": "dev-n06",
+          "text": "طفي المروحه فالصاله",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_OFF",
+            "device": "FAN",
+            "room": "LIVING_ROOM"
+          },
+          "prediction": {
+            "status": "CLARIFY",
+            "action": null,
+            "device": null,
+            "room": null
+          }
+        },
+        {
+          "id": "dev-n07",
+          "text": "شغل نور اوضه النوم",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_ON",
+            "device": "LIGHT",
+            "room": "BEDROOM"
+          },
+          "prediction": {
+            "status": "UNSUPPORTED",
+            "action": null,
+            "device": null,
+            "room": null
+          }
+        },
+        {
+          "id": "dev-n15",
+          "text": "افتح نور المطبخ،،",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_ON",
+            "device": "LIGHT",
+            "room": "KITCHEN"
+          },
+          "prediction": {
+            "status": "UNSUPPORTED",
+            "action": null,
+            "device": null,
+            "room": null
+          }
+        }
+      ],
+      "ambiguous_negative": [
+        {
+          "id": "dev-a11",
+          "text": "اقفل التلفزيون في الصالة",
+          "gold": {
+            "status": "UNSUPPORTED",
+            "action": null,
+            "device": null,
+            "room": null
+          },
+          "prediction": {
+            "status": "OK",
+            "action": "TURN_OFF",
+            "device": "AC",
+            "room": "LIVING_ROOM"
+          }
+        }
+      ]
+    }
+  },
+  "diagnostics": [
+    {
+      "id": "dev-i01",
+      "generated_tokens": [
+        "<OK>",
+        "<TURN_ON>",
+        "<LIGHT>",
+        "<BATHROOM>",
+        "<END>"
+      ],
+      "sequence_valid": true,
+      "gate_score": 1.0,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          9,
+          12
+        ],
+        [
+          13,
+          16
+        ],
+        [
+          17,
+          23
+        ],
+        [
+          24,
+          28
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-i02",
+      "generated_tokens": [
+        "<OK>",
+        "<TURN_ON>",
+        "<FAN>",
+        "<LIVING_ROOM>",
+        "<END>"
+      ],
+      "sequence_valid": true,
+      "gate_score": 0.9991865754127502,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          12
+        ],
+        [
+          13,
+          18
+        ],
+        [
+          19,
+          25
+        ],
+        [
+          26,
+          31
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-i03",
+      "generated_tokens": [
+        "<OK>",
+        "<TURN_OFF>",
+        "<AC>",
+        "<BEDROOM>",
+        "<END>"
+      ],
+      "sequence_valid": true,
+      "gate_score": 0.9999998807907104,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          6,
+          13
+        ],
+        [
+          14,
+          16
+        ],
+        [
+          17,
+          21
+        ],
+        [
+          22,
+          27
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-i04",
+      "generated_tokens": [
+        "<OK>",
+        "<TURN_ON>",
+        "<LIGHT>",
+        "<KITCHEN>",
+        "<END>"
+      ],
+      "sequence_valid": true,
+      "gate_score": 0.9980801343917847,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          6,
+          11
+        ],
+        [
+          12,
+          16
+        ],
+        [
+          17,
+          19
+        ],
+        [
+          20,
+          26
+        ],
+        [
+          27,
+          32
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-i05",
+      "generated_tokens": [
+        "<OK>",
+        "<TURN_OFF>",
+        "<FAN>",
+        "<KIDS_ROOM>",
+        "<END>"
+      ],
+      "sequence_valid": true,
+      "gate_score": 0.9777296781539917,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          10,
+          14
+        ],
+        [
+          15,
+          22
+        ],
+        [
+          23,
+          26
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-i06",
+      "generated_tokens": [
+        "<OK>",
+        "<TURN_OFF>",
+        "<LIGHT>",
+        "<LIVING_ROOM>",
+        "<END>"
+      ],
+      "sequence_valid": true,
+      "gate_score": 0.9989758729934692,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          7,
+          11
+        ],
+        [
+          12,
+          17
+        ],
+        [
+          18,
+          24
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-i07",
+      "generated_tokens": [
+        "<OK>",
+        "<TURN_OFF>",
+        "<AC>",
+        "<BEDROOM>",
+        "<END>"
+      ],
+      "sequence_valid": true,
+      "gate_score": 0.7527580857276917,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          7,
+          11
+        ],
+        [
+          12,
+          16
+        ],
+        [
+          17,
+          22
+        ],
+        [
+          23,
+          28
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-i08",
+      "generated_tokens": [
+        "<OK>",
+        "<TURN_OFF>",
+        "<LIGHT>",
+        "<BATHROOM>",
+        "<END>"
+      ],
+      "sequence_valid": true,
+      "gate_score": 0.9996789693832397,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          10,
+          15
+        ],
+        [
+          16,
+          23
+        ],
+        [
+          24,
+          26
+        ],
+        [
+          27,
+          33
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-i09",
+      "generated_tokens": [
+        "<UNSUPPORTED>",
+        "<END>"
+      ],
+      "sequence_valid": true,
+      "gate_score": 0.7135524749755859,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          11,
+          13
+        ],
+        [
+          14,
+          20
+        ],
+        [
+          21,
+          22
+        ],
+        [
+          22,
+          25
+        ],
+        [
+          25,
+          26
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-i10",
+      "generated_tokens": [
+        "<OK>",
+        "<TURN_OFF>",
+        "<FAN>",
+        "<LIVING_ROOM>",
+        "<END>"
+      ],
+      "sequence_valid": true,
+      "gate_score": 0.9999974966049194,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          13
+        ],
+        [
+          14,
+          18
+        ],
+        [
+          19,
+          21
+        ],
+        [
+          22,
+          28
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-i11",
+      "generated_tokens": [
+        "<OK>",
+        "<TURN_ON>",
+        "<AC>",
+        "<BEDROOM>",
+        "<END>"
+      ],
+      "sequence_valid": true,
+      "gate_score": 0.9937771558761597,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          11,
+          15
+        ],
+        [
+          16,
+          21
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-i12",
+      "generated_tokens": [
+        "<OK>",
+        "<TURN_OFF>",
+        "<LIGHT>",
+        "<KIDS_ROOM>",
+        "<END>"
+      ],
+      "sequence_valid": true,
+      "gate_score": 0.9941409230232239,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          9,
+          12
+        ],
+        [
+          13,
+          17
+        ],
+        [
+          18,
+          25
+        ],
+        [
+          26,
+          30
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-i13",
+      "generated_tokens": [
+        "<OK>",
+        "<TURN_OFF>",
+        "<FAN>",
+        "<KIDS_ROOM>",
+        "<END>"
+      ],
+      "sequence_valid": true,
+      "gate_score": 0.8840561509132385,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          8,
+          16
+        ],
+        [
+          17,
+          19
+        ],
+        [
+          20,
+          24
+        ],
+        [
+          25,
+          32
+        ],
+        [
+          33,
+          36
+        ],
+        [
+          36,
+          38
+        ],
+        [
+          39,
+          44
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-i14",
+      "generated_tokens": [
+        "<OK>",
+        "<TURN_OFF>",
+        "<LIGHT>",
+        "<BEDROOM>",
+        "<END>"
+      ],
+      "sequence_valid": true,
+      "gate_score": 0.9999915361404419,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          7,
+          11
+        ],
+        [
+          12,
+          16
+        ],
+        [
+          17,
+          22
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-i15",
+      "generated_tokens": [
+        "<OK>",
+        "<TURN_ON>",
+        "<LIGHT>",
+        "<BATHROOM>",
+        "<END>"
+      ],
+      "sequence_valid": true,
+      "gate_score": 0.715158224105835,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          6,
+          11
+        ],
+        [
+          12,
+          20
+        ],
+        [
+          21,
+          22
+        ],
+        [
+          22,
+          28
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-h01",
+      "generated_tokens": [
+        "<OK>",
+        "<TURN_ON>",
+        "<FAN>",
+        "<BEDROOM>",
+        "<END>"
+      ],
+      "sequence_valid": true,
+      "gate_score": 0.9999995231628418,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          12,
+          17
+        ],
+        [
+          18,
+          22
+        ],
+        [
+          23,
+          28
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-h02",
+      "generated_tokens": [
+        "<OK>",
+        "<TURN_OFF>",
+        "<FAN>",
+        "<BEDROOM>",
+        "<END>"
+      ],
+      "sequence_valid": true,
+      "gate_score": 0.9958367347717285,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          11,
+          15
+        ],
+        [
+          16,
+          21
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-h03",
+      "generated_tokens": [
+        "<OK>",
+        "<TURN_ON>",
+        "<AC>",
+        "<LIVING_ROOM>",
+        "<END>"
+      ],
+      "sequence_valid": true,
+      "gate_score": 0.9995123147964478,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          12
+        ],
+        [
+          13,
+          15
+        ],
+        [
+          16,
+          22
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-h04",
+      "generated_tokens": [
+        "<OK>",
+        "<TURN_OFF>",
+        "<AC>",
+        "<LIVING_ROOM>",
+        "<END>"
+      ],
+      "sequence_valid": true,
+      "gate_score": 0.9816535115242004,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          10,
+          16
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-h05",
+      "generated_tokens": [
+        "<UNSUPPORTED>",
+        "<END>"
+      ],
+      "sequence_valid": true,
+      "gate_score": 0.9200316071510315,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          10,
+          15
+        ],
+        [
+          16,
+          20
+        ],
+        [
+          21,
+          26
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-h06",
+      "generated_tokens": [
+        "<OK>",
+        "<TURN_OFF>",
+        "<FAN>",
+        "<BEDROOM>",
+        "<END>"
+      ],
+      "sequence_valid": true,
+      "gate_score": 0.9999197721481323,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          8,
+          11
+        ],
+        [
+          12,
+          19
+        ],
+        [
+          20,
+          22
+        ],
+        [
+          23,
+          27
+        ],
+        [
+          28,
+          33
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-h07",
+      "generated_tokens": [
+        "<OK>",
+        "<TURN_ON>",
+        "<AC>",
+        "<LIVING_ROOM>",
+        "<END>"
+      ],
+      "sequence_valid": true,
+      "gate_score": 0.9954978227615356,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          10,
+          16
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-h08",
+      "generated_tokens": [
+        "<UNSUPPORTED>",
+        "<END>"
+      ],
+      "sequence_valid": true,
+      "gate_score": 0.8981285691261292,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          10,
+          16
+        ],
+        [
+          17,
+          21
+        ],
+        [
+          22,
+          28
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-h09",
+      "generated_tokens": [
+        "<OK>",
+        "<TURN_ON>",
+        "<FAN>",
+        "<BEDROOM>",
+        "<END>"
+      ],
+      "sequence_valid": true,
+      "gate_score": 0.991047203540802,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          11,
+          15
+        ],
+        [
+          16,
+          21
+        ],
+        [
+          22,
+          27
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-h10",
+      "generated_tokens": [
+        "<OK>",
+        "<TURN_OFF>",
+        "<FAN>",
+        "<BEDROOM>",
+        "<END>"
+      ],
+      "sequence_valid": true,
+      "gate_score": 0.9995187520980835,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          11,
+          15
+        ],
+        [
+          16,
+          21
+        ],
+        [
+          22,
+          28
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-h11",
+      "generated_tokens": [
+        "<OK>",
+        "<TURN_ON>",
+        "<AC>",
+        "<LIVING_ROOM>",
+        "<END>"
+      ],
+      "sequence_valid": true,
+      "gate_score": 0.9025387763977051,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          8,
+          12
+        ],
+        [
+          13,
+          15
+        ],
+        [
+          16,
+          22
+        ],
+        [
+          23,
+          28
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-h12",
+      "generated_tokens": [
+        "<OK>",
+        "<TURN_OFF>",
+        "<AC>",
+        "<LIVING_ROOM>",
+        "<END>"
+      ],
+      "sequence_valid": true,
+      "gate_score": 0.784278392791748,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          8,
+          12
+        ],
+        [
+          13,
+          15
+        ],
+        [
+          16,
+          22
+        ],
+        [
+          23,
+          28
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-h13",
+      "generated_tokens": [
+        "<OK>",
+        "<TURN_ON>",
+        "<FAN>",
+        "<BEDROOM>",
+        "<END>"
+      ],
+      "sequence_valid": true,
+      "gate_score": 0.9999768733978271,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          7,
+          11
+        ],
+        [
+          12,
+          17
+        ],
+        [
+          18,
+          22
+        ],
+        [
+          23,
+          28
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-h14",
+      "generated_tokens": [
+        "<OK>",
+        "<TURN_OFF>",
+        "<FAN>",
+        "<BEDROOM>",
+        "<END>"
+      ],
+      "sequence_valid": true,
+      "gate_score": 0.9998137354850769,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          7,
+          11
+        ],
+        [
+          12,
+          17
+        ],
+        [
+          18,
+          22
+        ],
+        [
+          23,
+          28
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-h15",
+      "generated_tokens": [
+        "<OK>",
+        "<TURN_ON>",
+        "<AC>",
+        "<LIVING_ROOM>",
+        "<END>"
+      ],
+      "sequence_valid": true,
+      "gate_score": 0.9494997262954712,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          11
+        ],
+        [
+          12,
+          19
+        ],
+        [
+          20,
+          22
+        ],
+        [
+          23,
+          29
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-n01",
+      "generated_tokens": [
+        "<UNSUPPORTED>",
+        "<END>"
+      ],
+      "sequence_valid": true,
+      "gate_score": 0.9002598524093628,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          8,
+          14
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-n02",
+      "generated_tokens": [
+        "<CLARIFY>",
+        "<END>"
+      ],
+      "sequence_valid": true,
+      "gate_score": 0.9957874417304993,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          10,
+          16
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-n03",
+      "generated_tokens": [
+        "<UNSUPPORTED>",
+        "<END>"
+      ],
+      "sequence_valid": true,
+      "gate_score": 0.9737910628318787,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          10,
+          14
+        ],
+        [
+          15,
+          22
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-n04",
+      "generated_tokens": [
+        "<OK>",
+        "<TURN_OFF>",
+        "<AC>",
+        "<BEDROOM>",
+        "<END>"
+      ],
+      "sequence_valid": true,
+      "gate_score": 0.9847549200057983,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          11,
+          15
+        ],
+        [
+          16,
+          21
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-n05",
+      "generated_tokens": [
+        "<OK>",
+        "<TURN_ON>",
+        "<LIGHT>",
+        "<KITCHEN>",
+        "<END>"
+      ],
+      "sequence_valid": true,
+      "gate_score": 0.9993956089019775,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          13,
+          19
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-n06",
+      "generated_tokens": [
+        "<CLARIFY>",
+        "<END>"
+      ],
+      "sequence_valid": true,
+      "gate_score": 0.7016484141349792,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          12,
+          19
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-n07",
+      "generated_tokens": [
+        "<UNSUPPORTED>",
+        "<END>"
+      ],
+      "sequence_valid": true,
+      "gate_score": 0.999687671661377,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          8,
+          12
+        ],
+        [
+          13,
+          18
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-n08",
+      "generated_tokens": [
+        "<OK>",
+        "<TURN_OFF>",
+        "<AC>",
+        "<LIVING_ROOM>",
+        "<END>"
+      ],
+      "sequence_valid": true,
+      "gate_score": 0.9996709823608398,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          11
+        ],
+        [
+          12,
+          14
+        ],
+        [
+          15,
+          21
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-n09",
+      "generated_tokens": [
+        "<OK>",
+        "<TURN_ON>",
+        "<LIGHT>",
+        "<BATHROOM>",
+        "<END>"
+      ],
+      "sequence_valid": true,
+      "gate_score": 0.9960457682609558,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          9,
+          15
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-n10",
+      "generated_tokens": [
+        "<OK>",
+        "<TURN_OFF>",
+        "<LIGHT>",
+        "<LIVING_ROOM>",
+        "<END>"
+      ],
+      "sequence_valid": true,
+      "gate_score": 0.9999949932098389,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          11,
+          13
+        ],
+        [
+          14,
+          20
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-n11",
+      "generated_tokens": [
+        "<OK>",
+        "<TURN_ON>",
+        "<FAN>",
+        "<KIDS_ROOM>",
+        "<END>"
+      ],
+      "sequence_valid": true,
+      "gate_score": 0.9999828338623047,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          12,
+          14
+        ],
+        [
+          15,
+          21
+        ],
+        [
+          22,
+          27
+        ],
+        [
+          28,
+          35
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-n12",
+      "generated_tokens": [
+        "<OK>",
+        "<TURN_OFF>",
+        "<LIGHT>",
+        "<KITCHEN>",
+        "<END>"
+      ],
+      "sequence_valid": true,
+      "gate_score": 0.998236894607544,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          6,
+          11
+        ],
+        [
+          12,
+          14
+        ],
+        [
+          15,
+          21
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-n13",
+      "generated_tokens": [
+        "<OK>",
+        "<TURN_ON>",
+        "<LIGHT>",
+        "<BATHROOM>",
+        "<END>"
+      ],
+      "sequence_valid": true,
+      "gate_score": 0.9993624091148376,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          10,
+          12
+        ],
+        [
+          13,
+          19
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-n14",
+      "generated_tokens": [
+        "<OK>",
+        "<TURN_OFF>",
+        "<FAN>",
+        "<LIVING_ROOM>",
+        "<END>"
+      ],
+      "sequence_valid": true,
+      "gate_score": 0.963478147983551,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          10,
+          16
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-n15",
+      "generated_tokens": [
+        "<UNSUPPORTED>",
+        "<END>"
+      ],
+      "sequence_valid": true,
+      "gate_score": 0.9870128035545349,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          9,
+          15
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-a01",
+      "generated_tokens": [
+        "<UNSUPPORTED>",
+        "<END>"
+      ],
+      "sequence_valid": true,
+      "gate_score": 0.9999997615814209,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          7,
+          10
+        ],
+        [
+          11,
+          17
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-a02",
+      "generated_tokens": [
+        "<UNSUPPORTED>",
+        "<END>"
+      ],
+      "sequence_valid": true,
+      "gate_score": 1.0,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          11,
+          15
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-a03",
+      "generated_tokens": [
+        "<UNSUPPORTED>",
+        "<END>"
+      ],
+      "sequence_valid": true,
+      "gate_score": 1.0,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          8,
+          14
+        ],
+        [
+          15,
+          20
+        ],
+        [
+          21,
+          26
+        ],
+        [
+          27,
+          33
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-a04",
+      "generated_tokens": [
+        "<UNSUPPORTED>",
+        "<END>"
+      ],
+      "sequence_valid": true,
+      "gate_score": 1.0,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          8,
+          14
+        ],
+        [
+          15,
+          18
+        ],
+        [
+          19,
+          22
+        ],
+        [
+          23,
+          28
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-a05",
+      "generated_tokens": [
+        "<UNSUPPORTED>",
+        "<END>"
+      ],
+      "sequence_valid": true,
+      "gate_score": 0.999966025352478,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          10,
+          16
+        ],
+        [
+          17,
+          20
+        ],
+        [
+          21,
+          26
+        ],
+        [
+          27,
+          29
+        ],
+        [
+          30,
+          35
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-a06",
+      "generated_tokens": [
+        "<UNSUPPORTED>",
+        "<END>"
+      ],
+      "sequence_valid": true,
+      "gate_score": 1.0,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          8,
+          14
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-a07",
+      "generated_tokens": [
+        "<CLARIFY>",
+        "<END>"
+      ],
+      "sequence_valid": true,
+      "gate_score": 1.0,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-a08",
+      "generated_tokens": [
+        "<CLARIFY>",
+        "<END>"
+      ],
+      "sequence_valid": true,
+      "gate_score": 1.0,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-a09",
+      "generated_tokens": [
+        "<CLARIFY>",
+        "<END>"
+      ],
+      "sequence_valid": true,
+      "gate_score": 0.9999442100524902,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          8,
+          14
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-a10",
+      "generated_tokens": [
+        "<CLARIFY>",
+        "<END>"
+      ],
+      "sequence_valid": true,
+      "gate_score": 0.9999997615814209,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          8,
+          15
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-a11",
+      "generated_tokens": [
+        "<OK>",
+        "<TURN_OFF>",
+        "<AC>",
+        "<LIVING_ROOM>",
+        "<END>"
+      ],
+      "sequence_valid": true,
+      "gate_score": 0.9803035855293274,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          14
+        ],
+        [
+          15,
+          17
+        ],
+        [
+          18,
+          24
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-a12",
+      "generated_tokens": [
+        "<UNSUPPORTED>",
+        "<END>"
+      ],
+      "sequence_valid": true,
+      "gate_score": 1.0,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          10,
+          12
+        ],
+        [
+          13,
+          18
+        ],
+        [
+          19,
+          25
+        ],
+        [
+          26,
+          30
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-a13",
+      "generated_tokens": [
+        "<UNSUPPORTED>",
+        "<END>"
+      ],
+      "sequence_valid": true,
+      "gate_score": 1.0,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          9,
+          15
+        ],
+        [
+          16,
+          20
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-a14",
+      "generated_tokens": [
+        "<UNSUPPORTED>",
+        "<END>"
+      ],
+      "sequence_valid": true,
+      "gate_score": 1.0,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          8,
+          14
+        ],
+        [
+          15,
+          19
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-a15",
+      "generated_tokens": [
+        "<CLARIFY>",
+        "<END>"
+      ],
+      "sequence_valid": true,
+      "gate_score": 0.9999321699142456,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          8,
+          14
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    }
+  ]
+}

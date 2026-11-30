@@ -1,0 +1,151 @@
+﻿id,split,text,status,action,device,room,reason,installed
+46bd8d5291008da4,train,بعد اذنك افتح بسرعة اضاءة اللي في الصالة,OK,TURN_ON,LIGHT,LIVING_ROOM,,True
+49aea702f6bcf3d0,train,لو تكرمت اطفى لى إضاءه بتاعه أوضه النوم,OK,TURN_OFF,LIGHT,BEDROOM,,True
+51250d8a43f1e9a2,train,ممكن بلاش تقفل إضاءة بتاع المطبخ,UNSUPPORTED,,,,negation,False
+f7c980d82bddd63c,train,اسمع ممكن اقفل اضاءة البلكونة,UNSUPPORTED,,,,unknown,False
+87eb808c52559bc6,train,اقفل اللمبة صالة وكمان ولع اللمبة الصالة,UNSUPPORTED,,,,multiple,False
+531b73b624477fb8,train,النور بتاع اوضة الاطفال افتحه,OK,TURN_ON,LIGHT,KIDS_ROOM,,True
+558193afb87d5556,train,طفى كده اللمبة فى المطبخ,OK,TURN_OFF,LIGHT,KITCHEN,,True
+8dcb350657387797,train,يا مساعد اطفي اضاءة الموجود في الحمام,OK,TURN_OFF,LIGHT,BATHROOM,,True
+454057176856ff73,train,بص ماتولعش المروحه بتاع صاله,UNSUPPORTED,,,,negation,False
+b3b7f877fa9da8c5,train,تفتح اضاءه صاله وتقفل المكيف المطبخ,UNSUPPORTED,,,,multiple,False
+8a6f349e2f579ae9,train,ممكن ماتشغلش اضاءة بتاعة المطبخ,UNSUPPORTED,,,,negation,False
+feda538a30de62bb,train,ممكن طفي التكييف البلكونه,UNSUPPORTED,,,,unknown,False
+1ab8240b22bae5d5,train,يا ريت صالة طفي مروحة,OK,TURN_OFF,FAN,LIVING_ROOM,,True
+0d8a8edc5aebb983,train,ممكن المروحه صاله شغال؟,UNSUPPORTED,,,,question,False
+bf50d7cf7d11e4a3,train,اسمع اقفل المروحة جوه أوضة الأطفال,OK,TURN_OFF,FAN,KIDS_ROOM,,True
+4084f6600d75d916,train,ولع حالا مروحة في المطبخ,OK,TURN_ON,FAN,KITCHEN,,False
+1bac67e82261bec6,train,ممكن نور صالة شغال؟,UNSUPPORTED,,,,question,False
+fcaf4769affba86a,train,تطفي التكييف اوضة النوم كمان ساعة,UNSUPPORTED,,,,timing,False
+28aa8eab4f1dce71,train,بص من فضلك الحمام فيها مروحة شغل,OK,TURN_ON,FAN,BATHROOM,,False
+0dc84a75984bf24f,train,اسمع يا ريت اطفي تكييف بتاعة أوضة النوم كده,OK,TURN_OFF,AC,BEDROOM,,True
+035bab3e12153b7d,train,أوضه الأطفال فيها تكييف فعل,OK,TURN_ON,AC,KIDS_ROOM,,False
+2a820510a8703381,train,اقفل بسرعه تكييف بتاع المطبخ,OK,TURN_OFF,AC,KITCHEN,,False
+c530e59569a033c7,train,اسمع ممكن طفي المروحه بتاع المطبخ وفعل اضاءه بتاع اوضه الاطفال,UNSUPPORTED,,,,multiple,False
+4b4f8fac5a1fce8a,train,ما طفيش المروحه المطبخ,UNSUPPORTED,,,,negation,False
+9ff011b6207eef3c,train,يا مساعد فعّل التكييف جوا الحمام,OK,TURN_ON,AC,BATHROOM,,False
+342cf936d19ed614,train,اضاءه بتاع غرفه النوم اقفله,OK,TURN_OFF,LIGHT,BEDROOM,,True
+78afd20d6b454a71,train,التكييف الحمام اطفي لو سمحت,OK,TURN_OFF,AC,BATHROOM,,False
+8dc4bf5979da41ee,train,يا ريت فعل عندنا المكيف الحمام,OK,TURN_ON,AC,BATHROOM,,False
+c07588ce48d8bb9b,train,ممكن اطفي نور الصالة كل يوم,UNSUPPORTED,,,,timing,False
+cd9f2ade89b3baa5,train,نور غرفة النوم اقفلها,OK,TURN_OFF,LIGHT,BEDROOM,,True
+01c4e01ad3810f05,train,بص من فضلك اقفل بس مروحة بتاع أوضة الأطفال,OK,TURN_OFF,FAN,KIDS_ROOM,,True
+ab62c498b5a90223,train,ممكن اطفي النور بتاع غرفه النوم وفعّل المروحه بتاع الحمام,UNSUPPORTED,,,,multiple,False
+51ddb8f4208e75aa,train,افتح تكييف بتاع المطبخ,OK,TURN_ON,AC,KITCHEN,,False
+1d2da5f12b1770a1,train,اوضة الاطفال فيها المروحة اطفي,OK,TURN_OFF,FAN,KIDS_ROOM,,True
+5c52ffb96f1a8a53,train,اسمع افتح لمبة جوه الحمام,OK,TURN_ON,LIGHT,BATHROOM,,True
+b93462fd8bc552a0,train,هل مكيف أوضة النوم شغال؟,UNSUPPORTED,,,,question,False
+268491b001ec75f7,train,طفي التكييف البلكونة,UNSUPPORTED,,,,unknown,False
+65e9555a35ab6c4a,train,اطفي مروحة البلكونة,UNSUPPORTED,,,,unknown,False
+873262a47e08f024,train,من فضلك طفي إضاءه في الحمام بس,OK,TURN_OFF,LIGHT,BATHROOM,,True
+8692dd8db775f451,train,اقفل إضاءة الحمام بكرة,UNSUPPORTED,,,,timing,False
+321cb289aacd51d3,train,بص اطفي النور صالة لمدة ساعة,UNSUPPORTED,,,,timing,False
+acbf3e2643141dae,train,خلي تكييف فالحمام يقف,OK,TURN_OFF,AC,BATHROOM,,False
+cd26aca7c65bc9ee,train,ارفع درجة النور الحمام,UNSUPPORTED,,,,setting,False
+b17120fc0de9994f,train,ممكن تفعل اللمبة الحمام وتقفل اللمبة المطبخ,UNSUPPORTED,,,,multiple,False
+7dc8342f89c0102f,train,محتاج النور صالة تشتغل,OK,TURN_ON,LIGHT,LIVING_ROOM,,True
+d6eb0440ceccf1ea,train,عايز افتح الشباك في اوضة الاطفال,UNSUPPORTED,,,,unknown,False
+106b6e4e63f7ded6,train,افتح إضاءة في ناحية اوضة النوم,OK,TURN_ON,LIGHT,BEDROOM,,True
+fcb2deaa1a2bce5d,train,ممكن شغل التكييف الحمام واطفي اضاءه اوضه النوم,UNSUPPORTED,,,,multiple,False
+f94fbd95bd4f39c0,train,لو سمحت لمبة بتاعة الحمام طفي,OK,TURN_OFF,LIGHT,BATHROOM,,True
+286f2d4ca7abdb88,train,يا مساعد ممكن بلاش تقفل النور صالة,UNSUPPORTED,,,,negation,False
+baec7f66c0be9b64,val,من فضلك اقفل اضاءة ناحية الصالة,OK,TURN_OFF,LIGHT,LIVING_ROOM,,True
+d8943a0d617d701d,val,ممكن فعل إضاءة بتاعة أوضة النوم,OK,TURN_ON,LIGHT,BEDROOM,,True
+a3c4921a3c55d21a,val,فعل اللمبة في الغرفة,CLARIFY,,,,clarify,False
+b45fa1a281c3aea0,val,يا مساعد ممكن خلي التكييف أوضة الأطفال على ٢٤,UNSUPPORTED,,,,setting,False
+31c9e79bdecc29fd,val,يا مساعد ممكن اقفل التكييف الحمام وشغل اللمبة الحمام,UNSUPPORTED,,,,multiple,False
+c473c36ec73a3ed5,val,فعل حالا النور اللي في أوضة الأطفال,OK,TURN_ON,LIGHT,KIDS_ROOM,,True
+50b3f2f76bf0b321,val,ممكن ممكن اعرف اللمبة أوضة النوم شغال ولا لا؟,UNSUPPORTED,,,,question,False
+9be78bbbd8de504a,val,هو المكيف صالة شغال؟,UNSUPPORTED,,,,question,False
+a65d187e30b817e4,val,اقفل حالا نور بتاع المطبخ,OK,TURN_OFF,LIGHT,KITCHEN,,True
+615e51d19a32cc58,val,اقفل اللمبة بتاعة الحمام,OK,TURN_OFF,LIGHT,BATHROOM,,True
+ea4416471369bef1,val,ممكن ولع في أوضة الأطفال,CLARIFY,,,,clarify,False
+f2577771d5f18eba,val,لو سمحت اطفي المروحة في الصالة حالا,OK,TURN_OFF,FAN,LIVING_ROOM,,True
+dfa03456b171c17a,val,فعل حالا مروحة في غرفة النوم,OK,TURN_ON,FAN,BEDROOM,,True
+ac092554ea99e992,val,بعد اذنك اقفل المروحة ناحية أوضة الأطفال,OK,TURN_OFF,FAN,KIDS_ROOM,,True
+beee9370793a87ca,val,بص ممكن طفي التكييف الحمام لمدة ساعة,UNSUPPORTED,,,,timing,False
+a96c203ac4c2d927,val,ممكن فعّل نور الحمام الساعة خمسة,UNSUPPORTED,,,,timing,False
+c5167a478f826fb6,val,ممكن علي تكييف اوضة النوم شوية,UNSUPPORTED,,,,setting,False
+faf533aa432fac5c,val,بص فعل مروحة بتاعة المطبخ,OK,TURN_ON,FAN,KITCHEN,,False
+1dba993aacf31f0c,val,بص ممكن اطفي عندنا مروحة بتاعة الحمام,OK,TURN_OFF,FAN,BATHROOM,,False
+d798c8a72b3ca4de,val,شغل كده المكيف اللي في الصالة,OK,TURN_ON,AC,LIVING_ROOM,,True
+6356d18742e9dfd4,val,ممكن طفي التكييف في الأوضة,CLARIFY,,,,clarify,False
+792004fd459f02e1,val,اقفللي مكيف في غرفة النوم,OK,TURN_OFF,AC,BEDROOM,,True
+5447abb61a43376b,val,ممكن طفي التكييف ناحية غرفة الأطفال,OK,TURN_OFF,AC,KIDS_ROOM,,False
+85dfff00e2dc38ef,val,بعد اذنك تكييف اللي المطبخ فعل,OK,TURN_ON,AC,KITCHEN,,False
+39488e5612aa7566,val,ممكن افتح اللمبة غرفة النوم وطفي المروحة اوضة النوم,UNSUPPORTED,,,,multiple,False
+77a0b710620e4d49,val,ممكن اقفل المروحة اوضة النوم لمدة ساعة,UNSUPPORTED,,,,timing,False
+b5f0661894a69d78,val,اقفللي المكيف اللي في الحمام,OK,TURN_OFF,AC,BATHROOM,,False
+5310d8fc7d15039d,val,بص بعد اذنك اطفي مروحة بتاع الصالة,OK,TURN_OFF,FAN,LIVING_ROOM,,True
+653371eb61085607,val,اسمع لو تكرمت نور اللي الحمام ولع,OK,TURN_ON,LIGHT,BATHROOM,,True
+024527d244736e0c,val,أنا عايز تكييف بتاع غرفة الأطفال ينور,OK,TURN_ON,AC,KIDS_ROOM,,False
+76c5cf7f69f8a7dd,val,أنا عايز مروحة بتاع اوضة الاطفال تتفتح,OK,TURN_ON,FAN,KIDS_ROOM,,True
+3f3ac46a756449f2,val,ولع النور بتاعة اوضة الاطفال,OK,TURN_ON,LIGHT,KIDS_ROOM,,True
+f5760dc596b898fa,val,طفيلي مكيف بتاع المطبخ,OK,TURN_OFF,AC,KITCHEN,,False
+60c61ef420c94755,val,يا مساعد المكيف اللي في المطبخ شغال دلوقتي؟,UNSUPPORTED,,,,question,False
+2306563133753033,val,يا مساعد ممكن افتح المروحة المطبخ الساعة خمسة,UNSUPPORTED,,,,timing,False
+028925c53ce04c0a,val,بص ممكن اقفل نور في الأوضة,CLARIFY,,,,clarify,False
+b30c719801bf3c42,val,اطفي لمبة بتاعة المطبخ حالا,OK,TURN_OFF,LIGHT,KITCHEN,,True
+9fee070a237e18e8,val,ممكن فعل المروحة صالة وطفي مكيف صالة,UNSUPPORTED,,,,multiple,False
+23920fc4edae509f,val,لو سمحت اقفل المروحة بتاع اوضة الاطفال حالا,OK,TURN_OFF,FAN,KIDS_ROOM,,True
+a47903ca33cf9b75,val,ممكن ولع التكييف بتاعة أوضة الأطفال,OK,TURN_ON,AC,KIDS_ROOM,,False
+c5e31f971bb9b302,val,يا ريت طفي مروحة في اوضة النوم,OK,TURN_OFF,FAN,BEDROOM,,True
+643c3aa33f10057e,val,يا مساعد مش عايزك تفعل التكييف أوضة النوم,UNSUPPORTED,,,,negation,False
+baf016c96791c80e,val,ممكن طفي النور بتاعة صالة حالا,OK,TURN_OFF,LIGHT,LIVING_ROOM,,True
+cc74f3924aca1c5d,val,اسمع لو تكرمت طفي عندنا اضاءة الصالة,OK,TURN_OFF,LIGHT,LIVING_ROOM,,True
+52b72776d74986ae,val,ممكن خلي التكييف غرفة الأطفال على ٢٤,UNSUPPORTED,,,,setting,False
+7daef8eed31f814f,val,من فضلك طفي مروحة بتاعة اوضة النوم حالا,OK,TURN_OFF,FAN,BEDROOM,,True
+369d2354a4ced376,val,بص ممكن ولع في المطبخ,CLARIFY,,,,clarify,False
+03d5c8976549b488,val,اقفل النور بتاعة الحمام,OK,TURN_OFF,LIGHT,BATHROOM,,True
+4d58d23418aa5b95,val,اقفل اضاءة في الحمام حالا,OK,TURN_OFF,LIGHT,BATHROOM,,True
+55de8f6ea1e1a309,val,بص خلي التكييف المطبخ على ٢٤,UNSUPPORTED,,,,setting,False
+bdc2a0e08056570b,test,افتح النور ناحية صالة,OK,TURN_ON,LIGHT,LIVING_ROOM,,True
+0368eef2d6e5b262,test,شغل النور بتاع غرفة النوم كده,OK,TURN_ON,LIGHT,BEDROOM,,True
+32d4f8d180fae54e,test,بص فعل المروحة أوضة الأطفال بعد عشر دقايق,UNSUPPORTED,,,,timing,False
+135a4b4621992acd,test,ولع لمبة جوه اوضة الاطفال,OK,TURN_ON,LIGHT,KIDS_ROOM,,True
+80d6d73fd558e750,test,النور الموجودة في المطبخ خليها يقف,OK,TURN_OFF,LIGHT,KITCHEN,,True
+a3840d567c55b5fa,test,اللمبة الموجودة في الحمام خليها تقف,OK,TURN_OFF,LIGHT,BATHROOM,,True
+ea110f3e33ddabcc,test,بص ممكن تكييف في المطبخ شغال دلوقتي؟,UNSUPPORTED,,,,question,False
+4b23a5ff450c168a,test,صالة فعّل مروحة,OK,TURN_ON,FAN,LIVING_ROOM,,True
+2e581654a8cb2972,test,ممكن فعّل مكيف لو سمحت,CLARIFY,,,,clarify,False
+9a63bdb62dd13ea4,test,يا ريت طفي حالا مروحة بتاعة غرفة النوم,OK,TURN_OFF,FAN,BEDROOM,,True
+bc8e804933b1a58d,test,ممكن ولع التكييف لو سمحت,CLARIFY,,,,clarify,False
+7f02d8a4fcfba512,test,اوضة الاطفال طفي المروحة,OK,TURN_OFF,FAN,KIDS_ROOM,,True
+25d1dc71de7a7ec2,test,ممكن تكييف اللي في اوضة النوم شغال دلوقتي؟,UNSUPPORTED,,,,question,False
+c2f1655cd4c9207c,test,لو تكرمت اطفي حالا مروحة اللي في المطبخ,OK,TURN_OFF,FAN,KITCHEN,,False
+1bd603e37771687a,test,اسمع بعد اذنك فعل مروحة جوه الحمام,OK,TURN_ON,FAN,BATHROOM,,False
+eef61f1ed2a744f8,test,اسمع لو تكرمت ولع المكيف بتاعة الصالة كده,OK,TURN_ON,AC,LIVING_ROOM,,True
+60fa508f9de22d6e,test,اطفي مكيف المكتب,UNSUPPORTED,,,,unknown,False
+26b8cd9b24edc873,test,خلي مكيف في اوضة النوم تطفي,OK,TURN_OFF,AC,BEDROOM,,True
+0d8a10aa65fef205,test,يا ريت مكيف اللي أوضة الأطفال اطفي,OK,TURN_OFF,AC,KIDS_ROOM,,False
+a69b3cb217a8f39e,test,ولع مكيف عند المطبخ,OK,TURN_ON,AC,KITCHEN,,False
+bae45e2245f83fd4,test,اقفل لمبة في الصالون,CLARIFY,,,,clarify,False
+557bd9b78212af46,test,لو سمحت ولع التكييف اللي في الحمام كده,OK,TURN_ON,AC,BATHROOM,,False
+1f73c952b98a31af,test,الصالة شغل مروحة,OK,TURN_ON,FAN,LIVING_ROOM,,True
+6a78623bf9a95277,test,خلي إضاءة في صالة يتقفل,OK,TURN_OFF,LIGHT,LIVING_ROOM,,True
+43d1277ee425c8a8,test,بص شغل مكيف الموجودة في أوضة النوم,OK,TURN_ON,AC,BEDROOM,,True
+832b3e602504402c,test,يا مساعد طفي نور ناحية المطبخ,OK,TURN_OFF,LIGHT,KITCHEN,,True
+ecc0a4411d7ef467,test,ممكن ولع تكييف جوا الحمام,OK,TURN_ON,AC,BATHROOM,,False
+299af0b80de629f3,test,من فضلك ولع تكييف عند اوضة الاطفال,OK,TURN_ON,AC,KIDS_ROOM,,False
+03e4aa70ad49de21,test,ممكن ولع تكييف لو سمحت,CLARIFY,,,,clarify,False
+a7a070efdf6a3cb9,test,المطبخ فيها مروحة اقفل,OK,TURN_OFF,FAN,KITCHEN,,False
+32dd4561a23b4a7b,test,يا مساعد ممكن تكييف في اوضة الاطفال شغال دلوقتي؟,UNSUPPORTED,,,,question,False
+bcd9c7577d9bd11d,test,افتح المكيف الموجود في الحمام,OK,TURN_ON,AC,BATHROOM,,False
+68652be8643200a4,test,بص من فضلك ولع التكييف عند الصالة,OK,TURN_ON,AC,LIVING_ROOM,,True
+5cf00e3bae065290,test,يا مساعد ولع مروحة الموجودة في أوضة الأطفال,OK,TURN_ON,FAN,KIDS_ROOM,,True
+812374b207605bd4,test,اسمع اقفل المكيف المكتب,UNSUPPORTED,,,,unknown,False
+d2f15d2f704729c0,test,لو سمحت فعّل اضاءة اللي في الصالة كده,OK,TURN_ON,LIGHT,LIVING_ROOM,,True
+e1f43132cfb8925d,test,بص بعد اذنك فعل المروحة بتاعة اوضة الاطفال كده,OK,TURN_ON,FAN,KIDS_ROOM,,True
+282166d4db9288be,test,ينفع تطفي المروحة المطبخ,OK,TURN_OFF,FAN,KITCHEN,,False
+0a71ff91e8418c06,test,لو سمحت المروحة اللي غرفة الأطفال طفي,OK,TURN_OFF,FAN,KIDS_ROOM,,True
+64a790b159d17171,test,أوضة النوم ولع مروحة,OK,TURN_ON,FAN,BEDROOM,,True
+9abfd0027349fb76,test,ممكن متولعش مروحة المطبخ,UNSUPPORTED,,,,negation,False
+ec15208272a2f77b,test,ممكن شغل مكيف جوا صالة,OK,TURN_ON,AC,LIVING_ROOM,,True
+eec05de7080fabd9,test,ممكن اوعى تقفل لمبة صالة,UNSUPPORTED,,,,negation,False
+606fbe643b8266e1,test,يا ريت افتح المروحة جوه غرفة النوم,OK,TURN_ON,FAN,BEDROOM,,True
+b38014ecc9834ffd,test,فعّل المروحة عند أوضة النوم,OK,TURN_ON,FAN,BEDROOM,,True
+992c25fca0d897de,test,اقفل لمبة هنا,CLARIFY,,,,clarify,False
+ca2124b49e22058d,test,فعل السخان في غرفة النوم,UNSUPPORTED,,,,unknown,False
+b67c3d0c43b9f741,test,ممكن وطي المروحة اوضة الاطفال شوية,UNSUPPORTED,,,,setting,False
+3546c65507503d87,test,طفي لمبة أوضة الأطفال وولع نور أوضة النوم,UNSUPPORTED,,,,multiple,False
+44cf29989b2b6668,test,بعد اذنك مكيف اللي غرفة الأطفال اقفل,OK,TURN_OFF,AC,KIDS_ROOM,,False

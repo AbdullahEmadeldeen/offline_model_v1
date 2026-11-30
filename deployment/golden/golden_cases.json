@@ -1,0 +1,201 @@
+[
+  {
+    "text": "شغل نور المطبخ",
+    "normalized": "شغل نور المطبخ",
+    "token_ids": [
+      2,
+      97,
+      105,
+      57,
+      3
+    ],
+    "record": {
+      "status": "OK",
+      "action": "TURN_ON",
+      "device": "LIGHT",
+      "room": "KITCHEN"
+    },
+    "validation_reason": "EXECUTABLE",
+    "executable": true
+  },
+  {
+    "text": "اطفي لمبه الصاله",
+    "normalized": "اطفي لمبه الصاله",
+    "token_ids": [
+      2,
+      74,
+      186,
+      176,
+      3
+    ],
+    "record": {
+      "status": "OK",
+      "action": "TURN_OFF",
+      "device": "LIGHT",
+      "room": "LIVING_ROOM"
+    },
+    "validation_reason": "EXECUTABLE",
+    "executable": true
+  },
+  {
+    "text": "ممكن تطفي المكيف بتاع الصالة",
+    "normalized": "ممكن تطفي المكيف بتاع الصالة",
+    "token_ids": [
+      2,
+      49,
+      174,
+      110,
+      62,
+      124,
+      3
+    ],
+    "record": {
+      "status": "UNSUPPORTED",
+      "action": null,
+      "device": null,
+      "room": null
+    },
+    "validation_reason": "UNSUPPORTED",
+    "executable": false
+  },
+  {
+    "text": "شغل مروحة المطبخ",
+    "normalized": "شغل مروحة المطبخ",
+    "token_ids": [
+      2,
+      97,
+      89,
+      57,
+      3
+    ],
+    "record": {
+      "status": "OK",
+      "action": "TURN_ON",
+      "device": "FAN",
+      "room": "KITCHEN"
+    },
+    "validation_reason": "NOT_INSTALLED",
+    "executable": false
+  },
+  {
+    "text": "افتح النور",
+    "normalized": "افتح النور",
+    "token_ids": [
+      2,
+      102,
+      109,
+      3
+    ],
+    "record": {
+      "status": "CLARIFY",
+      "action": null,
+      "device": null,
+      "room": null
+    },
+    "validation_reason": "CLARIFY",
+    "executable": false
+  },
+  {
+    "text": "متشغلش نور المطبخ",
+    "normalized": "متشغلش نور المطبخ",
+    "token_ids": [
+      2,
+      29,
+      203,
+      18,
+      105,
+      57,
+      3
+    ],
+    "record": {
+      "status": "UNSUPPORTED",
+      "action": null,
+      "device": null,
+      "room": null
+    },
+    "validation_reason": "UNSUPPORTED",
+    "executable": false
+  },
+  {
+    "text": "شغل نور المطبخ واطفي مروحة الصالة",
+    "normalized": "شغل نور المطبخ واطفي مروحة الصالة",
+    "token_ids": [
+      2,
+      97,
+      105,
+      57,
+      206,
+      89,
+      124,
+      3
+    ],
+    "record": {
+      "status": "UNSUPPORTED",
+      "action": null,
+      "device": null,
+      "room": null
+    },
+    "validation_reason": "UNSUPPORTED",
+    "executable": false
+  },
+  {
+    "text": "إضاءةُ  المَطْبَخ ـ ٢٤؟",
+    "normalized": "اضاءة المطبخ 24",
+    "token_ids": [
+      2,
+      93,
+      57,
+      1,
+      1,
+      3
+    ],
+    "record": {
+      "status": "UNSUPPORTED",
+      "action": null,
+      "device": null,
+      "room": null
+    },
+    "validation_reason": "UNSUPPORTED",
+    "executable": false
+  },
+  {
+    "text": "شغل نور المكتب",
+    "normalized": "شغل نور المكتب",
+    "token_ids": [
+      2,
+      97,
+      105,
+      311,
+      3
+    ],
+    "record": {
+      "status": "UNSUPPORTED",
+      "action": null,
+      "device": null,
+      "room": null
+    },
+    "validation_reason": "UNSUPPORTED",
+    "executable": false
+  },
+  {
+    "text": "عايز المروحة بتاعة الصالة تشتغل",
+    "normalized": "عايز المروحة بتاعة الصالة تشتغل",
+    "token_ids": [
+      2,
+      164,
+      87,
+      120,
+      124,
+      225,
+      3
+    ],
+    "record": {
+      "status": "OK",
+      "action": "TURN_ON",
+      "device": "FAN",
+      "room": "LIVING_ROOM"
+    },
+    "validation_reason": "EXECUTABLE",
+    "executable": true
+  }
+]

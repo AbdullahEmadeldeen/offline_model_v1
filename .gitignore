@@ -1,0 +1,16 @@
+# Python environments, builds & caches
+.venv/
+build/
+*.egg-info/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# ESP-IDF build artifacts
+deployment/build/
+
+# Scratch & machine-local IDE config
+tmp/
+output/
+.vscode/

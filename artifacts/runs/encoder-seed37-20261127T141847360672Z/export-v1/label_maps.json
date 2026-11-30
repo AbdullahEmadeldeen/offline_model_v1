@@ -1,0 +1,26 @@
+{
+  "status": [
+    "OK",
+    "CLARIFY",
+    "UNSUPPORTED"
+  ],
+  "action": [
+    "TURN_ON",
+    "TURN_OFF",
+    "NONE"
+  ],
+  "device": [
+    "LIGHT",
+    "FAN",
+    "AC",
+    "NONE"
+  ],
+  "room": [
+    "LIVING_ROOM",
+    "BEDROOM",
+    "KIDS_ROOM",
+    "KITCHEN",
+    "BATHROOM",
+    "NONE"
+  ]
+}

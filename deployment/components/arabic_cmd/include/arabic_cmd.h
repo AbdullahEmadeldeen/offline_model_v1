@@ -1,0 +1,110 @@
+#pragma once
+
+#include <stdbool.h>
+#include <stddef.h>
+#include <stdint.h>
+
+#ifdef __has_include
+#if __has_include("sdkconfig.h")
+#include "sdkconfig.h"
+#endif
+#endif
+
+#ifndef ARABIC_CMD_USE_INT8
+#ifdef CONFIG_ARABIC_CMD_USE_INT8
+#define ARABIC_CMD_USE_INT8 1
+#elif defined(CONFIG_IDF_TARGET)
+/* Explicitly disabled in sdkconfig */
+#define ARABIC_CMD_USE_INT8 0
+#else
+#define ARABIC_CMD_USE_INT8 1
+#endif
+#endif
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+typedef enum {
+    ARABIC_CMD_OK = 0,
+    ARABIC_CMD_ERR_INVALID_ARG = -1,
+    ARABIC_CMD_ERR_OVERFLOW = -2,
+    ARABIC_CMD_ERR_BUFFER = -3
+} arabic_cmd_err_t;
+
+typedef enum {
+    CMD_STATUS_OK = 0,
+    CMD_STATUS_CLARIFY = 1,
+    CMD_STATUS_UNSUPPORTED = 2
+} arabic_cmd_status_t;
+
+typedef enum {
+    CMD_ACTION_TURN_ON = 0,
+    CMD_ACTION_TURN_OFF = 1,
+    CMD_ACTION_NONE = 2
+} arabic_cmd_action_t;
+
+typedef enum {
+    CMD_DEVICE_LIGHT = 0,
+    CMD_DEVICE_FAN = 1,
+    CMD_DEVICE_AC = 2,
+    CMD_DEVICE_NONE = 3
+} arabic_cmd_device_t;
+
+typedef enum {
+    CMD_ROOM_LIVING_ROOM = 0,
+    CMD_ROOM_BEDROOM = 1,
+    CMD_ROOM_KIDS_ROOM = 2,
+    CMD_ROOM_KITCHEN = 3,
+    CMD_ROOM_BATHROOM = 4,
+    CMD_ROOM_NONE = 5
+} arabic_cmd_room_t;
+
+typedef enum {
+    CMD_REASON_EXECUTABLE = 0,
+    CMD_REASON_NOT_INSTALLED = 1,
+    CMD_REASON_CLARIFY = 2,
+    CMD_REASON_UNSUPPORTED = 3
+} arabic_cmd_reason_t;
+
+typedef struct {
+    arabic_cmd_status_t status;
+    arabic_cmd_action_t action;
+    arabic_cmd_device_t device;
+    arabic_cmd_room_t room;
+    bool executable;
+    arabic_cmd_reason_t reason;
+    float confidence;
+    float head_probs[4];
+    int token_count;
+    int64_t inference_us;
+    char normalized[256];
+} arabic_cmd_result_t;
+
+/* Reusable scratch buffers (~100 KB); allocate once (e.g. static or heap) to avoid malloc per call. */
+typedef struct {
+    float x[48 * 128];
+    float q[48 * 128];
+    float k[48 * 128];
+    float v[48 * 128];
+    float attn[48 * 128];
+    float scores[48];
+    float ff_hidden[256];
+    float ff_out[128];
+    float pooled[128];
+} arabic_cmd_workspace_t;
+
+arabic_cmd_err_t arabic_cmd_normalize(const char *utf8_in, char *utf8_out, size_t out_cap);
+arabic_cmd_err_t arabic_cmd_tokenize(const char *normalized_utf8, uint16_t *ids_out, size_t ids_cap, int *out_len);
+arabic_cmd_err_t arabic_cmd_infer_tokens(const uint16_t *ids, int token_count, arabic_cmd_workspace_t *ws, arabic_cmd_result_t *out);
+arabic_cmd_err_t arabic_cmd_predict(const char *utf8_in, arabic_cmd_workspace_t *ws, arabic_cmd_result_t *out);
+
+const char *arabic_cmd_status_str(arabic_cmd_status_t v);
+const char *arabic_cmd_action_str(arabic_cmd_action_t v);
+const char *arabic_cmd_device_str(arabic_cmd_device_t v);
+const char *arabic_cmd_room_str(arabic_cmd_room_t v);
+const char *arabic_cmd_reason_str(arabic_cmd_reason_t v);
+
+#ifdef __cplusplus
+}
+#endif

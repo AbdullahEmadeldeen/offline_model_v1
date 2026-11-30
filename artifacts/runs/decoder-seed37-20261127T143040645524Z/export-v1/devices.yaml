@@ -1,0 +1,6 @@
+# MOCK experiment assumption; replace only after a household installation survey.
+installed:
+  LIGHT: [LIVING_ROOM, BEDROOM, KIDS_ROOM, KITCHEN, BATHROOM]
+  FAN: [LIVING_ROOM, BEDROOM, KIDS_ROOM]
+  AC: [LIVING_ROOM, BEDROOM]
+unmapped_room_aliases: [الصالون]

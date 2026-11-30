@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "arabic-command-models"
+version = "0.1.0"
+description = "Offline Arabic ON/OFF command research"
+requires-python = ">=3.10"
+dependencies = ["torch", "tokenizers", "pyyaml", "numpy", "pandas", "matplotlib"]
+
+[project.optional-dependencies]
+notebooks = ["jupyter", "nbformat"]
+test = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

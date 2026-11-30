@@ -1,0 +1,10 @@
+menu "Arabic Command Model"
+
+    config ARABIC_CMD_USE_INT8
+        bool "Use INT8 symmetric per-row quantized weights (~323 KiB Flash)"
+        default y
+        help
+            Stores model weights as int8_t with per-row float32 scales (~4x smaller Flash
+            footprint, 100% dev_challenge parity). Disable for full float32 weights (~1.22 MiB).
+
+endmenu

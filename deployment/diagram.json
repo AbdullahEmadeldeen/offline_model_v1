@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "author": "offline_model_v1",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-s3-devkitc-1",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {
+        "flashSize": "16",
+        "psramSize": "8",
+        "psramType": "octal"
+      }
+    },
+    {
+      "type": "wokwi-microsd-card",
+      "id": "sd1",
+      "top": 120,
+      "left": 240,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    [ "esp:3V3", "sd1:VCC", "red", [] ],
+    [ "esp:GND.1", "sd1:GND", "black", [] ],
+    [ "esp:10", "sd1:CS", "green", [] ],
+    [ "esp:11", "sd1:DI", "blue", [] ],
+    [ "esp:12", "sd1:SCK", "yellow", [] ],
+    [ "esp:13", "sd1:DO", "orange", [] ]
+  ],
+  "serialMonitor": {
+    "display": "always",
+    "newline": "lf"
+  }
+}

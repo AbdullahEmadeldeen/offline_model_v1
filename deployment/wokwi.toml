@@ -1,0 +1,4 @@
+[wokwi]
+version = 1
+firmware = 'build/arabic_cmd_esp32s3_merged.bin'
+elf = 'build/arabic_cmd_esp32s3.elf'

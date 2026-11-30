@@ -1,0 +1,182 @@
+[
+  {
+    "text": "شغل نور المطبخ",
+    "prediction": {
+      "status": "UNSUPPORTED",
+      "action": null,
+      "device": null,
+      "room": null
+    },
+    "diagnostics": {
+      "generated_tokens": [
+        "<UNSUPPORTED>",
+        "<END>"
+      ],
+      "sequence_valid": true,
+      "gate_score": 0.9002598524093628,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          8,
+          14
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "raw_model_output": {
+        "status": "UNSUPPORTED",
+        "action": null,
+        "device": null,
+        "room": null
+      },
+      "post_gate_output": {
+        "status": "UNSUPPORTED",
+        "action": null,
+        "device": null,
+        "room": null
+      },
+      "validation_reason": "UNSUPPORTED",
+      "executable": false,
+      "normalized_text": "شغل نور المطبخ",
+      "threshold": null
+    }
+  },
+  {
+    "text": "ممكن تطفي المروحة في أوضة الأطفال",
+    "prediction": {
+      "status": "OK",
+      "action": "TURN_OFF",
+      "device": "FAN",
+      "room": "KIDS_ROOM"
+    },
+    "diagnostics": {
+      "generated_tokens": [
+        "<OK>",
+        "<TURN_OFF>",
+        "<FAN>",
+        "<KIDS_ROOM>",
+        "<END>"
+      ],
+      "sequence_valid": true,
+      "gate_score": 0.9938912391662598,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          10,
+          17
+        ],
+        [
+          18,
+          20
+        ],
+        [
+          21,
+          25
+        ],
+        [
+          26,
+          33
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "raw_model_output": {
+        "status": "OK",
+        "action": "TURN_OFF",
+        "device": "FAN",
+        "room": "KIDS_ROOM"
+      },
+      "post_gate_output": {
+        "status": "OK",
+        "action": "TURN_OFF",
+        "device": "FAN",
+        "room": "KIDS_ROOM"
+      },
+      "validation_reason": "EXECUTABLE",
+      "executable": true,
+      "normalized_text": "ممكن تطفي المروحة في اوضة الاطفال",
+      "threshold": null
+    }
+  },
+  {
+    "text": "شغل نور المكتب",
+    "prediction": {
+      "status": "UNSUPPORTED",
+      "action": null,
+      "device": null,
+      "room": null
+    },
+    "diagnostics": {
+      "generated_tokens": [
+        "<UNSUPPORTED>",
+        "<END>"
+      ],
+      "sequence_valid": true,
+      "gate_score": 1.0,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          8,
+          14
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "raw_model_output": {
+        "status": "UNSUPPORTED",
+        "action": null,
+        "device": null,
+        "room": null
+      },
+      "post_gate_output": {
+        "status": "UNSUPPORTED",
+        "action": null,
+        "device": null,
+        "room": null
+      },
+      "validation_reason": "UNSUPPORTED",
+      "executable": false,
+      "normalized_text": "شغل نور المكتب",
+      "threshold": null
+    }
+  }
+]

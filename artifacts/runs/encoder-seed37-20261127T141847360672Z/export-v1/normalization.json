@@ -1,0 +1,13 @@
+{
+  "version": "arabic-light-v1",
+  "unicode_form": "NFKC",
+  "remove_diacritics": true,
+  "remove_tatweel": true,
+  "fold_alef": true,
+  "fold_alef_maksura": false,
+  "fold_ta_marbuta": false,
+  "digits": "western",
+  "punctuation": "spaces",
+  "max_input_tokens": 48,
+  "tokenizer_sha256": "725554733b4f430fcd75a70a5d20542574757e3656f9e52cf3135ef093292a3e"
+}
