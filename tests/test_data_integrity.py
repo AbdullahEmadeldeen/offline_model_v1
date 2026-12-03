@@ -1,10 +1,10 @@
-import json
 from collections import Counter
 from pathlib import Path
 
 from arabic_commands.datasets import read_jsonl
 from arabic_commands.normalization import normalize
-from arabic_commands.schema import NEGATIVE_REASONS, load_installations, validate_record
+from arabic_commands.schema import load_capabilities, load_installations, validate_record
+from arabic_commands.validate_data import RESERVED_TRAIN_PAIRS
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -15,23 +15,34 @@ def test_challenge_counts_and_labels():
     assert set(counts) == {"independent", "held_out_combination", "stt_noise", "ambiguous_negative"}
     assert all(counts[category] >= 30 for category in counts)
     assert len({normalize(r["text"]) for r in rows}) == len(rows)
-    installations = load_installations(ROOT / "configs/devices.yaml")
+    devices_path = ROOT / "configs/devices.yaml"
+    installations = load_installations(devices_path)
+    capabilities = load_capabilities(devices_path)
     for row in rows:
-        verdict = validate_record(row["target"], installations)
+        verdict = validate_record(row["target"], installations, capabilities)
         assert verdict.reason in ("EXECUTABLE", "NOT_INSTALLED", "CLARIFY", "UNSUPPORTED")
         if row["category"] == "held_out_combination":
-            assert (row["target"]["device"], row["target"]["room"]) in {("FAN", "BEDROOM"), ("AC", "LIVING_ROOM")}
+            assert (row["target"]["device"], row["target"]["room"]) in RESERVED_TRAIN_PAIRS
 
 
 def test_label_table_examples():
-    labels = {normalize(r["text"]): r["target"]["status"] for r in read_jsonl(ROOT / "data/challenge/dev_challenge.jsonl")}
-    assert labels[normalize("متشغلش نور المطبخ")] == "UNSUPPORTED"
-    assert labels[normalize("نور المطبخ شغال؟")] == "UNSUPPORTED"
-    assert labels[normalize("شغل نور المطبخ واطفي مروحة الصالة")] == "UNSUPPORTED"
-    assert labels[normalize("شغل نور المطبخ بعد عشر دقايق")] == "UNSUPPORTED"
-    assert labels[normalize("خلي إضاءة الصالة على خمسين في المية")] == "UNSUPPORTED"
-    assert labels[normalize("شغل نور المكتب")] == "UNSUPPORTED"
-    assert labels[normalize("افتح النور")] == "CLARIFY"
+    rows = {normalize(r["text"]): r["target"] for r in read_jsonl(ROOT / "data/challenge/dev_challenge.jsonl")}
+    assert rows[normalize("متشغلش نور المطبخ")]["status"] == "UNSUPPORTED"
+    assert rows[normalize("نور المطبخ شغال؟")]["status"] == "UNSUPPORTED"
+    assert rows[normalize("شغل نور المطبخ واطفي مروحة الصالة")]["status"] == "UNSUPPORTED"
+    assert rows[normalize("شغل نور المطبخ بعد عشر دقايق")]["status"] == "UNSUPPORTED"
+    assert rows[normalize("خلي إضاءة الصالة على خمسين في المية")]["status"] == "UNSUPPORTED"
+    assert rows[normalize("شغل نور المكتب")]["status"] == "UNSUPPORTED"
+    assert rows[normalize("شغل الغسالة في الصالة")]["status"] == "UNSUPPORTED"
+    assert rows[normalize("علي الجرس في الصالة")]["status"] == "UNSUPPORTED"
+    assert rows[normalize("افتح النور")]["status"] == "CLARIFY"
+    assert rows[normalize("خلي تكييف أوضة 1 على 24")] == {
+        "status": "OK",
+        "action": "SET",
+        "device": "AC",
+        "room": "ROOM1",
+        "number": 24,
+    }
 
 
 def test_generated_if_present_has_no_leakage():

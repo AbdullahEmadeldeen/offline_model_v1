@@ -1,5 +1,11 @@
-# Frozen challenge protocol
+# Challenge protocol
 
-These examples are **Codex-authored, pending human review**. They are not evidence of real-user accuracy. The dev set may inform error analysis. Keep `final_challenge.jsonl` sealed until all model and threshold decisions are fixed, then evaluate it once. Never edit final cases after seeing results. The held-out installed pairs are FAN/BEDROOM and AC/LIVING_ROOM; each component still occurs in training.
+All current fixtures are Codex-authored, pending human review. The two original 80-row files are retained unchanged. The former final set has already been inspected and evaluated, so it is historical rather than unseen.
 
-To add real cases, ask consenting speakers to write one immediate Arabic command or non-command per line. Label each with the priority table in the project README, recording the four-field target, category, `source: "human-authored"`, and a new stable ID. Append only to `human_authored.jsonl`; do not mix cases into model training or threshold fitting. Review privacy and remove names or personal details before sharing. Run `python scripts/generate_dataset.py --config smoke` to validate fixed challenges after synthetic generation.
+`coverage_challenge.jsonl` is a development coverage suite, not an independent final benchmark. It exercises all supported device/value combinations in digit and word forms, relative changes, on/off commands, negative categories and invalid values. Its builder reads no predictions or generated training rows. The main generator excludes normalized text from every challenge JSONL file.
+
+For a new final benchmark, collect fresh utterances from independent speakers after freezing development decisions. Review the five fields (`status, action, device, room, number`) using the README contract, including ambiguous AC relative commands. Record `source: "human-authored"`, stable IDs and a category; retain a separate human review record. Use at least 30 examples per action and negative subtype, with all devices, numbered rooms, numeric boundaries and actual STT outputs represented. Do not fit thresholds or select checkpoints on that final set.
+
+Held-out positive combinations are FAN/BEDROOM, AC/LIVING_ROOM and TV/ROOM1. Label known-but-uninstalled pairs semantically OK; execution is a separate validation step. Never claim automatic structural checks replace native-speaker semantic review.
+
+After adding any challenge cases, regenerate and validate the dataset and tokenizer before training. Do not modify the historical final fixtures to improve reported scores.

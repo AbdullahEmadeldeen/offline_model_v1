@@ -1,0 +1,153 @@
+{
+  "version": "encoder-v1.2-data2",
+  "config": {
+    "seed": 2026,
+    "count": 12000,
+    "split_fractions": {
+      "train": 0.7,
+      "val": 0.15,
+      "test": 0.15
+    },
+    "negative_fraction": 0.3,
+    "min_negative_per_subtype": 30,
+    "min_ok_families_total": 60,
+    "min_ok_families_per_action_split": 3,
+    "min_negative_families_per_subtype_split": 3,
+    "max_attempts_per_example": 150,
+    "max_input_tokens": 48,
+    "tokenizer_vocab_size": 1024,
+    "batch_size": 64,
+    "epochs": 15,
+    "seeds": [
+      11,
+      23,
+      37
+    ],
+    "learning_rate": 0.0004,
+    "lr_schedule": "cosine",
+    "weight_decay": 0.05,
+    "label_smoothing": 0.05,
+    "grad_clip": 1.0,
+    "num_workers": 0,
+    "device": "auto",
+    "model": {
+      "d_model": 192,
+      "heads": 6,
+      "layers": 3,
+      "ff_dim": 384,
+      "dropout": 0.2,
+      "max_context": 64
+    },
+    "threshold_target_false_execution": 0.01,
+    "require_pair_coverage": true
+  },
+  "sources_sha256": {
+    "data/definitions/lexicon.yaml": "3bf429941fff4b72e95a6068b888f2e43e68275cf8adada16dc59a652ef1a357",
+    "data/definitions/templates.yaml": "bbd49ecf618abd8c965ff933f2e2d61172bc99ffff0cf6c2427ee5684d8b6561",
+    "data/definitions/negative_templates.yaml": "fd5e3338e2f299f2b564eddf4d58866f2e5119eecfd8d40fc35022cafd58da07",
+    "configs/devices.yaml": "63f5b749611c338289c978e7f37754ae4eecdbd1afeab0e71aa2d318a77d8f3e",
+    "src/arabic_commands/generate_data.py": "a4cfa44c7c2be0af6da4a400a9930c17c0c4a74eed6f612f2722c4d99c74111c",
+    "src/arabic_commands/data_contract.py": "1808cc36901c4a1d8c21a7e66eb019bc6a73591d9ac5d749e6f89fa019279258"
+  },
+  "generator_seed": 2026,
+  "count": 12000,
+  "sha256": {
+    "train": "7d051fd4f130ed1d6881387984119d4ec10a73ceb997d1acbc87e504701fba26",
+    "val": "3793d3de490f3bfc11dbd7228c0b3f833cc054d018bf08e5cfdb15b6d0638170",
+    "test": "49cdcf8c8245ddbc2f482088ea09a91f26636b35976cb0682cb1c4bf0edcc1a5"
+  },
+  "vocabulary": {
+    "train": {
+      "unique_normalized_words": 393,
+      "word_occurrences": 58890,
+      "structural_families": 126
+    },
+    "val": {
+      "unique_normalized_words": 221,
+      "word_occurrences": 13154,
+      "structural_families": 31
+    },
+    "test": {
+      "unique_normalized_words": 224,
+      "word_occurrences": 12990,
+      "structural_families": 31
+    }
+  },
+  "distributions": {
+    "train": {
+      "status": {
+        "OK": 5880,
+        "UNSUPPORTED": 2163,
+        "CLARIFY": 357
+      },
+      "action": {
+        "TURN_OFF": 1027,
+        "INCREASE": 1056,
+        "SET": 1698,
+        "null": 2520,
+        "TURN_ON": 1020,
+        "DECREASE": 1079
+      },
+      "reason": {
+        "null": 5880,
+        "negation": 358,
+        "clarify": 357,
+        "multiple": 358,
+        "question": 358,
+        "unknown": 357,
+        "timing": 357,
+        "setting": 375
+      }
+    },
+    "val": {
+      "status": {
+        "OK": 1260,
+        "UNSUPPORTED": 464,
+        "CLARIFY": 76
+      },
+      "action": {
+        "SET": 436,
+        "null": 540,
+        "DECREASE": 203,
+        "INCREASE": 225,
+        "TURN_OFF": 204,
+        "TURN_ON": 192
+      },
+      "reason": {
+        "null": 1260,
+        "unknown": 76,
+        "clarify": 76,
+        "timing": 77,
+        "setting": 80,
+        "multiple": 77,
+        "negation": 77,
+        "question": 77
+      }
+    },
+    "test": {
+      "status": {
+        "UNSUPPORTED": 464,
+        "OK": 1260,
+        "CLARIFY": 76
+      },
+      "action": {
+        "null": 540,
+        "SET": 424,
+        "TURN_ON": 193,
+        "DECREASE": 205,
+        "INCREASE": 226,
+        "TURN_OFF": 212
+      },
+      "reason": {
+        "question": 77,
+        "null": 1260,
+        "negation": 77,
+        "timing": 76,
+        "unknown": 76,
+        "multiple": 77,
+        "setting": 81,
+        "clarify": 76
+      }
+    }
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "version": "encoder-v1.2-data2",
+  "config": {
+    "seed": 2026,
+    "count": 12000,
+    "split_fractions": {
+      "train": 0.7,
+      "val": 0.15,
+      "test": 0.15
+    },
+    "negative_fraction": 0.3,
+    "min_negative_per_subtype": 30,
+    "min_ok_families_total": 60,
+    "min_ok_families_per_action_split": 3,
+    "min_negative_families_per_subtype_split": 3,
+    "max_attempts_per_example": 150,
+    "max_input_tokens": 48,
+    "tokenizer_vocab_size": 1024,
+    "batch_size": 64,
+    "epochs": 15,
+    "seeds": [
+      11,
+      23,
+      37
+    ],
+    "learning_rate": 0.0004,
+    "lr_schedule": "cosine",
+    "weight_decay": 0.05,
+    "label_smoothing": 0.05,
+    "grad_clip": 1.0,
+    "num_workers": 0,
+    "device": "auto",
+    "model": {
+      "d_model": 192,
+      "heads": 6,
+      "layers": 3,
+      "ff_dim": 384,
+      "dropout": 0.2,
+      "max_context": 64
+    },
+    "threshold_target_false_execution": 0.01,
+    "require_pair_coverage": true
+  },
+  "sources_sha256": {
+    "data/definitions/lexicon.yaml": "90ed52eadc48293ab6121ba8ea48fa030ad93e62a9e5747ca60bf4c24643af29",
+    "data/definitions/templates.yaml": "bbd49ecf618abd8c965ff933f2e2d61172bc99ffff0cf6c2427ee5684d8b6561",
+    "data/definitions/negative_templates.yaml": "fd5e3338e2f299f2b564eddf4d58866f2e5119eecfd8d40fc35022cafd58da07",
+    "configs/devices.yaml": "63f5b749611c338289c978e7f37754ae4eecdbd1afeab0e71aa2d318a77d8f3e",
+    "src/arabic_commands/generate_data.py": "dce1bb439315e52dacedc8c2ad43c4adadcf0f487b8455f6017c03a9547278d5",
+    "src/arabic_commands/data_contract.py": "60b8723113a50b29d6f988a6f3fdbc05589ab5731c7aa0b7835aa7f3652e207d"
+  },
+  "generator_seed": 2026,
+  "count": 12000,
+  "sha256": {
+    "train": "2d316f027ad260259b7fa57d2d3f2756c50929a80970579239905fc62ead6e1c",
+    "val": "e4ec6611ea871b384c57611baf5676bf6993607492ce6c491010ba461a2ff2d1",
+    "test": "f1d3d5585f8ab469eec707df68f699115f604ee0593acf8a77cc131778b3eeb4"
+  },
+  "distributions": {
+    "train": {
+      "status": {
+        "OK": 5880,
+        "UNSUPPORTED": 2163,
+        "CLARIFY": 357
+      },
+      "action": {
+        "INCREASE": 1062,
+        "SET": 1703,
+        "TURN_OFF": 1016,
+        "DECREASE": 1082,
+        "TURN_ON": 1017,
+        "null": 2520
+      },
+      "reason": {
+        "null": 5880,
+        "question": 358,
+        "clarify": 357,
+        "setting": 375,
+        "unknown": 357,
+        "multiple": 358,
+        "timing": 357,
+        "negation": 358
+      }
+    },
+    "val": {
+      "status": {
+        "UNSUPPORTED": 464,
+        "OK": 1260,
+        "CLARIFY": 76
+      },
+      "action": {
+        "null": 540,
+        "SET": 377,
+        "INCREASE": 235,
+        "TURN_OFF": 227,
+        "TURN_ON": 206,
+        "DECREASE": 215
+      },
+      "reason": {
+        "timing": 77,
+        "null": 1260,
+        "unknown": 76,
+        "clarify": 76,
+        "multiple": 77,
+        "negation": 77,
+        "question": 77,
+        "setting": 80
+      }
+    },
+    "test": {
+      "status": {
+        "UNSUPPORTED": 464,
+        "OK": 1260,
+        "CLARIFY": 76
+      },
+      "action": {
+        "null": 540,
+        "TURN_ON": 208,
+        "INCREASE": 218,
+        "SET": 411,
+        "TURN_OFF": 197,
+        "DECREASE": 226
+      },
+      "reason": {
+        "setting": 81,
+        "negation": 77,
+        "null": 1260,
+        "timing": 76,
+        "clarify": 76,
+        "question": 77,
+        "unknown": 76,
+        "multiple": 77
+      }
+    }
+  }
+}

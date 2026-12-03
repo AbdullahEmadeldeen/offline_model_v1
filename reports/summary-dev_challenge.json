@@ -1,0 +1,359 @@
+{
+  "runs": [
+    {
+      "run": "encoder-seed11-20261201T062409905038Z",
+      "metadata": {
+        "kind": "encoder",
+        "seed": 11,
+        "trainable_parameters": 1016691,
+        "checkpoint_bytes": 12249133,
+        "int8_weight_bytes_estimate": 1016691,
+        "benchmark": {
+          "median_ms": 10.305100004188716,
+          "p95_ms": 19.54099998692982,
+          "samples": 100,
+          "warmup": 10,
+          "device": "cpu",
+          "threads": 2,
+          "gpu_synchronized": false,
+          "python": "3.13.17",
+          "torch": "2.15.0+cpu",
+          "platform": "Windows-10-10.0.19045-SP0",
+          "method": "batch-one normalize, tokenize, predict, validate; checkpoint preloaded"
+        }
+      },
+      "metrics": {
+        "exact": {
+          "n": 80,
+          "rate": 0.875,
+          "low": 0.7849700281693438,
+          "high": 0.9306651696322249
+        },
+        "executable_accuracy": {
+          "n": 80,
+          "rate": 0.9,
+          "low": 0.8148912101660255,
+          "high": 0.9484530008223144
+        },
+        "status_accuracy": {
+          "n": 80,
+          "rate": 0.9,
+          "low": 0.8148912101660255,
+          "high": 0.9484530008223144
+        },
+        "action_accuracy": {
+          "n": 80,
+          "rate": 0.875,
+          "low": 0.7849700281693438,
+          "high": 0.9306651696322249
+        },
+        "device_accuracy": {
+          "n": 80,
+          "rate": 0.9,
+          "low": 0.8148912101660255,
+          "high": 0.9484530008223144
+        },
+        "room_accuracy": {
+          "n": 80,
+          "rate": 0.9,
+          "low": 0.8148912101660255,
+          "high": 0.9484530008223144
+        },
+        "number_accuracy": {
+          "n": 80,
+          "rate": 0.9875,
+          "low": 0.9325356757603457,
+          "high": 0.9977900813816939
+        },
+        "wrong_command_execution": {
+          "n": 60,
+          "rate": 0.03333333333333333,
+          "low": 0.009189126490150246,
+          "high": 0.11363987528925378
+        },
+        "rejection_valid": {
+          "n": 60,
+          "rate": 0.11666666666666667,
+          "low": 0.05767647403450049,
+          "high": 0.2217902059985814
+        },
+        "sequence_valid": {
+          "n": 80,
+          "rate": 1.0,
+          "low": 0.954180263735425,
+          "high": 1.0
+        },
+        "post_validation_valid": {
+          "n": 80,
+          "rate": 1.0,
+          "low": 0.954180263735425,
+          "high": 1.0
+        },
+        "false_execution": {
+          "n": 20,
+          "rate": 0.05,
+          "low": 0.008881219432873136,
+          "high": 0.23613589351256675
+        }
+      }
+    },
+    {
+      "run": "encoder-seed23-20261201T064243463267Z",
+      "metadata": {
+        "kind": "encoder",
+        "seed": 23,
+        "trainable_parameters": 1016691,
+        "checkpoint_bytes": 12249133,
+        "int8_weight_bytes_estimate": 1016691,
+        "benchmark": {
+          "median_ms": 10.255250017507933,
+          "p95_ms": 27.234200009843335,
+          "samples": 100,
+          "warmup": 10,
+          "device": "cpu",
+          "threads": 2,
+          "gpu_synchronized": false,
+          "python": "3.13.17",
+          "torch": "2.15.0+cpu",
+          "platform": "Windows-10-10.0.19045-SP0",
+          "method": "batch-one normalize, tokenize, predict, validate; checkpoint preloaded"
+        }
+      },
+      "metrics": {
+        "exact": {
+          "n": 80,
+          "rate": 0.8875,
+          "low": 0.7998158913432244,
+          "high": 0.9396738130517298
+        },
+        "executable_accuracy": {
+          "n": 80,
+          "rate": 0.8875,
+          "low": 0.7998158913432244,
+          "high": 0.9396738130517298
+        },
+        "status_accuracy": {
+          "n": 80,
+          "rate": 0.9,
+          "low": 0.8148912101660255,
+          "high": 0.9484530008223144
+        },
+        "action_accuracy": {
+          "n": 80,
+          "rate": 0.8875,
+          "low": 0.7998158913432244,
+          "high": 0.9396738130517298
+        },
+        "device_accuracy": {
+          "n": 80,
+          "rate": 0.9,
+          "low": 0.8148912101660255,
+          "high": 0.9484530008223144
+        },
+        "room_accuracy": {
+          "n": 80,
+          "rate": 0.9,
+          "low": 0.8148912101660255,
+          "high": 0.9484530008223144
+        },
+        "number_accuracy": {
+          "n": 80,
+          "rate": 0.9875,
+          "low": 0.9325356757603457,
+          "high": 0.9977900813816939
+        },
+        "wrong_command_execution": {
+          "n": 60,
+          "rate": 0.0,
+          "low": -6.938893903907228e-18,
+          "high": 0.06017393047793289
+        },
+        "rejection_valid": {
+          "n": 60,
+          "rate": 0.13333333333333333,
+          "low": 0.06914026978309641,
+          "high": 0.24165394590072103
+        },
+        "sequence_valid": {
+          "n": 80,
+          "rate": 1.0,
+          "low": 0.954180263735425,
+          "high": 1.0
+        },
+        "post_validation_valid": {
+          "n": 80,
+          "rate": 0.9875,
+          "low": 0.9325356757603457,
+          "high": 0.9977900813816939
+        },
+        "false_execution": {
+          "n": 20,
+          "rate": 0.05,
+          "low": 0.008881219432873136,
+          "high": 0.23613589351256675
+        }
+      }
+    },
+    {
+      "run": "encoder-seed37-20261201T065643009577Z",
+      "metadata": {
+        "kind": "encoder",
+        "seed": 37,
+        "trainable_parameters": 1016691,
+        "checkpoint_bytes": 12248749,
+        "int8_weight_bytes_estimate": 1016691,
+        "benchmark": {
+          "median_ms": 5.51679999625776,
+          "p95_ms": 8.967399975517765,
+          "samples": 100,
+          "warmup": 10,
+          "device": "cpu",
+          "threads": 2,
+          "gpu_synchronized": false,
+          "python": "3.13.17",
+          "torch": "2.15.0+cpu",
+          "platform": "Windows-10-10.0.19045-SP0",
+          "method": "batch-one normalize, tokenize, predict, validate; checkpoint preloaded"
+        }
+      },
+      "metrics": {
+        "exact": {
+          "n": 80,
+          "rate": 0.7875,
+          "low": 0.6857763938182242,
+          "high": 0.8628772578296451
+        },
+        "executable_accuracy": {
+          "n": 80,
+          "rate": 0.7875,
+          "low": 0.6857763938182242,
+          "high": 0.8628772578296451
+        },
+        "status_accuracy": {
+          "n": 80,
+          "rate": 0.8,
+          "low": 0.6995355220341885,
+          "high": 0.8729726362070666
+        },
+        "action_accuracy": {
+          "n": 80,
+          "rate": 0.8,
+          "low": 0.6995355220341885,
+          "high": 0.8729726362070666
+        },
+        "device_accuracy": {
+          "n": 80,
+          "rate": 0.8,
+          "low": 0.6995355220341885,
+          "high": 0.8729726362070666
+        },
+        "room_accuracy": {
+          "n": 80,
+          "rate": 0.7875,
+          "low": 0.6857763938182242,
+          "high": 0.8628772578296451
+        },
+        "number_accuracy": {
+          "n": 80,
+          "rate": 0.975,
+          "low": 0.9133539994467789,
+          "high": 0.9931172511018748
+        },
+        "wrong_command_execution": {
+          "n": 60,
+          "rate": 0.0,
+          "low": -6.938893903907228e-18,
+          "high": 0.06017393047793289
+        },
+        "rejection_valid": {
+          "n": 60,
+          "rate": 0.26666666666666666,
+          "low": 0.17132496487078852,
+          "high": 0.3900895360189135
+        },
+        "sequence_valid": {
+          "n": 80,
+          "rate": 1.0,
+          "low": 0.954180263735425,
+          "high": 1.0
+        },
+        "post_validation_valid": {
+          "n": 80,
+          "rate": 1.0,
+          "low": 0.954180263735425,
+          "high": 1.0
+        },
+        "false_execution": {
+          "n": 20,
+          "rate": 0.05,
+          "low": 0.008881219432873136,
+          "high": 0.23613589351256675
+        }
+      }
+    }
+  ],
+  "aggregate": {
+    "encoder": {
+      "exact": {
+        "seeds": 3,
+        "mean": 0.85,
+        "spread_sd": 0.054486236794258416
+      },
+      "executable_accuracy": {
+        "seeds": 3,
+        "mean": 0.8583333333333333,
+        "spread_sd": 0.0616610357789531
+      },
+      "status_accuracy": {
+        "seeds": 3,
+        "mean": 0.8666666666666667,
+        "spread_sd": 0.05773502691896256
+      },
+      "action_accuracy": {
+        "seeds": 3,
+        "mean": 0.8541666666666666,
+        "spread_sd": 0.04732423621500224
+      },
+      "device_accuracy": {
+        "seeds": 3,
+        "mean": 0.8666666666666667,
+        "spread_sd": 0.05773502691896256
+      },
+      "room_accuracy": {
+        "seeds": 3,
+        "mean": 0.8625,
+        "spread_sd": 0.06495190528383292
+      },
+      "number_accuracy": {
+        "seeds": 3,
+        "mean": 0.9833333333333334,
+        "spread_sd": 0.007216878364870361
+      },
+      "wrong_command_execution": {
+        "seeds": 3,
+        "mean": 0.011111111111111112,
+        "spread_sd": 0.019245008972987525
+      },
+      "rejection_valid": {
+        "seeds": 3,
+        "mean": 0.17222222222222222,
+        "spread_sd": 0.08221471437193745
+      },
+      "sequence_valid": {
+        "seeds": 3,
+        "mean": 1.0,
+        "spread_sd": 0.0
+      },
+      "post_validation_valid": {
+        "seeds": 3,
+        "mean": 0.9958333333333333,
+        "spread_sd": 0.007216878364870297
+      },
+      "false_execution": {
+        "seeds": 3,
+        "mean": 0.05,
+        "spread_sd": 0.0
+      }
+    }
+  }
+}

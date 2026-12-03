@@ -14,9 +14,15 @@
 static const char *TAG = "arabic_cmd_app";
 
 static void print_result_json(const char *input, const arabic_cmd_result_t *r) {
+    char num_buf[16];
+    if (r->number >= 0) {
+        snprintf(num_buf, sizeof(num_buf), "%d", (int)r->number);
+    } else {
+        snprintf(num_buf, sizeof(num_buf), "null");
+    }
     printf(
         "{\"input\":\"%s\",\"normalized\":\"%s\","
-        "\"status\":\"%s\",\"action\":\"%s\",\"device\":\"%s\",\"room\":\"%s\","
+        "\"status\":\"%s\",\"action\":\"%s\",\"device\":\"%s\",\"room\":\"%s\",\"number\":%s,"
         "\"executable\":%s,\"reason\":\"%s\","
         "\"confidence\":%.4f,\"tokens\":%d,\"inference_us\":%lld}\n",
         input,
@@ -25,6 +31,7 @@ static void print_result_json(const char *input, const arabic_cmd_result_t *r) {
         arabic_cmd_action_str(r->action),
         arabic_cmd_device_str(r->device),
         arabic_cmd_room_str(r->room),
+        num_buf,
         r->executable ? "true" : "false",
         arabic_cmd_reason_str(r->reason),
         r->confidence,
@@ -45,22 +52,30 @@ static void run_golden_self_test(arabic_cmd_workspace_t *ws) {
         const arabic_cmd_golden_case_t *g = &g_arabic_cmd_golden[i];
         arabic_cmd_result_t r;
         arabic_cmd_err_t err = arabic_cmd_predict(g->input, ws, &r);
+        uint16_t token_ids[ARABIC_CMD_MAX_TOKENS];
+        int token_count = 0;
+        bool tokens_ok = err == ARABIC_CMD_OK &&
+            arabic_cmd_tokenize(r.normalized, token_ids, ARABIC_CMD_MAX_TOKENS, &token_count) == ARABIC_CMD_OK &&
+            token_count == g->expected_token_count &&
+            memcmp(token_ids, g->expected_token_ids, (size_t)token_count * sizeof(uint16_t)) == 0;
         bool ok = (err == ARABIC_CMD_OK) &&
+                  tokens_ok &&
                   (strcmp(r.normalized, g->expected_normalized) == 0) &&
                   (r.token_count == g->expected_token_count) &&
                   ((int)r.status == g->expected_status) &&
                   ((int)r.action == g->expected_action) &&
                   ((int)r.device == g->expected_device) &&
                   ((int)r.room == g->expected_room) &&
+                  ((int)r.number == g->expected_number) &&
                   (r.executable == g->expected_executable);
         if (ok) {
             passed++;
         } else {
-            ESP_LOGW(TAG, "Case %d MISMATCH (err=%d): norm='%s' vs '%s', tok=%d vs %d, pred=(%d,%d,%d,%d) vs exp=(%d,%d,%d,%d)",
+            ESP_LOGW(TAG, "Case %d MISMATCH (err=%d): norm='%s' vs '%s', tok=%d vs %d, pred=(%d,%d,%d,%d,%d) vs exp=(%d,%d,%d,%d,%d)",
                      i, (int)err, r.normalized, g->expected_normalized,
                      r.token_count, g->expected_token_count,
-                     (int)r.status, (int)r.action, (int)r.device, (int)r.room,
-                     g->expected_status, g->expected_action, g->expected_device, g->expected_room);
+                     (int)r.status, (int)r.action, (int)r.device, (int)r.room, (int)r.number,
+                     g->expected_status, g->expected_action, g->expected_device, g->expected_room, g->expected_number);
         }
         total_us += r.inference_us;
         print_result_json(g->input, &r);

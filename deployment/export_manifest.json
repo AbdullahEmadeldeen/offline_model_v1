@@ -1,0 +1,40 @@
+{
+  "run": "encoder-seed23-20261203T071133475122Z",
+  "checkpoint_sha256": "2cd6348ef39a9e2c41ff7f819bba6eb653386fff2337a43c484a50dc37cc4f2e",
+  "tokenizer_sha256": "3565b50b3d068324347f138a9728079e6cd453820710ba45a442bc761d752e10",
+  "data_manifest_sha256": "37b1db905884e4351a74d3913542d9754de35928e8a0c51d543e25433c653e42",
+  "data_version": "encoder-v1.2-data2",
+  "devices_sha256": "63f5b749611c338289c978e7f37754ae4eecdbd1afeab0e71aa2d318a77d8f3e",
+  "best_epoch": 13,
+  "val_loss": 0.32592583165086547,
+  "vocab_size": 637,
+  "merges": 591,
+  "model_config": {
+    "d_model": 192,
+    "heads": 6,
+    "layers": 3,
+    "ff_dim": 384,
+    "dropout": 0.2,
+    "max_context": 64
+  },
+  "nfkc_entries": 1695,
+  "unicode_version": "15.1.0",
+  "max_input_tokens": 48,
+  "head_sizes": [
+    3,
+    6,
+    6,
+    10,
+    26
+  ],
+  "fp32_weight_bytes": 4129740,
+  "int8_weight_bytes": 1070668,
+  "golden_cases": 21,
+  "golden_purpose": "Implementation parity, not ground-truth accuracy",
+  "files_sha256": {
+    "components/arabic_cmd/include/arabic_cmd_model.h": "7699a5f301216b4e667370c953a7f0837c29417cde08647205ca0e880ba6d493",
+    "components/arabic_cmd/src/arabic_cmd_weights.c": "ba86fcbb6561b425020025d0191c473d45597860a1d1c44718ba1773846985ac",
+    "components/arabic_cmd/include/arabic_cmd_golden.h": "490039f346d5a441f5e15f57c03e243bb7b62891158cd83de85945dc43e25f66",
+    "golden/golden_cases.json": "4748c2267583c7570396010f92aafa7a356f9f45e3ad1c9804ddbbe335e4a1c4"
+  }
+}

@@ -1,0 +1,4664 @@
+{
+  "threshold": null,
+  "gate_note": "No gate requested",
+  "metadata": {
+    "kind": "encoder",
+    "seed": 37,
+    "trainable_parameters": 1016691,
+    "checkpoint_bytes": 12248749,
+    "int8_weight_bytes_estimate": 1016691,
+    "benchmark": {
+      "median_ms": 5.51679999625776,
+      "p95_ms": 8.967399975517765,
+      "samples": 100,
+      "warmup": 10,
+      "device": "cpu",
+      "threads": 2,
+      "gpu_synchronized": false,
+      "python": "3.13.17",
+      "torch": "2.15.0+cpu",
+      "platform": "Windows-10-10.0.19045-SP0",
+      "method": "batch-one normalize, tokenize, predict, validate; checkpoint preloaded"
+    }
+  },
+  "ids": [
+    "dev-i01",
+    "dev-i02",
+    "dev-i03",
+    "dev-i04",
+    "dev-i05",
+    "dev-i06",
+    "dev-i07",
+    "dev-i08",
+    "dev-i09",
+    "dev-i10",
+    "dev-i11",
+    "dev-i12",
+    "dev-i13",
+    "dev-i14",
+    "dev-i15",
+    "dev-i16",
+    "dev-i17",
+    "dev-i18",
+    "dev-i19",
+    "dev-i20",
+    "dev-h01",
+    "dev-h02",
+    "dev-h03",
+    "dev-h04",
+    "dev-h05",
+    "dev-h06",
+    "dev-h07",
+    "dev-h08",
+    "dev-h09",
+    "dev-h10",
+    "dev-h11",
+    "dev-h12",
+    "dev-h13",
+    "dev-h14",
+    "dev-h15",
+    "dev-h16",
+    "dev-h17",
+    "dev-h18",
+    "dev-h19",
+    "dev-h20",
+    "dev-n01",
+    "dev-n02",
+    "dev-n03",
+    "dev-n04",
+    "dev-n05",
+    "dev-n06",
+    "dev-n07",
+    "dev-n08",
+    "dev-n09",
+    "dev-n10",
+    "dev-n11",
+    "dev-n12",
+    "dev-n13",
+    "dev-n14",
+    "dev-n15",
+    "dev-n16",
+    "dev-n17",
+    "dev-n18",
+    "dev-n19",
+    "dev-n20",
+    "dev-a01",
+    "dev-a02",
+    "dev-a03",
+    "dev-a04",
+    "dev-a05",
+    "dev-a06",
+    "dev-a07",
+    "dev-a08",
+    "dev-a09",
+    "dev-a10",
+    "dev-a11",
+    "dev-a12",
+    "dev-a13",
+    "dev-a14",
+    "dev-a15",
+    "dev-a16",
+    "dev-a17",
+    "dev-a18",
+    "dev-a19",
+    "dev-a20"
+  ],
+  "raw": {
+    "metrics": {
+      "exact": {
+        "n": 80,
+        "rate": 0.7875,
+        "low": 0.6857763938182242,
+        "high": 0.8628772578296451
+      },
+      "executable_accuracy": {
+        "n": 80,
+        "rate": 0.7875,
+        "low": 0.6857763938182242,
+        "high": 0.8628772578296451
+      },
+      "status_accuracy": {
+        "n": 80,
+        "rate": 0.8,
+        "low": 0.6995355220341885,
+        "high": 0.8729726362070666
+      },
+      "action_accuracy": {
+        "n": 80,
+        "rate": 0.8,
+        "low": 0.6995355220341885,
+        "high": 0.8729726362070666
+      },
+      "device_accuracy": {
+        "n": 80,
+        "rate": 0.8,
+        "low": 0.6995355220341885,
+        "high": 0.8729726362070666
+      },
+      "room_accuracy": {
+        "n": 80,
+        "rate": 0.7875,
+        "low": 0.6857763938182242,
+        "high": 0.8628772578296451
+      },
+      "number_accuracy": {
+        "n": 80,
+        "rate": 0.975,
+        "low": 0.9133539994467789,
+        "high": 0.9931172511018748
+      },
+      "wrong_command_execution": {
+        "n": 60,
+        "rate": 0.0,
+        "low": -6.938893903907228e-18,
+        "high": 0.06017393047793289
+      },
+      "rejection_valid": {
+        "n": 60,
+        "rate": 0.26666666666666666,
+        "low": 0.17132496487078852,
+        "high": 0.3900895360189135
+      },
+      "sequence_valid": {
+        "n": 80,
+        "rate": 1.0,
+        "low": 0.954180263735425,
+        "high": 1.0
+      },
+      "post_validation_valid": {
+        "n": 80,
+        "rate": 1.0,
+        "low": 0.954180263735425,
+        "high": 1.0
+      },
+      "false_execution": {
+        "n": 20,
+        "rate": 0.05,
+        "low": 0.008881219432873136,
+        "high": 0.23613589351256675
+      }
+    },
+    "errors": {
+      "independent": [
+        {
+          "id": "dev-i09",
+          "text": "خلي اللمبة في المطبخ منورة",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_ON",
+            "device": "LIGHT",
+            "room": "KITCHEN",
+            "number": null
+          },
+          "prediction": {
+            "status": "UNSUPPORTED",
+            "action": null,
+            "device": null,
+            "room": null,
+            "number": null
+          }
+        }
+      ],
+      "held_out_combination": [
+        {
+          "id": "dev-h02",
+          "text": "اطفي مروحة غرفة النوم",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_OFF",
+            "device": "FAN",
+            "room": "BEDROOM",
+            "number": null
+          },
+          "prediction": {
+            "status": "UNSUPPORTED",
+            "action": null,
+            "device": null,
+            "room": null,
+            "number": null
+          }
+        },
+        {
+          "id": "dev-h04",
+          "text": "اقفل مكيف الصالة",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_OFF",
+            "device": "AC",
+            "room": "LIVING_ROOM",
+            "number": null
+          },
+          "prediction": {
+            "status": "CLARIFY",
+            "action": null,
+            "device": null,
+            "room": null,
+            "number": null
+          }
+        },
+        {
+          "id": "dev-h07",
+          "text": "فعّل تكييف الصالة",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_ON",
+            "device": "AC",
+            "room": "LIVING_ROOM",
+            "number": null
+          },
+          "prediction": {
+            "status": "CLARIFY",
+            "action": null,
+            "device": null,
+            "room": null,
+            "number": null
+          }
+        },
+        {
+          "id": "dev-h14",
+          "text": "يا ريت تقفل مروحة غرفة النوم",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_OFF",
+            "device": "FAN",
+            "room": "BEDROOM",
+            "number": null
+          },
+          "prediction": {
+            "status": "UNSUPPORTED",
+            "action": null,
+            "device": null,
+            "room": null,
+            "number": null
+          }
+        },
+        {
+          "id": "dev-h16",
+          "text": "خلي تكييف الصالة على 22",
+          "gold": {
+            "status": "OK",
+            "action": "SET",
+            "device": "AC",
+            "room": "LIVING_ROOM",
+            "number": 22
+          },
+          "prediction": {
+            "status": "OK",
+            "action": "SET",
+            "device": "AC",
+            "room": "BATHROOM",
+            "number": 22
+          }
+        }
+      ],
+      "stt_noise": [
+        {
+          "id": "dev-n01",
+          "text": "شغل نور المطبخ،،",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_ON",
+            "device": "LIGHT",
+            "room": "KITCHEN",
+            "number": null
+          },
+          "prediction": {
+            "status": "UNSUPPORTED",
+            "action": null,
+            "device": null,
+            "room": null,
+            "number": null
+          }
+        },
+        {
+          "id": "dev-n02",
+          "text": "اقفل لمبه الصاله",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_OFF",
+            "device": "LIGHT",
+            "room": "LIVING_ROOM",
+            "number": null
+          },
+          "prediction": {
+            "status": "UNSUPPORTED",
+            "action": null,
+            "device": null,
+            "room": null,
+            "number": null
+          }
+        },
+        {
+          "id": "dev-n03",
+          "text": "شغل مروحه اوضه الاطفال",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_ON",
+            "device": "FAN",
+            "room": "KIDS_ROOM",
+            "number": null
+          },
+          "prediction": {
+            "status": "UNSUPPORTED",
+            "action": null,
+            "device": null,
+            "room": null,
+            "number": null
+          }
+        },
+        {
+          "id": "dev-n04",
+          "text": "اطفي تكييف اوضة النوم...",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_OFF",
+            "device": "AC",
+            "room": "BEDROOM",
+            "number": null
+          },
+          "prediction": {
+            "status": "UNSUPPORTED",
+            "action": null,
+            "device": null,
+            "room": null,
+            "number": null
+          }
+        },
+        {
+          "id": "dev-n06",
+          "text": "طفي المروحه فالصاله",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_OFF",
+            "device": "FAN",
+            "room": "LIVING_ROOM",
+            "number": null
+          },
+          "prediction": {
+            "status": "CLARIFY",
+            "action": null,
+            "device": null,
+            "room": null,
+            "number": null
+          }
+        },
+        {
+          "id": "dev-n08",
+          "text": "اقفل التكيف في الصالة",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_OFF",
+            "device": "AC",
+            "room": "LIVING_ROOM",
+            "number": null
+          },
+          "prediction": {
+            "status": "UNSUPPORTED",
+            "action": null,
+            "device": null,
+            "room": null,
+            "number": null
+          }
+        },
+        {
+          "id": "dev-n17",
+          "text": "شغل لمبه اوضه 4!",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_ON",
+            "device": "LIGHT",
+            "room": "ROOM4",
+            "number": null
+          },
+          "prediction": {
+            "status": "UNSUPPORTED",
+            "action": null,
+            "device": null,
+            "room": null,
+            "number": null
+          }
+        },
+        {
+          "id": "dev-n18",
+          "text": "وطى التليفزيون ف الصاله",
+          "gold": {
+            "status": "OK",
+            "action": "DECREASE",
+            "device": "TV",
+            "room": "LIVING_ROOM",
+            "number": null
+          },
+          "prediction": {
+            "status": "UNSUPPORTED",
+            "action": null,
+            "device": null,
+            "room": null,
+            "number": null
+          }
+        },
+        {
+          "id": "dev-n19",
+          "text": "افتح الجرس فالصاله",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_ON",
+            "device": "BELL",
+            "room": "LIVING_ROOM",
+            "number": null
+          },
+          "prediction": {
+            "status": "CLARIFY",
+            "action": null,
+            "device": null,
+            "room": null,
+            "number": null
+          }
+        },
+        {
+          "id": "dev-n20",
+          "text": "خلى مروحه اوضه ٣ على ٧",
+          "gold": {
+            "status": "OK",
+            "action": "SET",
+            "device": "FAN",
+            "room": "ROOM3",
+            "number": 7
+          },
+          "prediction": {
+            "status": "UNSUPPORTED",
+            "action": null,
+            "device": null,
+            "room": null,
+            "number": null
+          }
+        }
+      ],
+      "ambiguous_negative": [
+        {
+          "id": "dev-a16",
+          "text": "خلي التكييف على 24",
+          "gold": {
+            "status": "CLARIFY",
+            "action": null,
+            "device": null,
+            "room": null,
+            "number": null
+          },
+          "prediction": {
+            "status": "OK",
+            "action": "SET",
+            "device": "AC",
+            "room": "LIVING_ROOM",
+            "number": 24
+          }
+        }
+      ]
+    }
+  },
+  "post_validation": {
+    "metrics": {
+      "exact": {
+        "n": 80,
+        "rate": 0.7875,
+        "low": 0.6857763938182242,
+        "high": 0.8628772578296451
+      },
+      "executable_accuracy": {
+        "n": 80,
+        "rate": 0.7875,
+        "low": 0.6857763938182242,
+        "high": 0.8628772578296451
+      },
+      "status_accuracy": {
+        "n": 80,
+        "rate": 0.8,
+        "low": 0.6995355220341885,
+        "high": 0.8729726362070666
+      },
+      "action_accuracy": {
+        "n": 80,
+        "rate": 0.8,
+        "low": 0.6995355220341885,
+        "high": 0.8729726362070666
+      },
+      "device_accuracy": {
+        "n": 80,
+        "rate": 0.8,
+        "low": 0.6995355220341885,
+        "high": 0.8729726362070666
+      },
+      "room_accuracy": {
+        "n": 80,
+        "rate": 0.7875,
+        "low": 0.6857763938182242,
+        "high": 0.8628772578296451
+      },
+      "number_accuracy": {
+        "n": 80,
+        "rate": 0.975,
+        "low": 0.9133539994467789,
+        "high": 0.9931172511018748
+      },
+      "wrong_command_execution": {
+        "n": 60,
+        "rate": 0.0,
+        "low": -6.938893903907228e-18,
+        "high": 0.06017393047793289
+      },
+      "rejection_valid": {
+        "n": 60,
+        "rate": 0.26666666666666666,
+        "low": 0.17132496487078852,
+        "high": 0.3900895360189135
+      },
+      "sequence_valid": {
+        "n": 80,
+        "rate": 1.0,
+        "low": 0.954180263735425,
+        "high": 1.0
+      },
+      "post_validation_valid": {
+        "n": 80,
+        "rate": 1.0,
+        "low": 0.954180263735425,
+        "high": 1.0
+      },
+      "false_execution": {
+        "n": 20,
+        "rate": 0.05,
+        "low": 0.008881219432873136,
+        "high": 0.23613589351256675
+      }
+    },
+    "errors": {
+      "independent": [
+        {
+          "id": "dev-i09",
+          "text": "خلي اللمبة في المطبخ منورة",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_ON",
+            "device": "LIGHT",
+            "room": "KITCHEN",
+            "number": null
+          },
+          "prediction": {
+            "status": "UNSUPPORTED",
+            "action": null,
+            "device": null,
+            "room": null,
+            "number": null
+          }
+        }
+      ],
+      "held_out_combination": [
+        {
+          "id": "dev-h02",
+          "text": "اطفي مروحة غرفة النوم",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_OFF",
+            "device": "FAN",
+            "room": "BEDROOM",
+            "number": null
+          },
+          "prediction": {
+            "status": "UNSUPPORTED",
+            "action": null,
+            "device": null,
+            "room": null,
+            "number": null
+          }
+        },
+        {
+          "id": "dev-h04",
+          "text": "اقفل مكيف الصالة",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_OFF",
+            "device": "AC",
+            "room": "LIVING_ROOM",
+            "number": null
+          },
+          "prediction": {
+            "status": "CLARIFY",
+            "action": null,
+            "device": null,
+            "room": null,
+            "number": null
+          }
+        },
+        {
+          "id": "dev-h07",
+          "text": "فعّل تكييف الصالة",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_ON",
+            "device": "AC",
+            "room": "LIVING_ROOM",
+            "number": null
+          },
+          "prediction": {
+            "status": "CLARIFY",
+            "action": null,
+            "device": null,
+            "room": null,
+            "number": null
+          }
+        },
+        {
+          "id": "dev-h14",
+          "text": "يا ريت تقفل مروحة غرفة النوم",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_OFF",
+            "device": "FAN",
+            "room": "BEDROOM",
+            "number": null
+          },
+          "prediction": {
+            "status": "UNSUPPORTED",
+            "action": null,
+            "device": null,
+            "room": null,
+            "number": null
+          }
+        },
+        {
+          "id": "dev-h16",
+          "text": "خلي تكييف الصالة على 22",
+          "gold": {
+            "status": "OK",
+            "action": "SET",
+            "device": "AC",
+            "room": "LIVING_ROOM",
+            "number": 22
+          },
+          "prediction": {
+            "status": "OK",
+            "action": "SET",
+            "device": "AC",
+            "room": "BATHROOM",
+            "number": 22
+          }
+        }
+      ],
+      "stt_noise": [
+        {
+          "id": "dev-n01",
+          "text": "شغل نور المطبخ،،",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_ON",
+            "device": "LIGHT",
+            "room": "KITCHEN",
+            "number": null
+          },
+          "prediction": {
+            "status": "UNSUPPORTED",
+            "action": null,
+            "device": null,
+            "room": null,
+            "number": null
+          }
+        },
+        {
+          "id": "dev-n02",
+          "text": "اقفل لمبه الصاله",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_OFF",
+            "device": "LIGHT",
+            "room": "LIVING_ROOM",
+            "number": null
+          },
+          "prediction": {
+            "status": "UNSUPPORTED",
+            "action": null,
+            "device": null,
+            "room": null,
+            "number": null
+          }
+        },
+        {
+          "id": "dev-n03",
+          "text": "شغل مروحه اوضه الاطفال",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_ON",
+            "device": "FAN",
+            "room": "KIDS_ROOM",
+            "number": null
+          },
+          "prediction": {
+            "status": "UNSUPPORTED",
+            "action": null,
+            "device": null,
+            "room": null,
+            "number": null
+          }
+        },
+        {
+          "id": "dev-n04",
+          "text": "اطفي تكييف اوضة النوم...",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_OFF",
+            "device": "AC",
+            "room": "BEDROOM",
+            "number": null
+          },
+          "prediction": {
+            "status": "UNSUPPORTED",
+            "action": null,
+            "device": null,
+            "room": null,
+            "number": null
+          }
+        },
+        {
+          "id": "dev-n06",
+          "text": "طفي المروحه فالصاله",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_OFF",
+            "device": "FAN",
+            "room": "LIVING_ROOM",
+            "number": null
+          },
+          "prediction": {
+            "status": "CLARIFY",
+            "action": null,
+            "device": null,
+            "room": null,
+            "number": null
+          }
+        },
+        {
+          "id": "dev-n08",
+          "text": "اقفل التكيف في الصالة",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_OFF",
+            "device": "AC",
+            "room": "LIVING_ROOM",
+            "number": null
+          },
+          "prediction": {
+            "status": "UNSUPPORTED",
+            "action": null,
+            "device": null,
+            "room": null,
+            "number": null
+          }
+        },
+        {
+          "id": "dev-n17",
+          "text": "شغل لمبه اوضه 4!",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_ON",
+            "device": "LIGHT",
+            "room": "ROOM4",
+            "number": null
+          },
+          "prediction": {
+            "status": "UNSUPPORTED",
+            "action": null,
+            "device": null,
+            "room": null,
+            "number": null
+          }
+        },
+        {
+          "id": "dev-n18",
+          "text": "وطى التليفزيون ف الصاله",
+          "gold": {
+            "status": "OK",
+            "action": "DECREASE",
+            "device": "TV",
+            "room": "LIVING_ROOM",
+            "number": null
+          },
+          "prediction": {
+            "status": "UNSUPPORTED",
+            "action": null,
+            "device": null,
+            "room": null,
+            "number": null
+          }
+        },
+        {
+          "id": "dev-n19",
+          "text": "افتح الجرس فالصاله",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_ON",
+            "device": "BELL",
+            "room": "LIVING_ROOM",
+            "number": null
+          },
+          "prediction": {
+            "status": "CLARIFY",
+            "action": null,
+            "device": null,
+            "room": null,
+            "number": null
+          }
+        },
+        {
+          "id": "dev-n20",
+          "text": "خلى مروحه اوضه ٣ على ٧",
+          "gold": {
+            "status": "OK",
+            "action": "SET",
+            "device": "FAN",
+            "room": "ROOM3",
+            "number": 7
+          },
+          "prediction": {
+            "status": "UNSUPPORTED",
+            "action": null,
+            "device": null,
+            "room": null,
+            "number": null
+          }
+        }
+      ],
+      "ambiguous_negative": [
+        {
+          "id": "dev-a16",
+          "text": "خلي التكييف على 24",
+          "gold": {
+            "status": "CLARIFY",
+            "action": null,
+            "device": null,
+            "room": null,
+            "number": null
+          },
+          "prediction": {
+            "status": "OK",
+            "action": "SET",
+            "device": "AC",
+            "room": "LIVING_ROOM",
+            "number": 24
+          }
+        }
+      ]
+    }
+  },
+  "diagnostics": [
+    {
+      "id": "dev-i01",
+      "raw_head_indexes": [
+        0,
+        0,
+        0,
+        4,
+        25
+      ],
+      "head_max_probabilities": [
+        0.9798364043235779,
+        0.9671535491943359,
+        0.9782520532608032,
+        0.9712825417518616,
+        0.9673708081245422
+      ],
+      "gate_score": 0.9671535491943359,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          9,
+          12
+        ],
+        [
+          13,
+          16
+        ],
+        [
+          17,
+          23
+        ],
+        [
+          24,
+          28
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-i02",
+      "raw_head_indexes": [
+        0,
+        0,
+        1,
+        0,
+        25
+      ],
+      "head_max_probabilities": [
+        0.9855631589889526,
+        0.9170002937316895,
+        0.9796507358551025,
+        0.9903478622436523,
+        0.9439989924430847
+      ],
+      "gate_score": 0.9170002937316895,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          12
+        ],
+        [
+          13,
+          18
+        ],
+        [
+          19,
+          25
+        ],
+        [
+          26,
+          31
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-i03",
+      "raw_head_indexes": [
+        0,
+        1,
+        2,
+        1,
+        25
+      ],
+      "head_max_probabilities": [
+        0.9168210029602051,
+        0.9548701643943787,
+        0.9792250990867615,
+        0.9869390726089478,
+        0.9673722386360168
+      ],
+      "gate_score": 0.9168210029602051,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          6,
+          13
+        ],
+        [
+          14,
+          16
+        ],
+        [
+          17,
+          21
+        ],
+        [
+          22,
+          27
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-i04",
+      "raw_head_indexes": [
+        0,
+        0,
+        0,
+        3,
+        25
+      ],
+      "head_max_probabilities": [
+        0.982553243637085,
+        0.9685477018356323,
+        0.9612019062042236,
+        0.9831857681274414,
+        0.9683723449707031
+      ],
+      "gate_score": 0.9612019062042236,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          6,
+          11
+        ],
+        [
+          12,
+          16
+        ],
+        [
+          17,
+          19
+        ],
+        [
+          20,
+          26
+        ],
+        [
+          27,
+          32
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-i05",
+      "raw_head_indexes": [
+        0,
+        1,
+        1,
+        2,
+        25
+      ],
+      "head_max_probabilities": [
+        0.9199970960617065,
+        0.9637743234634399,
+        0.9867117404937744,
+        0.9885632991790771,
+        0.9052703380584717
+      ],
+      "gate_score": 0.9052703380584717,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          10,
+          14
+        ],
+        [
+          15,
+          22
+        ],
+        [
+          23,
+          26
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-i06",
+      "raw_head_indexes": [
+        0,
+        1,
+        0,
+        0,
+        25
+      ],
+      "head_max_probabilities": [
+        0.685021162033081,
+        0.9557244181632996,
+        0.9239826798439026,
+        0.9939544796943665,
+        0.916212797164917
+      ],
+      "gate_score": 0.685021162033081,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          7,
+          11
+        ],
+        [
+          12,
+          17
+        ],
+        [
+          18,
+          24
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-i07",
+      "raw_head_indexes": [
+        0,
+        0,
+        2,
+        1,
+        25
+      ],
+      "head_max_probabilities": [
+        0.9771280288696289,
+        0.8609341979026794,
+        0.9598550200462341,
+        0.9916502237319946,
+        0.9685312509536743
+      ],
+      "gate_score": 0.8609341979026794,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          7,
+          11
+        ],
+        [
+          12,
+          16
+        ],
+        [
+          17,
+          22
+        ],
+        [
+          23,
+          28
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-i08",
+      "raw_head_indexes": [
+        0,
+        1,
+        0,
+        4,
+        25
+      ],
+      "head_max_probabilities": [
+        0.9778397083282471,
+        0.970628559589386,
+        0.9539700746536255,
+        0.9706916809082031,
+        0.9768216013908386
+      ],
+      "gate_score": 0.9539700746536255,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          10,
+          15
+        ],
+        [
+          16,
+          23
+        ],
+        [
+          24,
+          26
+        ],
+        [
+          27,
+          33
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-i09",
+      "raw_head_indexes": [
+        2,
+        0,
+        0,
+        3,
+        25
+      ],
+      "head_max_probabilities": [
+        0.7901176810264587,
+        0.4100242853164673,
+        0.966977596282959,
+        0.9844643473625183,
+        0.7943267822265625
+      ],
+      "gate_score": 0.4100242853164673,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          11,
+          13
+        ],
+        [
+          14,
+          20
+        ],
+        [
+          21,
+          22
+        ],
+        [
+          22,
+          25
+        ],
+        [
+          25,
+          26
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-i10",
+      "raw_head_indexes": [
+        0,
+        1,
+        1,
+        0,
+        25
+      ],
+      "head_max_probabilities": [
+        0.9908343553543091,
+        0.9777596592903137,
+        0.9880213737487793,
+        0.9344256520271301,
+        0.9570712447166443
+      ],
+      "gate_score": 0.9344256520271301,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          6,
+          13
+        ],
+        [
+          14,
+          18
+        ],
+        [
+          19,
+          21
+        ],
+        [
+          22,
+          28
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-i11",
+      "raw_head_indexes": [
+        0,
+        0,
+        2,
+        1,
+        25
+      ],
+      "head_max_probabilities": [
+        0.6437427401542664,
+        0.9745226502418518,
+        0.9782782793045044,
+        0.9697875380516052,
+        0.9527131915092468
+      ],
+      "gate_score": 0.6437427401542664,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          11,
+          15
+        ],
+        [
+          16,
+          21
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-i12",
+      "raw_head_indexes": [
+        0,
+        1,
+        0,
+        2,
+        25
+      ],
+      "head_max_probabilities": [
+        0.9613521695137024,
+        0.9573955535888672,
+        0.9284353256225586,
+        0.9793630838394165,
+        0.9750800728797913
+      ],
+      "gate_score": 0.9284353256225586,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          9,
+          12
+        ],
+        [
+          13,
+          17
+        ],
+        [
+          18,
+          25
+        ],
+        [
+          26,
+          30
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-i13",
+      "raw_head_indexes": [
+        0,
+        0,
+        1,
+        2,
+        25
+      ],
+      "head_max_probabilities": [
+        0.9860180616378784,
+        0.9674728512763977,
+        0.9413269758224487,
+        0.9684937000274658,
+        0.9558091163635254
+      ],
+      "gate_score": 0.9413269758224487,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          8,
+          16
+        ],
+        [
+          17,
+          19
+        ],
+        [
+          20,
+          24
+        ],
+        [
+          25,
+          32
+        ],
+        [
+          33,
+          36
+        ],
+        [
+          36,
+          38
+        ],
+        [
+          39,
+          44
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-i14",
+      "raw_head_indexes": [
+        0,
+        1,
+        0,
+        1,
+        25
+      ],
+      "head_max_probabilities": [
+        0.5605796575546265,
+        0.9823468923568726,
+        0.887917697429657,
+        0.9639948606491089,
+        0.9799292683601379
+      ],
+      "gate_score": 0.5605796575546265,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          7,
+          11
+        ],
+        [
+          12,
+          16
+        ],
+        [
+          17,
+          22
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-i15",
+      "raw_head_indexes": [
+        0,
+        0,
+        0,
+        4,
+        25
+      ],
+      "head_max_probabilities": [
+        0.8708464503288269,
+        0.7192660570144653,
+        0.972740113735199,
+        0.9783231019973755,
+        0.8907163739204407
+      ],
+      "gate_score": 0.7192660570144653,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          6,
+          11
+        ],
+        [
+          12,
+          20
+        ],
+        [
+          21,
+          22
+        ],
+        [
+          22,
+          28
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-i16",
+      "raw_head_indexes": [
+        0,
+        2,
+        2,
+        5,
+        18
+      ],
+      "head_max_probabilities": [
+        0.9443687796592712,
+        0.9874162077903748,
+        0.9805697202682495,
+        0.94087815284729,
+        0.9309278726577759
+      ],
+      "gate_score": 0.9309278726577759,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          10,
+          14
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          17,
+          20
+        ],
+        [
+          21,
+          23
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-i17",
+      "raw_head_indexes": [
+        0,
+        2,
+        1,
+        6,
+        3
+      ],
+      "head_max_probabilities": [
+        0.9496052861213684,
+        0.9811890125274658,
+        0.9827193021774292,
+        0.9432964324951172,
+        0.9604058265686035
+      ],
+      "gate_score": 0.9432964324951172,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          10,
+          15
+        ],
+        [
+          16,
+          20
+        ],
+        [
+          21,
+          22
+        ],
+        [
+          23,
+          26
+        ],
+        [
+          27,
+          28
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-i18",
+      "raw_head_indexes": [
+        0,
+        3,
+        3,
+        0,
+        25
+      ],
+      "head_max_probabilities": [
+        0.9683933854103088,
+        0.9834855794906616,
+        0.968041718006134,
+        0.9760710000991821,
+        0.9431314468383789
+      ],
+      "gate_score": 0.9431314468383789,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          8,
+          19
+        ],
+        [
+          20,
+          22
+        ],
+        [
+          23,
+          29
+        ],
+        [
+          30,
+          34
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-i19",
+      "raw_head_indexes": [
+        0,
+        4,
+        0,
+        7,
+        25
+      ],
+      "head_max_probabilities": [
+        0.9184900522232056,
+        0.9487224817276001,
+        0.9748709797859192,
+        0.9851281046867371,
+        0.9477832913398743
+      ],
+      "gate_score": 0.9184900522232056,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          10,
+          14
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          17,
+          19
+        ],
+        [
+          20,
+          24
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-i20",
+      "raw_head_indexes": [
+        0,
+        0,
+        4,
+        3,
+        25
+      ],
+      "head_max_probabilities": [
+        0.9740952253341675,
+        0.9873722791671753,
+        0.988504946231842,
+        0.9527551531791687,
+        0.9631932377815247
+      ],
+      "gate_score": 0.9527551531791687,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          10,
+          12
+        ],
+        [
+          13,
+          19
+        ],
+        [
+          20,
+          24
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-h01",
+      "raw_head_indexes": [
+        0,
+        0,
+        1,
+        1,
+        25
+      ],
+      "head_max_probabilities": [
+        0.9564753174781799,
+        0.989065408706665,
+        0.9584845900535583,
+        0.9609978795051575,
+        0.960589587688446
+      ],
+      "gate_score": 0.9564753174781799,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          12,
+          17
+        ],
+        [
+          18,
+          22
+        ],
+        [
+          23,
+          28
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-h02",
+      "raw_head_indexes": [
+        2,
+        1,
+        1,
+        1,
+        25
+      ],
+      "head_max_probabilities": [
+        0.47953930497169495,
+        0.9857499599456787,
+        0.9517604112625122,
+        0.964291512966156,
+        0.9511790871620178
+      ],
+      "gate_score": 0.47953930497169495,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          11,
+          15
+        ],
+        [
+          16,
+          21
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-h03",
+      "raw_head_indexes": [
+        0,
+        0,
+        2,
+        0,
+        25
+      ],
+      "head_max_probabilities": [
+        0.4253585934638977,
+        0.984375536441803,
+        0.9208263158798218,
+        0.947208046913147,
+        0.9338586926460266
+      ],
+      "gate_score": 0.4253585934638977,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          12
+        ],
+        [
+          13,
+          15
+        ],
+        [
+          16,
+          22
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-h04",
+      "raw_head_indexes": [
+        1,
+        1,
+        2,
+        0,
+        25
+      ],
+      "head_max_probabilities": [
+        0.7972999215126038,
+        0.9822928309440613,
+        0.8821359872817993,
+        0.9768742918968201,
+        0.8204989433288574
+      ],
+      "gate_score": 0.7972999215126038,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          10,
+          16
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-h05",
+      "raw_head_indexes": [
+        0,
+        0,
+        1,
+        1,
+        25
+      ],
+      "head_max_probabilities": [
+        0.7301130890846252,
+        0.9678329825401306,
+        0.9755612015724182,
+        0.9675649404525757,
+        0.9525887370109558
+      ],
+      "gate_score": 0.7301130890846252,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          10,
+          15
+        ],
+        [
+          16,
+          20
+        ],
+        [
+          21,
+          26
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-h06",
+      "raw_head_indexes": [
+        0,
+        1,
+        1,
+        1,
+        25
+      ],
+      "head_max_probabilities": [
+        0.9632226824760437,
+        0.981381893157959,
+        0.9843770265579224,
+        0.9323461055755615,
+        0.9555743932723999
+      ],
+      "gate_score": 0.9323461055755615,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          8,
+          11
+        ],
+        [
+          12,
+          19
+        ],
+        [
+          20,
+          22
+        ],
+        [
+          23,
+          27
+        ],
+        [
+          28,
+          33
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-h07",
+      "raw_head_indexes": [
+        1,
+        0,
+        2,
+        0,
+        25
+      ],
+      "head_max_probabilities": [
+        0.6526078581809998,
+        0.9508850574493408,
+        0.9115445613861084,
+        0.9741151332855225,
+        0.9044989347457886
+      ],
+      "gate_score": 0.6526078581809998,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          10,
+          16
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-h08",
+      "raw_head_indexes": [
+        0,
+        1,
+        2,
+        0,
+        25
+      ],
+      "head_max_probabilities": [
+        0.9455211758613586,
+        0.9758589863777161,
+        0.946091890335083,
+        0.7297632098197937,
+        0.9737755656242371
+      ],
+      "gate_score": 0.7297632098197937,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          10,
+          16
+        ],
+        [
+          17,
+          21
+        ],
+        [
+          22,
+          28
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-h09",
+      "raw_head_indexes": [
+        0,
+        0,
+        1,
+        1,
+        25
+      ],
+      "head_max_probabilities": [
+        0.7345370054244995,
+        0.9801958203315735,
+        0.9712327122688293,
+        0.9382836818695068,
+        0.9550396800041199
+      ],
+      "gate_score": 0.7345370054244995,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          11,
+          15
+        ],
+        [
+          16,
+          21
+        ],
+        [
+          22,
+          25
+        ],
+        [
+          25,
+          27
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-h10",
+      "raw_head_indexes": [
+        0,
+        1,
+        1,
+        1,
+        25
+      ],
+      "head_max_probabilities": [
+        0.7725695371627808,
+        0.7902729511260986,
+        0.9945736527442932,
+        0.9725692272186279,
+        0.9032443165779114
+      ],
+      "gate_score": 0.7725695371627808,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          11,
+          15
+        ],
+        [
+          16,
+          21
+        ],
+        [
+          22,
+          28
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-h11",
+      "raw_head_indexes": [
+        0,
+        0,
+        2,
+        0,
+        25
+      ],
+      "head_max_probabilities": [
+        0.9598283767700195,
+        0.9197031855583191,
+        0.7220759391784668,
+        0.9595560431480408,
+        0.9724284410476685
+      ],
+      "gate_score": 0.7220759391784668,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          8,
+          12
+        ],
+        [
+          13,
+          15
+        ],
+        [
+          16,
+          22
+        ],
+        [
+          23,
+          28
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-h12",
+      "raw_head_indexes": [
+        0,
+        1,
+        2,
+        0,
+        25
+      ],
+      "head_max_probabilities": [
+        0.9565584063529968,
+        0.9838253855705261,
+        0.8752678036689758,
+        0.9467551112174988,
+        0.9468265771865845
+      ],
+      "gate_score": 0.8752678036689758,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          8,
+          12
+        ],
+        [
+          13,
+          15
+        ],
+        [
+          16,
+          22
+        ],
+        [
+          23,
+          28
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-h13",
+      "raw_head_indexes": [
+        0,
+        0,
+        1,
+        1,
+        25
+      ],
+      "head_max_probabilities": [
+        0.7924138307571411,
+        0.8288968801498413,
+        0.9882247447967529,
+        0.9533555507659912,
+        0.9474027156829834
+      ],
+      "gate_score": 0.7924138307571411,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          7,
+          11
+        ],
+        [
+          12,
+          17
+        ],
+        [
+          18,
+          22
+        ],
+        [
+          23,
+          28
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-h14",
+      "raw_head_indexes": [
+        2,
+        1,
+        1,
+        1,
+        25
+      ],
+      "head_max_probabilities": [
+        0.5024532675743103,
+        0.9716638326644897,
+        0.9541916847229004,
+        0.8502459526062012,
+        0.8694406747817993
+      ],
+      "gate_score": 0.5024532675743103,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          7,
+          11
+        ],
+        [
+          12,
+          17
+        ],
+        [
+          18,
+          22
+        ],
+        [
+          23,
+          28
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-h15",
+      "raw_head_indexes": [
+        0,
+        0,
+        2,
+        0,
+        25
+      ],
+      "head_max_probabilities": [
+        0.9421218037605286,
+        0.9651497602462769,
+        0.9352537393569946,
+        0.9628428816795349,
+        0.9025967717170715
+      ],
+      "gate_score": 0.9025967717170715,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          11
+        ],
+        [
+          12,
+          19
+        ],
+        [
+          20,
+          22
+        ],
+        [
+          23,
+          29
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-h16",
+      "raw_head_indexes": [
+        0,
+        2,
+        2,
+        4,
+        16
+      ],
+      "head_max_probabilities": [
+        0.869549036026001,
+        0.9856564998626709,
+        0.9710394740104675,
+        0.31822773814201355,
+        0.7694651484489441
+      ],
+      "gate_score": 0.31822773814201355,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          10,
+          16
+        ],
+        [
+          17,
+          20
+        ],
+        [
+          21,
+          23
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-h17",
+      "raw_head_indexes": [
+        0,
+        3,
+        1,
+        1,
+        25
+      ],
+      "head_max_probabilities": [
+        0.40261930227279663,
+        0.9781522154808044,
+        0.9318424463272095,
+        0.9670467376708984,
+        0.9460959434509277
+      ],
+      "gate_score": 0.40261930227279663,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          10,
+          14
+        ],
+        [
+          15,
+          20
+        ],
+        [
+          21,
+          25
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-h18",
+      "raw_head_indexes": [
+        0,
+        0,
+        3,
+        5,
+        25
+      ],
+      "head_max_probabilities": [
+        0.960844874382019,
+        0.9845163226127625,
+        0.9368972778320312,
+        0.9507331848144531,
+        0.939461350440979
+      ],
+      "gate_score": 0.9368972778320312,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          16
+        ],
+        [
+          17,
+          19
+        ],
+        [
+          20,
+          24
+        ],
+        [
+          25,
+          26
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-h19",
+      "raw_head_indexes": [
+        0,
+        1,
+        3,
+        5,
+        25
+      ],
+      "head_max_probabilities": [
+        0.8044379949569702,
+        0.9865254163742065,
+        0.9588147401809692,
+        0.8828239440917969,
+        0.9265782237052917
+      ],
+      "gate_score": 0.8044379949569702,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          14
+        ],
+        [
+          15,
+          17
+        ],
+        [
+          18,
+          22
+        ],
+        [
+          23,
+          24
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-h20",
+      "raw_head_indexes": [
+        0,
+        2,
+        3,
+        5,
+        5
+      ],
+      "head_max_probabilities": [
+        0.9523187279701233,
+        0.978959858417511,
+        0.9199816584587097,
+        0.9027677178382874,
+        0.9803536534309387
+      ],
+      "gate_score": 0.9027677178382874,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          8,
+          19
+        ],
+        [
+          20,
+          22
+        ],
+        [
+          23,
+          27
+        ],
+        [
+          28,
+          31
+        ],
+        [
+          32,
+          33
+        ],
+        [
+          34,
+          37
+        ],
+        [
+          38,
+          39
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-n01",
+      "raw_head_indexes": [
+        2,
+        0,
+        0,
+        3,
+        25
+      ],
+      "head_max_probabilities": [
+        0.46857333183288574,
+        0.9705040454864502,
+        0.9860737323760986,
+        0.9776931405067444,
+        0.9383029937744141
+      ],
+      "gate_score": 0.46857333183288574,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          8,
+          14
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-n02",
+      "raw_head_indexes": [
+        2,
+        1,
+        0,
+        0,
+        25
+      ],
+      "head_max_probabilities": [
+        0.440983384847641,
+        0.8989869356155396,
+        0.9604780673980713,
+        0.996441662311554,
+        0.8329319953918457
+      ],
+      "gate_score": 0.440983384847641,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          10,
+          16
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-n03",
+      "raw_head_indexes": [
+        2,
+        0,
+        1,
+        2,
+        25
+      ],
+      "head_max_probabilities": [
+        0.6017369627952576,
+        0.9716241955757141,
+        0.9653712511062622,
+        0.9377989768981934,
+        0.9709470868110657
+      ],
+      "gate_score": 0.6017369627952576,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          10,
+          14
+        ],
+        [
+          15,
+          22
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-n04",
+      "raw_head_indexes": [
+        2,
+        1,
+        2,
+        1,
+        25
+      ],
+      "head_max_probabilities": [
+        0.37862396240234375,
+        0.9791601300239563,
+        0.9815448522567749,
+        0.9683408737182617,
+        0.9531328678131104
+      ],
+      "gate_score": 0.37862396240234375,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          11,
+          15
+        ],
+        [
+          16,
+          21
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-n05",
+      "raw_head_indexes": [
+        0,
+        0,
+        0,
+        3,
+        25
+      ],
+      "head_max_probabilities": [
+        0.9441401958465576,
+        0.9831047654151917,
+        0.9866997003555298,
+        0.977320671081543,
+        0.9601694941520691
+      ],
+      "gate_score": 0.9441401958465576,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          13,
+          19
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-n06",
+      "raw_head_indexes": [
+        1,
+        1,
+        1,
+        0,
+        25
+      ],
+      "head_max_probabilities": [
+        0.9399940967559814,
+        0.9729655981063843,
+        0.9587385058403015,
+        0.8189314603805542,
+        0.8574697971343994
+      ],
+      "gate_score": 0.8189314603805542,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          12,
+          19
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-n07",
+      "raw_head_indexes": [
+        0,
+        0,
+        0,
+        1,
+        25
+      ],
+      "head_max_probabilities": [
+        0.43547847867012024,
+        0.9858093857765198,
+        0.9693026542663574,
+        0.9686981439590454,
+        0.963720440864563
+      ],
+      "gate_score": 0.43547847867012024,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          8,
+          12
+        ],
+        [
+          13,
+          18
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-n08",
+      "raw_head_indexes": [
+        2,
+        1,
+        2,
+        0,
+        25
+      ],
+      "head_max_probabilities": [
+        0.5854726433753967,
+        0.8026815056800842,
+        0.5955745577812195,
+        0.9756548404693604,
+        0.7769859433174133
+      ],
+      "gate_score": 0.5854726433753967,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          11
+        ],
+        [
+          12,
+          14
+        ],
+        [
+          15,
+          21
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-n09",
+      "raw_head_indexes": [
+        0,
+        0,
+        0,
+        4,
+        25
+      ],
+      "head_max_probabilities": [
+        0.7631573677062988,
+        0.9788111448287964,
+        0.983357310295105,
+        0.9401785731315613,
+        0.9626210331916809
+      ],
+      "gate_score": 0.7631573677062988,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          9,
+          15
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-n10",
+      "raw_head_indexes": [
+        0,
+        1,
+        0,
+        0,
+        25
+      ],
+      "head_max_probabilities": [
+        0.7578777074813843,
+        0.8357219099998474,
+        0.9856346249580383,
+        0.99498450756073,
+        0.9587652087211609
+      ],
+      "gate_score": 0.7578777074813843,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          11,
+          13
+        ],
+        [
+          14,
+          20
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-n11",
+      "raw_head_indexes": [
+        0,
+        0,
+        1,
+        2,
+        25
+      ],
+      "head_max_probabilities": [
+        0.5475150346755981,
+        0.9913088083267212,
+        0.7647563219070435,
+        0.8995055556297302,
+        0.911176323890686
+      ],
+      "gate_score": 0.5475150346755981,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          12,
+          14
+        ],
+        [
+          15,
+          21
+        ],
+        [
+          22,
+          27
+        ],
+        [
+          28,
+          35
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-n12",
+      "raw_head_indexes": [
+        0,
+        1,
+        0,
+        3,
+        25
+      ],
+      "head_max_probabilities": [
+        0.7233732342720032,
+        0.9472091197967529,
+        0.8766760230064392,
+        0.8551831841468811,
+        0.8407517075538635
+      ],
+      "gate_score": 0.7233732342720032,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          6,
+          11
+        ],
+        [
+          12,
+          14
+        ],
+        [
+          15,
+          21
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-n13",
+      "raw_head_indexes": [
+        0,
+        0,
+        0,
+        4,
+        25
+      ],
+      "head_max_probabilities": [
+        0.8950271606445312,
+        0.9806444048881531,
+        0.9766122698783875,
+        0.9835528135299683,
+        0.9644688963890076
+      ],
+      "gate_score": 0.8950271606445312,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          10,
+          12
+        ],
+        [
+          13,
+          19
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-n14",
+      "raw_head_indexes": [
+        0,
+        1,
+        1,
+        0,
+        25
+      ],
+      "head_max_probabilities": [
+        0.9643646478652954,
+        0.9350714087486267,
+        0.9814863801002502,
+        0.9945443868637085,
+        0.8665800094604492
+      ],
+      "gate_score": 0.8665800094604492,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          10,
+          16
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-n15",
+      "raw_head_indexes": [
+        0,
+        0,
+        0,
+        3,
+        25
+      ],
+      "head_max_probabilities": [
+        0.9332606792449951,
+        0.977886438369751,
+        0.9913568496704102,
+        0.9886434674263,
+        0.9527221322059631
+      ],
+      "gate_score": 0.9332606792449951,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          9,
+          15
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-n16",
+      "raw_head_indexes": [
+        0,
+        2,
+        2,
+        6,
+        15
+      ],
+      "head_max_probabilities": [
+        0.6357144117355347,
+        0.9739412665367126,
+        0.8690235614776611,
+        0.9535380601882935,
+        0.8684858679771423
+      ],
+      "gate_score": 0.6357144117355347,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          13,
+          17
+        ],
+        [
+          18,
+          19
+        ],
+        [
+          20,
+          23
+        ],
+        [
+          24,
+          26
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-n17",
+      "raw_head_indexes": [
+        2,
+        0,
+        0,
+        8,
+        25
+      ],
+      "head_max_probabilities": [
+        0.709433913230896,
+        0.9786077737808228,
+        0.9745286107063293,
+        0.9427838921546936,
+        0.9266690015792847
+      ],
+      "gate_score": 0.709433913230896,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-n18",
+      "raw_head_indexes": [
+        2,
+        4,
+        3,
+        0,
+        25
+      ],
+      "head_max_probabilities": [
+        0.8765137195587158,
+        0.509186327457428,
+        0.8800473809242249,
+        0.9851431250572205,
+        0.9116510152816772
+      ],
+      "gate_score": 0.509186327457428,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          14
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          17,
+          23
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-n19",
+      "raw_head_indexes": [
+        1,
+        0,
+        4,
+        0,
+        25
+      ],
+      "head_max_probabilities": [
+        0.8937103152275085,
+        0.9548105001449585,
+        0.9895980358123779,
+        0.845241367816925,
+        0.8712168335914612
+      ],
+      "gate_score": 0.845241367816925,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          11,
+          18
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-n20",
+      "raw_head_indexes": [
+        2,
+        2,
+        1,
+        7,
+        6
+      ],
+      "head_max_probabilities": [
+        0.6545190215110779,
+        0.9543598890304565,
+        0.972116231918335,
+        0.9786374568939209,
+        0.8234579563140869
+      ],
+      "gate_score": 0.6545190215110779,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          10,
+          14
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          17,
+          20
+        ],
+        [
+          21,
+          22
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-a01",
+      "raw_head_indexes": [
+        2,
+        4,
+        0,
+        3,
+        25
+      ],
+      "head_max_probabilities": [
+        0.8627877831459045,
+        0.5974284410476685,
+        0.9700570106506348,
+        0.8819052577018738,
+        0.7915238738059998
+      ],
+      "gate_score": 0.5974284410476685,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          7,
+          10
+        ],
+        [
+          11,
+          17
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-a02",
+      "raw_head_indexes": [
+        2,
+        1,
+        0,
+        3,
+        25
+      ],
+      "head_max_probabilities": [
+        0.9880422353744507,
+        0.4488790035247803,
+        0.6050513982772827,
+        0.48421987891197205,
+        0.3476897180080414
+      ],
+      "gate_score": 0.3476897180080414,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          11,
+          15
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-a03",
+      "raw_head_indexes": [
+        2,
+        0,
+        1,
+        3,
+        25
+      ],
+      "head_max_probabilities": [
+        0.9915076494216919,
+        0.32787150144577026,
+        0.3910822868347168,
+        0.31913554668426514,
+        0.5442926287651062
+      ],
+      "gate_score": 0.31913554668426514,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          8,
+          14
+        ],
+        [
+          15,
+          20
+        ],
+        [
+          21,
+          26
+        ],
+        [
+          27,
+          33
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-a04",
+      "raw_head_indexes": [
+        2,
+        2,
+        0,
+        3,
+        25
+      ],
+      "head_max_probabilities": [
+        0.9933968782424927,
+        0.4436287581920624,
+        0.6937441229820251,
+        0.30476588010787964,
+        0.2647375464439392
+      ],
+      "gate_score": 0.2647375464439392,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          8,
+          14
+        ],
+        [
+          15,
+          18
+        ],
+        [
+          19,
+          22
+        ],
+        [
+          23,
+          28
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-a05",
+      "raw_head_indexes": [
+        2,
+        2,
+        0,
+        0,
+        4
+      ],
+      "head_max_probabilities": [
+        0.9850332140922546,
+        0.784686803817749,
+        0.8183134198188782,
+        0.451946496963501,
+        0.34408533573150635
+      ],
+      "gate_score": 0.34408533573150635,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          10,
+          16
+        ],
+        [
+          17,
+          20
+        ],
+        [
+          21,
+          26
+        ],
+        [
+          27,
+          29
+        ],
+        [
+          30,
+          35
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-a06",
+      "raw_head_indexes": [
+        2,
+        0,
+        0,
+        0,
+        25
+      ],
+      "head_max_probabilities": [
+        0.9135403633117676,
+        0.44416406750679016,
+        0.7221217155456543,
+        0.5056891441345215,
+        0.7056893110275269
+      ],
+      "gate_score": 0.44416406750679016,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          8,
+          14
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-a07",
+      "raw_head_indexes": [
+        1,
+        0,
+        0,
+        0,
+        25
+      ],
+      "head_max_probabilities": [
+        0.9559052586555481,
+        0.9643553495407104,
+        0.9629001617431641,
+        0.5964519381523132,
+        0.862852156162262
+      ],
+      "gate_score": 0.5964519381523132,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-a08",
+      "raw_head_indexes": [
+        1,
+        0,
+        1,
+        0,
+        25
+      ],
+      "head_max_probabilities": [
+        0.961765706539154,
+        0.9574506282806396,
+        0.9700964093208313,
+        0.6468124389648438,
+        0.9067181348800659
+      ],
+      "gate_score": 0.6468124389648438,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-a09",
+      "raw_head_indexes": [
+        1,
+        0,
+        0,
+        0,
+        25
+      ],
+      "head_max_probabilities": [
+        0.9831796884536743,
+        0.8430566787719727,
+        0.8368676900863647,
+        0.5162267088890076,
+        0.8451170325279236
+      ],
+      "gate_score": 0.5162267088890076,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          8,
+          14
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-a10",
+      "raw_head_indexes": [
+        1,
+        0,
+        0,
+        0,
+        25
+      ],
+      "head_max_probabilities": [
+        0.9903830885887146,
+        0.8307191729545593,
+        0.9383032917976379,
+        0.7829631567001343,
+        0.7838121056556702
+      ],
+      "gate_score": 0.7829631567001343,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          8,
+          15
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-a11",
+      "raw_head_indexes": [
+        2,
+        0,
+        0,
+        0,
+        25
+      ],
+      "head_max_probabilities": [
+        0.9893940091133118,
+        0.45159459114074707,
+        0.25100868940353394,
+        0.760062038898468,
+        0.5326251983642578
+      ],
+      "gate_score": 0.25100868940353394,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          12,
+          14
+        ],
+        [
+          15,
+          21
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-a12",
+      "raw_head_indexes": [
+        2,
+        1,
+        2,
+        0,
+        25
+      ],
+      "head_max_probabilities": [
+        0.9844494462013245,
+        0.5324445962905884,
+        0.8526327013969421,
+        0.4044688940048218,
+        0.6195477843284607
+      ],
+      "gate_score": 0.4044688940048218,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          10,
+          12
+        ],
+        [
+          13,
+          18
+        ],
+        [
+          19,
+          25
+        ],
+        [
+          26,
+          30
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-a13",
+      "raw_head_indexes": [
+        2,
+        1,
+        0,
+        3,
+        25
+      ],
+      "head_max_probabilities": [
+        0.9887957572937012,
+        0.729659378528595,
+        0.8453419804573059,
+        0.3900609314441681,
+        0.5521000623703003
+      ],
+      "gate_score": 0.3900609314441681,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          9,
+          15
+        ],
+        [
+          16,
+          20
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-a14",
+      "raw_head_indexes": [
+        2,
+        2,
+        2,
+        4,
+        4
+      ],
+      "head_max_probabilities": [
+        0.9911324381828308,
+        0.7622289061546326,
+        0.5807758569717407,
+        0.19598796963691711,
+        0.6443069577217102
+      ],
+      "gate_score": 0.19598796963691711,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          12,
+          14
+        ],
+        [
+          15,
+          21
+        ],
+        [
+          22,
+          25
+        ],
+        [
+          26,
+          27
+        ],
+        [
+          27,
+          28
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-a15",
+      "raw_head_indexes": [
+        1,
+        0,
+        0,
+        4,
+        25
+      ],
+      "head_max_probabilities": [
+        0.8132058382034302,
+        0.9786794185638428,
+        0.2989400625228882,
+        0.9559877514839172,
+        0.9313647747039795
+      ],
+      "gate_score": 0.2989400625228882,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          8,
+          14
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-a16",
+      "raw_head_indexes": [
+        0,
+        2,
+        2,
+        0,
+        18
+      ],
+      "head_max_probabilities": [
+        0.5059183835983276,
+        0.8989173769950867,
+        0.9526362419128418,
+        0.26506853103637695,
+        0.9711490869522095
+      ],
+      "gate_score": 0.26506853103637695,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          12,
+          15
+        ],
+        [
+          16,
+          18
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-a17",
+      "raw_head_indexes": [
+        2,
+        3,
+        4,
+        0,
+        25
+      ],
+      "head_max_probabilities": [
+        0.9635754823684692,
+        0.5082159638404846,
+        0.7384709119796753,
+        0.9666725993156433,
+        0.7943259477615356
+      ],
+      "gate_score": 0.5082159638404846,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          10,
+          12
+        ],
+        [
+          13,
+          19
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-a18",
+      "raw_head_indexes": [
+        2,
+        0,
+        0,
+        5,
+        4
+      ],
+      "head_max_probabilities": [
+        0.968065083026886,
+        0.6363740563392639,
+        0.8616645932197571,
+        0.21237406134605408,
+        0.6464196443557739
+      ],
+      "gate_score": 0.21237406134605408,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          8,
+          12
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-a19",
+      "raw_head_indexes": [
+        1,
+        4,
+        3,
+        0,
+        25
+      ],
+      "head_max_probabilities": [
+        0.993361234664917,
+        0.6440258026123047,
+        0.9635064601898193,
+        0.9050971865653992,
+        0.8232333660125732
+      ],
+      "gate_score": 0.6440258026123047,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          13
+        ],
+        [
+          14,
+          18
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dev-a20",
+      "raw_head_indexes": [
+        2,
+        2,
+        2,
+        5,
+        20
+      ],
+      "head_max_probabilities": [
+        0.9716458320617676,
+        0.9281148314476013,
+        0.7869321703910828,
+        0.338146448135376,
+        0.23325717449188232
+      ],
+      "gate_score": 0.23325717449188232,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          12,
+          14
+        ],
+        [
+          15,
+          19
+        ],
+        [
+          20,
+          21
+        ],
+        [
+          22,
+          25
+        ],
+        [
+          26,
+          28
+        ],
+        [
+          29,
+          33
+        ],
+        [
+          34,
+          39
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    }
+  ]
+}

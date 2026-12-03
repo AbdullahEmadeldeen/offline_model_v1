@@ -1,0 +1,215 @@
+[
+  {
+    "text": "شغل نور المطبخ",
+    "prediction": {
+      "status": "OK",
+      "action": "TURN_ON",
+      "device": "LIGHT",
+      "room": "KITCHEN",
+      "number": null
+    },
+    "diagnostics": {
+      "raw_head_indexes": [
+        0,
+        0,
+        0,
+        3,
+        25
+      ],
+      "head_max_probabilities": [
+        0.9172798991203308,
+        0.9753859639167786,
+        0.973339855670929,
+        0.9788020849227905,
+        0.9639227390289307
+      ],
+      "gate_score": 0.9172798991203308,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          8,
+          14
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "raw_model_output": {
+        "status": "OK",
+        "action": "TURN_ON",
+        "device": "LIGHT",
+        "room": "KITCHEN",
+        "number": null
+      },
+      "post_gate_output": {
+        "status": "OK",
+        "action": "TURN_ON",
+        "device": "LIGHT",
+        "room": "KITCHEN",
+        "number": null
+      },
+      "validation_reason": "EXECUTABLE",
+      "executable": true,
+      "normalized_text": "شغل نور المطبخ",
+      "threshold": null
+    }
+  },
+  {
+    "text": "ممكن تطفي المروحة في أوضة الأطفال",
+    "prediction": {
+      "status": "OK",
+      "action": "TURN_OFF",
+      "device": "FAN",
+      "room": "KIDS_ROOM",
+      "number": null
+    },
+    "diagnostics": {
+      "raw_head_indexes": [
+        0,
+        1,
+        1,
+        2,
+        25
+      ],
+      "head_max_probabilities": [
+        0.9515907168388367,
+        0.9729664325714111,
+        0.9703044295310974,
+        0.9693490266799927,
+        0.966528594493866
+      ],
+      "gate_score": 0.9515907168388367,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          10,
+          17
+        ],
+        [
+          18,
+          20
+        ],
+        [
+          21,
+          25
+        ],
+        [
+          26,
+          33
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "raw_model_output": {
+        "status": "OK",
+        "action": "TURN_OFF",
+        "device": "FAN",
+        "room": "KIDS_ROOM",
+        "number": null
+      },
+      "post_gate_output": {
+        "status": "OK",
+        "action": "TURN_OFF",
+        "device": "FAN",
+        "room": "KIDS_ROOM",
+        "number": null
+      },
+      "validation_reason": "EXECUTABLE",
+      "executable": true,
+      "normalized_text": "ممكن تطفي المروحة في اوضة الاطفال",
+      "threshold": null
+    }
+  },
+  {
+    "text": "شغل نور المكتب",
+    "prediction": {
+      "status": "UNSUPPORTED",
+      "action": null,
+      "device": null,
+      "room": null,
+      "number": null
+    },
+    "diagnostics": {
+      "raw_head_indexes": [
+        2,
+        0,
+        0,
+        0,
+        25
+      ],
+      "head_max_probabilities": [
+        0.8136456608772278,
+        0.8290522694587708,
+        0.7124971151351929,
+        0.38756364583969116,
+        0.6858181953430176
+      ],
+      "gate_score": 0.38756364583969116,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          8,
+          14
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "raw_model_output": {
+        "status": "UNSUPPORTED",
+        "action": null,
+        "device": null,
+        "room": null,
+        "number": null
+      },
+      "post_gate_output": {
+        "status": "UNSUPPORTED",
+        "action": null,
+        "device": null,
+        "room": null,
+        "number": null
+      },
+      "validation_reason": "UNSUPPORTED",
+      "executable": false,
+      "normalized_text": "شغل نور المكتب",
+      "threshold": null
+    }
+  }
+]

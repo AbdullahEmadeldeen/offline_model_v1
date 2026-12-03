@@ -1,0 +1,140 @@
+{
+  "train_sha256": "7d051fd4f130ed1d6881387984119d4ec10a73ceb997d1acbc87e504701fba26",
+  "tokenizer_sha256": "3565b50b3d068324347f138a9728079e6cd453820710ba45a442bc761d752e10",
+  "vocabulary_size": 637,
+  "fit_split": "train",
+  "splits": {
+    "train": {
+      "rows": 8400,
+      "unique_words": 393,
+      "word_occurrences": 58890,
+      "unseen_words": [],
+      "unknown_tokens": 0,
+      "length_p95": 12,
+      "length_max": 16
+    },
+    "val": {
+      "rows": 1800,
+      "unique_words": 221,
+      "word_occurrences": 13154,
+      "unseen_words": [
+        "الجو",
+        "النهاردة",
+        "جميل",
+        "خليها",
+        "عالي",
+        "كمان",
+        "لمدة",
+        "مع",
+        "وافتح",
+        "وطفي",
+        "وفعل",
+        "وكمان",
+        "ووقف",
+        "وولع"
+      ],
+      "unknown_tokens": 0,
+      "length_p95": 13,
+      "length_max": 19
+    },
+    "test": {
+      "rows": 1800,
+      "unique_words": 224,
+      "word_occurrences": 12990,
+      "unseen_words": [
+        "اضبطلي",
+        "اظبطلي",
+        "التبريد",
+        "ايه",
+        "جوا",
+        "حالة",
+        "خليلي",
+        "خمسين",
+        "كمان",
+        "للازرق",
+        "لمدة",
+        "لون",
+        "مفتوح",
+        "مقفول",
+        "وافتح",
+        "وضع",
+        "وطفي",
+        "وفعل",
+        "وكمان",
+        "ولا",
+        "وولع"
+      ],
+      "unknown_tokens": 0,
+      "length_p95": 13,
+      "length_max": 19
+    },
+    "coverage_challenge": {
+      "rows": 243,
+      "unique_words": 129,
+      "word_occurrences": 2423,
+      "unseen_words": [
+        "اذا",
+        "الجنينة",
+        "تبقى",
+        "خمس",
+        "طالب",
+        "كان",
+        "للاخضر",
+        "لما",
+        "لون",
+        "ليه",
+        "مانع",
+        "مفيش",
+        "منك",
+        "وافتح",
+        "وكمان",
+        "ونص"
+      ],
+      "unknown_tokens": 0,
+      "length_p95": 18,
+      "length_max": 19
+    },
+    "dev_challenge": {
+      "rows": 80,
+      "unique_words": 115,
+      "word_occurrences": 375,
+      "unseen_words": [
+        "اطفيه",
+        "تقف",
+        "خليها",
+        "خمسين",
+        "منورة",
+        "يتفتح"
+      ],
+      "unknown_tokens": 0,
+      "length_p95": 9,
+      "length_max": 11
+    },
+    "final_challenge": {
+      "rows": 80,
+      "unique_words": 123,
+      "word_occurrences": 376,
+      "unseen_words": [
+        "تنور",
+        "شغالة",
+        "لمدة",
+        "مفتوح",
+        "مقفولة",
+        "مولع",
+        "يقف"
+      ],
+      "unknown_tokens": 0,
+      "length_p95": 9,
+      "length_max": 11
+    },
+    "human_authored": {
+      "rows": 0,
+      "unique_words": 0,
+      "word_occurrences": 0,
+      "unseen_words": [],
+      "unknown_tokens": 0,
+      "length_p95": 0,
+      "length_max": 0
+    }
+  }
+}

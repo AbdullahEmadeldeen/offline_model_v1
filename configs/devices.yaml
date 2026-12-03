@@ -1,6 +1,26 @@
 # MOCK experiment assumption; replace only after a household installation survey.
 installed:
-  LIGHT: [LIVING_ROOM, BEDROOM, KIDS_ROOM, KITCHEN, BATHROOM]
-  FAN: [LIVING_ROOM, BEDROOM, KIDS_ROOM]
-  AC: [LIVING_ROOM, BEDROOM]
+  LIGHT: [LIVING_ROOM, BEDROOM, KIDS_ROOM, KITCHEN, BATHROOM, ROOM1, ROOM2, ROOM3, ROOM4]
+  FAN: [LIVING_ROOM, BEDROOM, KIDS_ROOM, ROOM1, ROOM2, ROOM3, ROOM4]
+  AC: [LIVING_ROOM, BEDROOM, ROOM1, ROOM2, ROOM3]
+  TV: [LIVING_ROOM, BEDROOM, ROOM1]
+  BELL: [LIVING_ROOM, KITCHEN]
+
+capabilities:
+  LIGHT:
+    actions: [TURN_ON, TURN_OFF, SET, INCREASE, DECREASE]
+    number_range: [1, 10]
+  FAN:
+    actions: [TURN_ON, TURN_OFF, SET, INCREASE, DECREASE]
+    number_range: [1, 10]
+  AC:
+    actions: [TURN_ON, TURN_OFF, SET, INCREASE, DECREASE]
+    number_range: [16, 30]
+  TV:
+    actions: [TURN_ON, TURN_OFF, SET, INCREASE, DECREASE]
+    number_range: [1, 10]
+  BELL:
+    actions: [TURN_ON, TURN_OFF]
+    number_range: null
+
 unmapped_room_aliases: [الصالون]

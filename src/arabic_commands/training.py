@@ -18,7 +18,7 @@ from .datasets import CommandDataset, collate_decoder, collate_encoder, read_jso
 from .decoder import Decoder
 from .encoder import Encoder, masked_loss
 from .normalization import VERSION, CONFIG
-from .schema import ACTIONS, DEVICES, ROOMS, STATUSES
+from .schema import HEAD_SIZES, label_maps
 from .tokenizer import extended_vocab_size, load, tokenizer_hash
 
 
@@ -58,8 +58,10 @@ def _loss(kind: str, model, batch, device: torch.device, label_smoothing: float 
 
 
 def train_one(root: Path, cfg: dict, kind: str, seed: int) -> Path:
-    if kind not in ("encoder", "decoder"):
-        raise ValueError(kind)
+    if kind != "encoder":
+        raise ValueError("v1.2 supports encoder training only; legacy decoder cannot encode this schema")
+    from .provenance import verify_training_inputs
+    verify_training_inputs(root, cfg)
     seed_all(seed)
     tokenizer_path = root / "artifacts/tokenizer.json"
     tokenizer = load(tokenizer_path)
@@ -79,6 +81,10 @@ def train_one(root: Path, cfg: dict, kind: str, seed: int) -> Path:
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
     run_dir = root / "artifacts/runs" / f"{kind}-seed{seed}-{stamp}"
     run_dir.mkdir(parents=True, exist_ok=False)
+    import shutil
+    shutil.copy2(tokenizer_path, run_dir / "tokenizer.json")
+    shutil.copy2(root / "artifacts/tokenizer_metadata.json", run_dir / "tokenizer_metadata.json")
+    shutil.copy2(root / "data/generated/manifest.json", run_dir / "data_manifest.json")
     history, best = [], float("inf")
     data_hash = hashlib.sha256((root / "data/generated/manifest.json").read_bytes()).hexdigest()
     for epoch in range(1, cfg["epochs"] + 1):
@@ -101,12 +107,13 @@ def train_one(root: Path, cfg: dict, kind: str, seed: int) -> Path:
         row = {"epoch": epoch, "train_loss": sum(train_losses) / len(train_losses),
                "val_loss": sum(val_losses) / len(val_losses)}
         history.append(row)
+        print(f"[{kind} seed={seed}] epoch {epoch}/{cfg['epochs']} train_loss={row['train_loss']:.4f} val_loss={row['val_loss']:.4f}", flush=True)
         if row["val_loss"] < best:
             best = row["val_loss"]
             torch.save({"kind": kind, "model_state": model.state_dict(), "model_config": cfg["model"],
                         "max_input_tokens": cfg["max_input_tokens"], "seed": seed,
-                        "label_maps": {"status": STATUSES, "action": (*ACTIONS, "NONE"),
-                                       "device": (*DEVICES, "NONE"), "room": (*ROOMS, "NONE")},
+                        "head_sizes": HEAD_SIZES,
+                        "label_maps": label_maps(),
                         "tokenizer_hash": tokenizer_hash(tokenizer_path), "data_manifest_hash": data_hash,
                         "normalization_version": VERSION, "preprocessing_config": {**CONFIG, "max_input_tokens": cfg["max_input_tokens"]},
                         "history": history.copy(),

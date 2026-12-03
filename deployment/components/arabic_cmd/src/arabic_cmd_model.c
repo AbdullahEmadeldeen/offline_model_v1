@@ -121,15 +121,14 @@ arabic_cmd_err_t arabic_cmd_infer_tokens(const uint16_t *ids, int token_count,
     for (int l = 0; l < ARABIC_CMD_LAYERS; l++) {
         /* 2a. Q, K, V projections */
         for (int t = 0; t < token_count; t++) {
-            float qkv[3 * ARABIC_CMD_D_MODEL];
 #if ARABIC_CMD_USE_INT8
-            linear_i8(qkv, 3 * D, ws->x + t * D, D, g_w_in_proj_i8[l], g_s_in_proj[l], g_b_in_proj[l]);
+            linear_i8(ws->qkv, 3 * D, ws->x + t * D, D, g_w_in_proj_i8[l], g_s_in_proj[l], g_b_in_proj[l]);
 #else
-            linear_f32(qkv, 3 * D, ws->x + t * D, D, g_w_in_proj_f32[l], g_b_in_proj[l]);
+            linear_f32(ws->qkv, 3 * D, ws->x + t * D, D, g_w_in_proj_f32[l], g_b_in_proj[l]);
 #endif
-            memcpy(ws->q + t * D, qkv, (size_t)D * sizeof(float));
-            memcpy(ws->k + t * D, qkv + D, (size_t)D * sizeof(float));
-            memcpy(ws->v + t * D, qkv + 2 * D, (size_t)D * sizeof(float));
+            memcpy(ws->q + t * D, ws->qkv, (size_t)D * sizeof(float));
+            memcpy(ws->k + t * D, ws->qkv + D, (size_t)D * sizeof(float));
+            memcpy(ws->v + t * D, ws->qkv + 2 * D, (size_t)D * sizeof(float));
         }
 
         /* 2b. Multi-Head Self-Attention (ignoring any PAD tokens if present) */
@@ -182,15 +181,14 @@ arabic_cmd_err_t arabic_cmd_infer_tokens(const uint16_t *ids, int token_count,
 
         /* 2c. Output projection + Residual + LayerNorm1, then FFN(ReLU) + Residual + LayerNorm2 */
         for (int t = 0; t < token_count; t++) {
-            float proj[ARABIC_CMD_D_MODEL];
 #if ARABIC_CMD_USE_INT8
-            linear_i8(proj, D, ws->attn + t * D, D, g_w_out_proj_i8[l], g_s_out_proj[l], g_b_out_proj[l]);
+            linear_i8(ws->proj, D, ws->attn + t * D, D, g_w_out_proj_i8[l], g_s_out_proj[l], g_b_out_proj[l]);
 #else
-            linear_f32(proj, D, ws->attn + t * D, D, g_w_out_proj_f32[l], g_b_out_proj[l]);
+            linear_f32(ws->proj, D, ws->attn + t * D, D, g_w_out_proj_f32[l], g_b_out_proj[l]);
 #endif
             float *xt = ws->x + t * D;
             for (int d = 0; d < D; d++) {
-                xt[d] += proj[d];
+                xt[d] += ws->proj[d];
             }
             layer_norm_inplace(xt, D, g_w_norm1[l], g_b_norm1[l]);
 
@@ -232,53 +230,76 @@ arabic_cmd_err_t arabic_cmd_infer_tokens(const uint16_t *ids, int token_count,
         }
     }
 
-    /* 4. Four Classification Heads */
-    float l0[3], l1[3], l2[4], l3[6];
+    /* 4. Five Classification Heads */
+    float l0[ARABIC_CMD_HEAD0_SIZE];
+    float l1[ARABIC_CMD_HEAD1_SIZE];
+    float l2[ARABIC_CMD_HEAD2_SIZE];
+    float l3[ARABIC_CMD_HEAD3_SIZE];
+    float l4[ARABIC_CMD_HEAD4_SIZE];
 #if ARABIC_CMD_USE_INT8
-    linear_i8(l0, 3, ws->pooled, D, g_w_head0_i8, g_s_head0, g_b_head0);
-    linear_i8(l1, 3, ws->pooled, D, g_w_head1_i8, g_s_head1, g_b_head1);
-    linear_i8(l2, 4, ws->pooled, D, g_w_head2_i8, g_s_head2, g_b_head2);
-    linear_i8(l3, 6, ws->pooled, D, g_w_head3_i8, g_s_head3, g_b_head3);
+    linear_i8(l0, ARABIC_CMD_HEAD0_SIZE, ws->pooled, D, g_w_head0_i8, g_s_head0, g_b_head0);
+    linear_i8(l1, ARABIC_CMD_HEAD1_SIZE, ws->pooled, D, g_w_head1_i8, g_s_head1, g_b_head1);
+    linear_i8(l2, ARABIC_CMD_HEAD2_SIZE, ws->pooled, D, g_w_head2_i8, g_s_head2, g_b_head2);
+    linear_i8(l3, ARABIC_CMD_HEAD3_SIZE, ws->pooled, D, g_w_head3_i8, g_s_head3, g_b_head3);
+    linear_i8(l4, ARABIC_CMD_HEAD4_SIZE, ws->pooled, D, g_w_head4_i8, g_s_head4, g_b_head4);
 #else
-    linear_f32(l0, 3, ws->pooled, D, g_w_head0_f32, g_b_head0);
-    linear_f32(l1, 3, ws->pooled, D, g_w_head1_f32, g_b_head1);
-    linear_f32(l2, 4, ws->pooled, D, g_w_head2_f32, g_b_head2);
-    linear_f32(l3, 6, ws->pooled, D, g_w_head3_f32, g_b_head3);
+    linear_f32(l0, ARABIC_CMD_HEAD0_SIZE, ws->pooled, D, g_w_head0_f32, g_b_head0);
+    linear_f32(l1, ARABIC_CMD_HEAD1_SIZE, ws->pooled, D, g_w_head1_f32, g_b_head1);
+    linear_f32(l2, ARABIC_CMD_HEAD2_SIZE, ws->pooled, D, g_w_head2_f32, g_b_head2);
+    linear_f32(l3, ARABIC_CMD_HEAD3_SIZE, ws->pooled, D, g_w_head3_f32, g_b_head3);
+    linear_f32(l4, ARABIC_CMD_HEAD4_SIZE, ws->pooled, D, g_w_head4_f32, g_b_head4);
 #endif
 
-    int idx0 = softmax_argmax(l0, 3, &out->head_probs[0]);
-    int idx1 = softmax_argmax(l1, 3, &out->head_probs[1]);
-    int idx2 = softmax_argmax(l2, 4, &out->head_probs[2]);
-    int idx3 = softmax_argmax(l3, 6, &out->head_probs[3]);
+    int idx0 = softmax_argmax(l0, ARABIC_CMD_HEAD0_SIZE, &out->head_probs[0]);
+    int idx1 = softmax_argmax(l1, ARABIC_CMD_HEAD1_SIZE, &out->head_probs[1]);
+    int idx2 = softmax_argmax(l2, ARABIC_CMD_HEAD2_SIZE, &out->head_probs[2]);
+    int idx3 = softmax_argmax(l3, ARABIC_CMD_HEAD3_SIZE, &out->head_probs[3]);
+    int idx4 = softmax_argmax(l4, ARABIC_CMD_HEAD4_SIZE, &out->head_probs[4]);
 
     float min_p = out->head_probs[0];
-    for (int i = 1; i < 4; i++) {
+    for (int i = 1; i < 5; i++) {
         if (out->head_probs[i] < min_p) min_p = out->head_probs[i];
     }
     out->confidence = min_p;
     out->token_count = token_count;
 
-    /* 5. Schema Null Rule & Installation Validation */
+    /* 5. Schema Null Rule, Number Rule, Installation & Capability Validation */
     out->status = (arabic_cmd_status_t)idx0;
     if (out->status != CMD_STATUS_OK) {
         out->action = CMD_ACTION_NONE;
         out->device = CMD_DEVICE_NONE;
         out->room = CMD_ROOM_NONE;
+        out->number = -1;
         out->executable = false;
         out->reason = (out->status == CMD_STATUS_CLARIFY) ? CMD_REASON_CLARIFY : CMD_REASON_UNSUPPORTED;
     } else {
         out->action = (arabic_cmd_action_t)idx1;
         out->device = (arabic_cmd_device_t)idx2;
         out->room = (arabic_cmd_room_t)idx3;
+        out->number = (idx4 >= 0 && idx4 < (ARABIC_CMD_HEAD4_SIZE - 1)) ? g_arabic_cmd_number_values[idx4] : -1;
+
         if (out->action >= CMD_ACTION_NONE || out->device >= CMD_DEVICE_NONE || out->room >= CMD_ROOM_NONE) {
             out->executable = false;
             out->reason = CMD_REASON_UNSUPPORTED;
-        } else if (g_arabic_cmd_installed[out->device][out->room]) {
-            out->executable = true;
-            out->reason = CMD_REASON_EXECUTABLE;
-        } else {
+        } else if (out->action == CMD_ACTION_SET && out->number < 0) {
+            out->executable = false;
+            out->reason = CMD_REASON_NUMBER_RULE;
+        } else if (out->action != CMD_ACTION_SET && out->number >= 0) {
+            out->executable = false;
+            out->reason = CMD_REASON_NUMBER_RULE;
+        } else if (!g_arabic_cmd_installed[out->device][out->room]) {
             out->executable = false;
             out->reason = CMD_REASON_NOT_INSTALLED;
+        } else if ((g_arabic_cmd_action_mask[out->device] & (1u << (unsigned)out->action)) == 0u) {
+            out->executable = false;
+            out->reason = CMD_REASON_UNSUPPORTED_CAPABILITY;
+        } else if (out->action == CMD_ACTION_SET &&
+                   (out->number < g_arabic_cmd_num_min[out->device] || out->number > g_arabic_cmd_num_max[out->device])) {
+            out->executable = false;
+            out->reason = CMD_REASON_OUT_OF_RANGE;
+        } else {
+            out->executable = true;
+            out->reason = CMD_REASON_EXECUTABLE;
         }
     }
     return ARABIC_CMD_OK;
@@ -289,6 +310,7 @@ arabic_cmd_err_t arabic_cmd_predict(const char *utf8_in, arabic_cmd_workspace_t 
         return ARABIC_CMD_ERR_INVALID_ARG;
     }
     memset(out, 0, sizeof(*out));
+    out->number = -1;
     int64_t t0 = GET_TIME_US();
 
     arabic_cmd_err_t err = arabic_cmd_normalize(utf8_in, out->normalized, sizeof(out->normalized));
@@ -314,21 +336,27 @@ const char *arabic_cmd_status_str(arabic_cmd_status_t v) {
 }
 
 const char *arabic_cmd_action_str(arabic_cmd_action_t v) {
-    static const char *const kNames[] = {"TURN_ON", "TURN_OFF", "null"};
+    static const char *const kNames[] = {"TURN_ON", "TURN_OFF", "SET", "INCREASE", "DECREASE", "null"};
     return (v >= 0 && v <= CMD_ACTION_NONE) ? kNames[v] : "INVALID";
 }
 
 const char *arabic_cmd_device_str(arabic_cmd_device_t v) {
-    static const char *const kNames[] = {"LIGHT", "FAN", "AC", "null"};
+    static const char *const kNames[] = {"LIGHT", "FAN", "AC", "TV", "BELL", "null"};
     return (v >= 0 && v <= CMD_DEVICE_NONE) ? kNames[v] : "INVALID";
 }
 
 const char *arabic_cmd_room_str(arabic_cmd_room_t v) {
-    static const char *const kNames[] = {"LIVING_ROOM", "BEDROOM", "KIDS_ROOM", "KITCHEN", "BATHROOM", "null"};
+    static const char *const kNames[] = {
+        "LIVING_ROOM", "BEDROOM", "KIDS_ROOM", "KITCHEN", "BATHROOM",
+        "ROOM1", "ROOM2", "ROOM3", "ROOM4", "null"
+    };
     return (v >= 0 && v <= CMD_ROOM_NONE) ? kNames[v] : "INVALID";
 }
 
 const char *arabic_cmd_reason_str(arabic_cmd_reason_t v) {
-    static const char *const kNames[] = {"EXECUTABLE", "NOT_INSTALLED", "CLARIFY", "UNSUPPORTED"};
-    return (v >= 0 && v <= CMD_REASON_UNSUPPORTED) ? kNames[v] : "INVALID";
+    static const char *const kNames[] = {
+        "EXECUTABLE", "NOT_INSTALLED", "CLARIFY", "UNSUPPORTED",
+        "NUMBER_RULE", "UNSUPPORTED_CAPABILITY", "OUT_OF_RANGE"
+    };
+    return (v >= 0 && v <= CMD_REASON_OUT_OF_RANGE) ? kNames[v] : "INVALID";
 }

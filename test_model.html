@@ -116,7 +116,7 @@
     .badge.bad { background: rgba(239, 68, 68, 0.16); color: var(--bad); border: 1px solid var(--bad); }
     .fields {
       display: grid;
-      grid-template-columns: repeat(4, minmax(110px, 1fr));
+      grid-template-columns: repeat(5, minmax(100px, 1fr));
       gap: 10px;
       margin-bottom: 12px;
     }
@@ -180,8 +180,10 @@
       </div>
       <div class="chips" aria-label="Quick examples">
         <button type="button" class="chip" data-text="شغل نور المطبخ">شغل نور المطبخ</button>
-        <button type="button" class="chip" data-text="اطفي لمبه الصاله">اطفي لمبه الصاله</button>
-        <button type="button" class="chip" data-text="ممكن تطفي المكيف بتاع الصالة">ممكن تطفي المكيف بتاع الصالة</button>
+        <button type="button" class="chip" data-text="خلي تكييف اوضة 1 على 24">خلي تكييف اوضة 1 على 24</button>
+        <button type="button" class="chip" data-text="علي صوت التيليفزيون في الصالة شوية">علي صوت التيليفزيون في الصالة شوية</button>
+        <button type="button" class="chip" data-text="وطي مروحة أوضة 2">وطي مروحة أوضة 2</button>
+        <button type="button" class="chip" data-text="شغل الجرس في المطبخ">شغل الجرس في المطبخ</button>
         <button type="button" class="chip" data-text="شغل مروحة المطبخ">شغل مروحة المطبخ (غير مثبتة)</button>
         <button type="button" class="chip" data-text="افتح النور">افتح النور (CLARIFY)</button>
         <button type="button" class="chip" data-text="متشغلش نور المطبخ">متشغلش نور المطبخ (NEGATION)</button>
@@ -280,6 +282,7 @@
             <div class="field"><div class="field-label">action</div><div class="field-val">${esc(valStr(r.record.action))}</div></div>
             <div class="field"><div class="field-label">device</div><div class="field-val">${esc(valStr(r.record.device))}</div></div>
             <div class="field"><div class="field-label">room</div><div class="field-val">${esc(valStr(r.record.room))}</div></div>
+            <div class="field"><div class="field-label">number</div><div class="field-val">${esc(valStr(r.record.number))}</div></div>
           </div>
           <div class="metrics">
             <span>Model inference: <strong>${r.inference_ms.toFixed(2)} ms</strong></span>
@@ -294,7 +297,7 @@
         historyCard.style.display = "block";
         const tr = document.createElement("tr");
         const recSummary = r.record.status === "OK"
-          ? `${r.record.action} / ${r.record.device} / ${r.record.room}`
+          ? `${r.record.action} / ${r.record.device} / ${r.record.room}${r.record.number !== null && r.record.number !== undefined ? " / " + r.record.number : ""}`
           : r.record.status;
         tr.innerHTML = `
           <td dir="auto">${esc(payload.input)}</td>

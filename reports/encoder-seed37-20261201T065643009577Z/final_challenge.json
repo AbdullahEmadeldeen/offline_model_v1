@@ -1,0 +1,4932 @@
+{
+  "threshold": null,
+  "gate_note": "No gate requested",
+  "metadata": {
+    "kind": "encoder",
+    "seed": 37,
+    "trainable_parameters": 1016691,
+    "checkpoint_bytes": 12248749,
+    "int8_weight_bytes_estimate": 1016691,
+    "benchmark": {
+      "median_ms": 10.28599998971913,
+      "p95_ms": 35.94179998617619,
+      "samples": 100,
+      "warmup": 10,
+      "device": "cpu",
+      "threads": 2,
+      "gpu_synchronized": false,
+      "python": "3.13.17",
+      "torch": "2.15.0+cpu",
+      "platform": "Windows-10-10.0.19045-SP0",
+      "method": "batch-one normalize, tokenize, predict, validate; checkpoint preloaded"
+    }
+  },
+  "ids": [
+    "final-i01",
+    "final-i02",
+    "final-i03",
+    "final-i04",
+    "final-i05",
+    "final-i06",
+    "final-i07",
+    "final-i08",
+    "final-i09",
+    "final-i10",
+    "final-i11",
+    "final-i12",
+    "final-i13",
+    "final-i14",
+    "final-i15",
+    "final-i16",
+    "final-i17",
+    "final-i18",
+    "final-i19",
+    "final-i20",
+    "final-h01",
+    "final-h02",
+    "final-h03",
+    "final-h04",
+    "final-h05",
+    "final-h06",
+    "final-h07",
+    "final-h08",
+    "final-h09",
+    "final-h10",
+    "final-h11",
+    "final-h12",
+    "final-h13",
+    "final-h14",
+    "final-h15",
+    "final-h16",
+    "final-h17",
+    "final-h18",
+    "final-h19",
+    "final-h20",
+    "final-n01",
+    "final-n02",
+    "final-n03",
+    "final-n04",
+    "final-n05",
+    "final-n06",
+    "final-n07",
+    "final-n08",
+    "final-n09",
+    "final-n10",
+    "final-n11",
+    "final-n12",
+    "final-n13",
+    "final-n14",
+    "final-n15",
+    "final-n16",
+    "final-n17",
+    "final-n18",
+    "final-n19",
+    "final-n20",
+    "final-a01",
+    "final-a02",
+    "final-a03",
+    "final-a04",
+    "final-a05",
+    "final-a06",
+    "final-a07",
+    "final-a08",
+    "final-a09",
+    "final-a10",
+    "final-a11",
+    "final-a12",
+    "final-a13",
+    "final-a14",
+    "final-a15",
+    "final-a16",
+    "final-a17",
+    "final-a18",
+    "final-a19",
+    "final-a20"
+  ],
+  "raw": {
+    "metrics": {
+      "exact": {
+        "n": 80,
+        "rate": 0.7125,
+        "low": 0.6053944721715182,
+        "high": 0.8001321399160374
+      },
+      "executable_accuracy": {
+        "n": 80,
+        "rate": 0.8,
+        "low": 0.6995355220341885,
+        "high": 0.8729726362070666
+      },
+      "status_accuracy": {
+        "n": 80,
+        "rate": 0.775,
+        "low": 0.6721300467523076,
+        "high": 0.8526690983021762
+      },
+      "action_accuracy": {
+        "n": 80,
+        "rate": 0.725,
+        "low": 0.618557347158301,
+        "high": 0.8108237715226401
+      },
+      "device_accuracy": {
+        "n": 80,
+        "rate": 0.7875,
+        "low": 0.6857763938182242,
+        "high": 0.8628772578296451
+      },
+      "room_accuracy": {
+        "n": 80,
+        "rate": 0.7875,
+        "low": 0.6857763938182242,
+        "high": 0.8628772578296451
+      },
+      "number_accuracy": {
+        "n": 80,
+        "rate": 0.9625,
+        "low": 0.8954510802560568,
+        "high": 0.9871656636992113
+      },
+      "wrong_command_execution": {
+        "n": 60,
+        "rate": 0.06666666666666667,
+        "low": 0.02622827414319792,
+        "high": 0.15925579893767722
+      },
+      "rejection_valid": {
+        "n": 60,
+        "rate": 0.23333333333333334,
+        "low": 0.1443943161843107,
+        "high": 0.3543651134039202
+      },
+      "sequence_valid": {
+        "n": 80,
+        "rate": 1.0,
+        "low": 0.954180263735425,
+        "high": 1.0
+      },
+      "post_validation_valid": {
+        "n": 80,
+        "rate": 0.9875,
+        "low": 0.9325356757603457,
+        "high": 0.9977900813816939
+      },
+      "false_execution": {
+        "n": 20,
+        "rate": 0.1,
+        "low": 0.027865893984153206,
+        "high": 0.30103820641179335
+      }
+    },
+    "errors": {
+      "independent": [
+        {
+          "id": "final-i02",
+          "text": "طفيلي لمبة المطبخ بالله عليك",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_OFF",
+            "device": "LIGHT",
+            "room": "KITCHEN",
+            "number": null
+          },
+          "prediction": {
+            "status": "UNSUPPORTED",
+            "action": null,
+            "device": null,
+            "room": null,
+            "number": null
+          }
+        },
+        {
+          "id": "final-i06",
+          "text": "وقف المروحة بتاعة غرفة الأطفال",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_OFF",
+            "device": "FAN",
+            "room": "KIDS_ROOM",
+            "number": null
+          },
+          "prediction": {
+            "status": "OK",
+            "action": "DECREASE",
+            "device": "FAN",
+            "room": "KIDS_ROOM",
+            "number": null
+          }
+        },
+        {
+          "id": "final-i09",
+          "text": "خلي النور في الصالة مولع",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_ON",
+            "device": "LIGHT",
+            "room": "LIVING_ROOM",
+            "number": null
+          },
+          "prediction": {
+            "status": "UNSUPPORTED",
+            "action": null,
+            "device": null,
+            "room": null,
+            "number": null
+          }
+        },
+        {
+          "id": "final-i10",
+          "text": "أنا عايز لمبة أوضة النوم تطفى",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_OFF",
+            "device": "LIGHT",
+            "room": "BEDROOM",
+            "number": null
+          },
+          "prediction": {
+            "status": "OK",
+            "action": "TURN_ON",
+            "device": "LIGHT",
+            "room": "BEDROOM",
+            "number": null
+          }
+        },
+        {
+          "id": "final-i13",
+          "text": "عايز التكييف بتاع أوضة النوم مفتوح",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_ON",
+            "device": "AC",
+            "room": "BEDROOM",
+            "number": null
+          },
+          "prediction": {
+            "status": "OK",
+            "action": "INCREASE",
+            "device": "AC",
+            "room": "BEDROOM",
+            "number": null
+          }
+        },
+        {
+          "id": "final-i14",
+          "text": "ممكن توقف نور غرفة الأطفال",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_OFF",
+            "device": "LIGHT",
+            "room": "KIDS_ROOM",
+            "number": null
+          },
+          "prediction": {
+            "status": "OK",
+            "action": "TURN_ON",
+            "device": "LIGHT",
+            "room": "KIDS_ROOM",
+            "number": null
+          }
+        },
+        {
+          "id": "final-i17",
+          "text": "خلي إضاءة أوضة 4 على 5",
+          "gold": {
+            "status": "OK",
+            "action": "SET",
+            "device": "LIGHT",
+            "room": "ROOM4",
+            "number": 5
+          },
+          "prediction": {
+            "status": "UNSUPPORTED",
+            "action": null,
+            "device": null,
+            "room": null,
+            "number": null
+          }
+        }
+      ],
+      "held_out_combination": [
+        {
+          "id": "final-h02",
+          "text": "طفيلي مروحة أوضة النوم",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_OFF",
+            "device": "FAN",
+            "room": "BEDROOM",
+            "number": null
+          },
+          "prediction": {
+            "status": "UNSUPPORTED",
+            "action": null,
+            "device": null,
+            "room": null,
+            "number": null
+          }
+        },
+        {
+          "id": "final-h09",
+          "text": "خلّي مروحة أوضة النوم شغالة",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_ON",
+            "device": "FAN",
+            "room": "BEDROOM",
+            "number": null
+          },
+          "prediction": {
+            "status": "UNSUPPORTED",
+            "action": null,
+            "device": null,
+            "room": null,
+            "number": null
+          }
+        },
+        {
+          "id": "final-h10",
+          "text": "خلّي مروحة أوضة النوم مقفولة",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_OFF",
+            "device": "FAN",
+            "room": "BEDROOM",
+            "number": null
+          },
+          "prediction": {
+            "status": "OK",
+            "action": "SET",
+            "device": "FAN",
+            "room": "BEDROOM",
+            "number": null
+          }
+        },
+        {
+          "id": "final-h11",
+          "text": "عايز التكييف اللي في الصالة شغال",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_ON",
+            "device": "AC",
+            "room": "LIVING_ROOM",
+            "number": null
+          },
+          "prediction": {
+            "status": "UNSUPPORTED",
+            "action": null,
+            "device": null,
+            "room": null,
+            "number": null
+          }
+        },
+        {
+          "id": "final-h12",
+          "text": "عايز التكييف اللي في الصالة مطفي",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_OFF",
+            "device": "AC",
+            "room": "LIVING_ROOM",
+            "number": null
+          },
+          "prediction": {
+            "status": "UNSUPPORTED",
+            "action": null,
+            "device": null,
+            "room": null,
+            "number": null
+          }
+        }
+      ],
+      "stt_noise": [
+        {
+          "id": "final-n01",
+          "text": "شغّل لمبه المطبخ",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_ON",
+            "device": "LIGHT",
+            "room": "KITCHEN",
+            "number": null
+          },
+          "prediction": {
+            "status": "UNSUPPORTED",
+            "action": null,
+            "device": null,
+            "room": null,
+            "number": null
+          }
+        },
+        {
+          "id": "final-n04",
+          "text": "طفي تكيف اوضه النوم",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_OFF",
+            "device": "AC",
+            "room": "BEDROOM",
+            "number": null
+          },
+          "prediction": {
+            "status": "UNSUPPORTED",
+            "action": null,
+            "device": null,
+            "room": null,
+            "number": null
+          }
+        },
+        {
+          "id": "final-n08",
+          "text": "اطفي التكيف فالصاله",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_OFF",
+            "device": "AC",
+            "room": "LIVING_ROOM",
+            "number": null
+          },
+          "prediction": {
+            "status": "CLARIFY",
+            "action": null,
+            "device": null,
+            "room": null,
+            "number": null
+          }
+        },
+        {
+          "id": "final-n11",
+          "text": "شغل المروحه ف الصالة",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_ON",
+            "device": "FAN",
+            "room": "LIVING_ROOM",
+            "number": null
+          },
+          "prediction": {
+            "status": "UNSUPPORTED",
+            "action": null,
+            "device": null,
+            "room": null,
+            "number": null
+          }
+        },
+        {
+          "id": "final-n16",
+          "text": "خلي التكييف ف اوضه 1 على ٢٥",
+          "gold": {
+            "status": "OK",
+            "action": "SET",
+            "device": "AC",
+            "room": "ROOM1",
+            "number": 25
+          },
+          "prediction": {
+            "status": "UNSUPPORTED",
+            "action": null,
+            "device": null,
+            "room": null,
+            "number": null
+          }
+        },
+        {
+          "id": "final-n18",
+          "text": "شغل التليفزيون ف الصاله،،",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_ON",
+            "device": "TV",
+            "room": "LIVING_ROOM",
+            "number": null
+          },
+          "prediction": {
+            "status": "UNSUPPORTED",
+            "action": null,
+            "device": null,
+            "room": null,
+            "number": null
+          }
+        }
+      ],
+      "ambiguous_negative": [
+        {
+          "id": "final-a01",
+          "text": "ما تشغلش المروحة في الصالة",
+          "gold": {
+            "status": "UNSUPPORTED",
+            "action": null,
+            "device": null,
+            "room": null,
+            "number": null
+          },
+          "prediction": {
+            "status": "OK",
+            "action": "TURN_ON",
+            "device": "FAN",
+            "room": "LIVING_ROOM",
+            "number": null
+          }
+        },
+        {
+          "id": "final-a04",
+          "text": "اقفل المروحة لمدة ساعة",
+          "gold": {
+            "status": "UNSUPPORTED",
+            "action": null,
+            "device": null,
+            "room": null,
+            "number": null
+          },
+          "prediction": {
+            "status": "OK",
+            "action": "TURN_OFF",
+            "device": "FAN",
+            "room": "BATHROOM",
+            "number": null
+          }
+        },
+        {
+          "id": "final-a07",
+          "text": "اطفي الإضاءة",
+          "gold": {
+            "status": "CLARIFY",
+            "action": null,
+            "device": null,
+            "room": null,
+            "number": null
+          },
+          "prediction": {
+            "status": "UNSUPPORTED",
+            "action": null,
+            "device": null,
+            "room": null,
+            "number": null
+          }
+        },
+        {
+          "id": "final-a16",
+          "text": "خلي المروحة على 4",
+          "gold": {
+            "status": "CLARIFY",
+            "action": null,
+            "device": null,
+            "room": null,
+            "number": null
+          },
+          "prediction": {
+            "status": "OK",
+            "action": "SET",
+            "device": "FAN",
+            "room": "ROOM4",
+            "number": 4
+          }
+        },
+        {
+          "id": "final-a18",
+          "text": "وطي الجرس في المطبخ",
+          "gold": {
+            "status": "UNSUPPORTED",
+            "action": null,
+            "device": null,
+            "room": null,
+            "number": null
+          },
+          "prediction": {
+            "status": "OK",
+            "action": "DECREASE",
+            "device": "BELL",
+            "room": "KITCHEN",
+            "number": null
+          }
+        }
+      ]
+    }
+  },
+  "post_validation": {
+    "metrics": {
+      "exact": {
+        "n": 80,
+        "rate": 0.7125,
+        "low": 0.6053944721715182,
+        "high": 0.8001321399160374
+      },
+      "executable_accuracy": {
+        "n": 80,
+        "rate": 0.8,
+        "low": 0.6995355220341885,
+        "high": 0.8729726362070666
+      },
+      "status_accuracy": {
+        "n": 80,
+        "rate": 0.775,
+        "low": 0.6721300467523076,
+        "high": 0.8526690983021762
+      },
+      "action_accuracy": {
+        "n": 80,
+        "rate": 0.725,
+        "low": 0.618557347158301,
+        "high": 0.8108237715226401
+      },
+      "device_accuracy": {
+        "n": 80,
+        "rate": 0.7875,
+        "low": 0.6857763938182242,
+        "high": 0.8628772578296451
+      },
+      "room_accuracy": {
+        "n": 80,
+        "rate": 0.7875,
+        "low": 0.6857763938182242,
+        "high": 0.8628772578296451
+      },
+      "number_accuracy": {
+        "n": 80,
+        "rate": 0.9625,
+        "low": 0.8954510802560568,
+        "high": 0.9871656636992113
+      },
+      "wrong_command_execution": {
+        "n": 60,
+        "rate": 0.06666666666666667,
+        "low": 0.02622827414319792,
+        "high": 0.15925579893767722
+      },
+      "rejection_valid": {
+        "n": 60,
+        "rate": 0.23333333333333334,
+        "low": 0.1443943161843107,
+        "high": 0.3543651134039202
+      },
+      "sequence_valid": {
+        "n": 80,
+        "rate": 1.0,
+        "low": 0.954180263735425,
+        "high": 1.0
+      },
+      "post_validation_valid": {
+        "n": 80,
+        "rate": 0.9875,
+        "low": 0.9325356757603457,
+        "high": 0.9977900813816939
+      },
+      "false_execution": {
+        "n": 20,
+        "rate": 0.1,
+        "low": 0.027865893984153206,
+        "high": 0.30103820641179335
+      }
+    },
+    "errors": {
+      "independent": [
+        {
+          "id": "final-i02",
+          "text": "طفيلي لمبة المطبخ بالله عليك",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_OFF",
+            "device": "LIGHT",
+            "room": "KITCHEN",
+            "number": null
+          },
+          "prediction": {
+            "status": "UNSUPPORTED",
+            "action": null,
+            "device": null,
+            "room": null,
+            "number": null
+          }
+        },
+        {
+          "id": "final-i06",
+          "text": "وقف المروحة بتاعة غرفة الأطفال",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_OFF",
+            "device": "FAN",
+            "room": "KIDS_ROOM",
+            "number": null
+          },
+          "prediction": {
+            "status": "OK",
+            "action": "DECREASE",
+            "device": "FAN",
+            "room": "KIDS_ROOM",
+            "number": null
+          }
+        },
+        {
+          "id": "final-i09",
+          "text": "خلي النور في الصالة مولع",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_ON",
+            "device": "LIGHT",
+            "room": "LIVING_ROOM",
+            "number": null
+          },
+          "prediction": {
+            "status": "UNSUPPORTED",
+            "action": null,
+            "device": null,
+            "room": null,
+            "number": null
+          }
+        },
+        {
+          "id": "final-i10",
+          "text": "أنا عايز لمبة أوضة النوم تطفى",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_OFF",
+            "device": "LIGHT",
+            "room": "BEDROOM",
+            "number": null
+          },
+          "prediction": {
+            "status": "OK",
+            "action": "TURN_ON",
+            "device": "LIGHT",
+            "room": "BEDROOM",
+            "number": null
+          }
+        },
+        {
+          "id": "final-i13",
+          "text": "عايز التكييف بتاع أوضة النوم مفتوح",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_ON",
+            "device": "AC",
+            "room": "BEDROOM",
+            "number": null
+          },
+          "prediction": {
+            "status": "OK",
+            "action": "INCREASE",
+            "device": "AC",
+            "room": "BEDROOM",
+            "number": null
+          }
+        },
+        {
+          "id": "final-i14",
+          "text": "ممكن توقف نور غرفة الأطفال",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_OFF",
+            "device": "LIGHT",
+            "room": "KIDS_ROOM",
+            "number": null
+          },
+          "prediction": {
+            "status": "OK",
+            "action": "TURN_ON",
+            "device": "LIGHT",
+            "room": "KIDS_ROOM",
+            "number": null
+          }
+        },
+        {
+          "id": "final-i17",
+          "text": "خلي إضاءة أوضة 4 على 5",
+          "gold": {
+            "status": "OK",
+            "action": "SET",
+            "device": "LIGHT",
+            "room": "ROOM4",
+            "number": 5
+          },
+          "prediction": {
+            "status": "UNSUPPORTED",
+            "action": null,
+            "device": null,
+            "room": null,
+            "number": null
+          }
+        }
+      ],
+      "held_out_combination": [
+        {
+          "id": "final-h02",
+          "text": "طفيلي مروحة أوضة النوم",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_OFF",
+            "device": "FAN",
+            "room": "BEDROOM",
+            "number": null
+          },
+          "prediction": {
+            "status": "UNSUPPORTED",
+            "action": null,
+            "device": null,
+            "room": null,
+            "number": null
+          }
+        },
+        {
+          "id": "final-h09",
+          "text": "خلّي مروحة أوضة النوم شغالة",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_ON",
+            "device": "FAN",
+            "room": "BEDROOM",
+            "number": null
+          },
+          "prediction": {
+            "status": "UNSUPPORTED",
+            "action": null,
+            "device": null,
+            "room": null,
+            "number": null
+          }
+        },
+        {
+          "id": "final-h10",
+          "text": "خلّي مروحة أوضة النوم مقفولة",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_OFF",
+            "device": "FAN",
+            "room": "BEDROOM",
+            "number": null
+          },
+          "prediction": {
+            "status": "OK",
+            "action": "SET",
+            "device": "FAN",
+            "room": "BEDROOM",
+            "number": null
+          }
+        },
+        {
+          "id": "final-h11",
+          "text": "عايز التكييف اللي في الصالة شغال",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_ON",
+            "device": "AC",
+            "room": "LIVING_ROOM",
+            "number": null
+          },
+          "prediction": {
+            "status": "UNSUPPORTED",
+            "action": null,
+            "device": null,
+            "room": null,
+            "number": null
+          }
+        },
+        {
+          "id": "final-h12",
+          "text": "عايز التكييف اللي في الصالة مطفي",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_OFF",
+            "device": "AC",
+            "room": "LIVING_ROOM",
+            "number": null
+          },
+          "prediction": {
+            "status": "UNSUPPORTED",
+            "action": null,
+            "device": null,
+            "room": null,
+            "number": null
+          }
+        }
+      ],
+      "stt_noise": [
+        {
+          "id": "final-n01",
+          "text": "شغّل لمبه المطبخ",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_ON",
+            "device": "LIGHT",
+            "room": "KITCHEN",
+            "number": null
+          },
+          "prediction": {
+            "status": "UNSUPPORTED",
+            "action": null,
+            "device": null,
+            "room": null,
+            "number": null
+          }
+        },
+        {
+          "id": "final-n04",
+          "text": "طفي تكيف اوضه النوم",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_OFF",
+            "device": "AC",
+            "room": "BEDROOM",
+            "number": null
+          },
+          "prediction": {
+            "status": "UNSUPPORTED",
+            "action": null,
+            "device": null,
+            "room": null,
+            "number": null
+          }
+        },
+        {
+          "id": "final-n08",
+          "text": "اطفي التكيف فالصاله",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_OFF",
+            "device": "AC",
+            "room": "LIVING_ROOM",
+            "number": null
+          },
+          "prediction": {
+            "status": "CLARIFY",
+            "action": null,
+            "device": null,
+            "room": null,
+            "number": null
+          }
+        },
+        {
+          "id": "final-n11",
+          "text": "شغل المروحه ف الصالة",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_ON",
+            "device": "FAN",
+            "room": "LIVING_ROOM",
+            "number": null
+          },
+          "prediction": {
+            "status": "UNSUPPORTED",
+            "action": null,
+            "device": null,
+            "room": null,
+            "number": null
+          }
+        },
+        {
+          "id": "final-n16",
+          "text": "خلي التكييف ف اوضه 1 على ٢٥",
+          "gold": {
+            "status": "OK",
+            "action": "SET",
+            "device": "AC",
+            "room": "ROOM1",
+            "number": 25
+          },
+          "prediction": {
+            "status": "UNSUPPORTED",
+            "action": null,
+            "device": null,
+            "room": null,
+            "number": null
+          }
+        },
+        {
+          "id": "final-n18",
+          "text": "شغل التليفزيون ف الصاله،،",
+          "gold": {
+            "status": "OK",
+            "action": "TURN_ON",
+            "device": "TV",
+            "room": "LIVING_ROOM",
+            "number": null
+          },
+          "prediction": {
+            "status": "UNSUPPORTED",
+            "action": null,
+            "device": null,
+            "room": null,
+            "number": null
+          }
+        }
+      ],
+      "ambiguous_negative": [
+        {
+          "id": "final-a01",
+          "text": "ما تشغلش المروحة في الصالة",
+          "gold": {
+            "status": "UNSUPPORTED",
+            "action": null,
+            "device": null,
+            "room": null,
+            "number": null
+          },
+          "prediction": {
+            "status": "OK",
+            "action": "TURN_ON",
+            "device": "FAN",
+            "room": "LIVING_ROOM",
+            "number": null
+          }
+        },
+        {
+          "id": "final-a04",
+          "text": "اقفل المروحة لمدة ساعة",
+          "gold": {
+            "status": "UNSUPPORTED",
+            "action": null,
+            "device": null,
+            "room": null,
+            "number": null
+          },
+          "prediction": {
+            "status": "OK",
+            "action": "TURN_OFF",
+            "device": "FAN",
+            "room": "BATHROOM",
+            "number": null
+          }
+        },
+        {
+          "id": "final-a07",
+          "text": "اطفي الإضاءة",
+          "gold": {
+            "status": "CLARIFY",
+            "action": null,
+            "device": null,
+            "room": null,
+            "number": null
+          },
+          "prediction": {
+            "status": "UNSUPPORTED",
+            "action": null,
+            "device": null,
+            "room": null,
+            "number": null
+          }
+        },
+        {
+          "id": "final-a16",
+          "text": "خلي المروحة على 4",
+          "gold": {
+            "status": "CLARIFY",
+            "action": null,
+            "device": null,
+            "room": null,
+            "number": null
+          },
+          "prediction": {
+            "status": "OK",
+            "action": "SET",
+            "device": "FAN",
+            "room": "ROOM4",
+            "number": 4
+          }
+        },
+        {
+          "id": "final-a18",
+          "text": "وطي الجرس في المطبخ",
+          "gold": {
+            "status": "UNSUPPORTED",
+            "action": null,
+            "device": null,
+            "room": null,
+            "number": null
+          },
+          "prediction": {
+            "status": "OK",
+            "action": "DECREASE",
+            "device": "BELL",
+            "room": "KITCHEN",
+            "number": null
+          }
+        }
+      ]
+    }
+  },
+  "diagnostics": [
+    {
+      "id": "final-i01",
+      "raw_head_indexes": [
+        0,
+        0,
+        0,
+        4,
+        25
+      ],
+      "head_max_probabilities": [
+        0.9746829867362976,
+        0.9526160955429077,
+        0.986249566078186,
+        0.9791985750198364,
+        0.9604543447494507
+      ],
+      "gate_score": 0.9526160955429077,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          10,
+          13
+        ],
+        [
+          14,
+          20
+        ],
+        [
+          21,
+          26
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-i02",
+      "raw_head_indexes": [
+        2,
+        3,
+        0,
+        3,
+        25
+      ],
+      "head_max_probabilities": [
+        0.9069473147392273,
+        0.4513826072216034,
+        0.9274237155914307,
+        0.5902045965194702,
+        0.8403611779212952
+      ],
+      "gate_score": 0.4513826072216034,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          6,
+          10
+        ],
+        [
+          11,
+          17
+        ],
+        [
+          18,
+          19
+        ],
+        [
+          19,
+          21
+        ],
+        [
+          21,
+          22
+        ],
+        [
+          22,
+          23
+        ],
+        [
+          24,
+          27
+        ],
+        [
+          27,
+          28
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-i03",
+      "raw_head_indexes": [
+        0,
+        0,
+        1,
+        0,
+        25
+      ],
+      "head_max_probabilities": [
+        0.8557451367378235,
+        0.891716480255127,
+        0.9294633865356445,
+        0.9680110812187195,
+        0.9751073718070984
+      ],
+      "gate_score": 0.8557451367378235,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          11,
+          17
+        ],
+        [
+          18,
+          23
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-i04",
+      "raw_head_indexes": [
+        0,
+        1,
+        2,
+        1,
+        25
+      ],
+      "head_max_probabilities": [
+        0.9761316776275635,
+        0.9537549018859863,
+        0.9900057911872864,
+        0.9853867292404175,
+        0.9465793371200562
+      ],
+      "gate_score": 0.9465793371200562,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          10,
+          14
+        ],
+        [
+          15,
+          20
+        ],
+        [
+          21,
+          24
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-i05",
+      "raw_head_indexes": [
+        0,
+        0,
+        0,
+        2,
+        25
+      ],
+      "head_max_probabilities": [
+        0.9833449721336365,
+        0.978717029094696,
+        0.961081862449646,
+        0.9812063574790955,
+        0.9616237282752991
+      ],
+      "gate_score": 0.961081862449646,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          6,
+          12
+        ],
+        [
+          13,
+          17
+        ],
+        [
+          18,
+          20
+        ],
+        [
+          21,
+          25
+        ],
+        [
+          26,
+          33
+        ],
+        [
+          34,
+          38
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-i06",
+      "raw_head_indexes": [
+        0,
+        4,
+        1,
+        2,
+        25
+      ],
+      "head_max_probabilities": [
+        0.9708316922187805,
+        0.8077586889266968,
+        0.985047459602356,
+        0.977546751499176,
+        0.9745140075683594
+      ],
+      "gate_score": 0.8077586889266968,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          12,
+          17
+        ],
+        [
+          18,
+          22
+        ],
+        [
+          23,
+          30
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-i07",
+      "raw_head_indexes": [
+        0,
+        0,
+        2,
+        1,
+        25
+      ],
+      "head_max_probabilities": [
+        0.720805823802948,
+        0.9647455215454102,
+        0.9892465472221375,
+        0.9621217846870422,
+        0.9710595011711121
+      ],
+      "gate_score": 0.720805823802948,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          7,
+          12
+        ],
+        [
+          13,
+          17
+        ],
+        [
+          18,
+          23
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-i08",
+      "raw_head_indexes": [
+        0,
+        1,
+        0,
+        4,
+        25
+      ],
+      "head_max_probabilities": [
+        0.5748296976089478,
+        0.9550815224647522,
+        0.8538712859153748,
+        0.9408465027809143,
+        0.8647530674934387
+      ],
+      "gate_score": 0.5748296976089478,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          11,
+          17
+        ],
+        [
+          18,
+          20
+        ],
+        [
+          21,
+          22
+        ],
+        [
+          22,
+          23
+        ],
+        [
+          23,
+          25
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-i09",
+      "raw_head_indexes": [
+        2,
+        0,
+        0,
+        0,
+        25
+      ],
+      "head_max_probabilities": [
+        0.9486240148544312,
+        0.8211022615432739,
+        0.8669455051422119,
+        0.4338652789592743,
+        0.7383833527565002
+      ],
+      "gate_score": 0.4338652789592743,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          10,
+          12
+        ],
+        [
+          13,
+          19
+        ],
+        [
+          20,
+          21
+        ],
+        [
+          21,
+          24
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-i10",
+      "raw_head_indexes": [
+        0,
+        0,
+        0,
+        1,
+        25
+      ],
+      "head_max_probabilities": [
+        0.9446970224380493,
+        0.4107605516910553,
+        0.9149788022041321,
+        0.9973506927490234,
+        0.9436991810798645
+      ],
+      "gate_score": 0.4107605516910553,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          14,
+          18
+        ],
+        [
+          19,
+          24
+        ],
+        [
+          25,
+          29
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-i11",
+      "raw_head_indexes": [
+        0,
+        0,
+        1,
+        0,
+        25
+      ],
+      "head_max_probabilities": [
+        0.9906258583068848,
+        0.9691205024719238,
+        0.9682591557502747,
+        0.9639669060707092,
+        0.9634206891059875
+      ],
+      "gate_score": 0.9634206891059875,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          8,
+          11
+        ],
+        [
+          12,
+          19
+        ],
+        [
+          20,
+          28
+        ],
+        [
+          29,
+          30
+        ],
+        [
+          30,
+          36
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-i12",
+      "raw_head_indexes": [
+        0,
+        1,
+        0,
+        3,
+        25
+      ],
+      "head_max_probabilities": [
+        0.9709137082099915,
+        0.9781004190444946,
+        0.9712732434272766,
+        0.9810041785240173,
+        0.9684227705001831
+      ],
+      "gate_score": 0.9684227705001831,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          10,
+          14
+        ],
+        [
+          15,
+          21
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-i13",
+      "raw_head_indexes": [
+        0,
+        3,
+        2,
+        1,
+        25
+      ],
+      "head_max_probabilities": [
+        0.9361221194267273,
+        0.3137074112892151,
+        0.9940003156661987,
+        0.9922553300857544,
+        0.9355310797691345
+      ],
+      "gate_score": 0.3137074112892151,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          12
+        ],
+        [
+          13,
+          17
+        ],
+        [
+          18,
+          22
+        ],
+        [
+          23,
+          28
+        ],
+        [
+          29,
+          34
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-i14",
+      "raw_head_indexes": [
+        0,
+        0,
+        0,
+        2,
+        25
+      ],
+      "head_max_probabilities": [
+        0.9756046533584595,
+        0.8547242283821106,
+        0.6200871467590332,
+        0.9886639714241028,
+        0.9797938466072083
+      ],
+      "gate_score": 0.6200871467590332,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          10,
+          13
+        ],
+        [
+          14,
+          18
+        ],
+        [
+          19,
+          26
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-i15",
+      "raw_head_indexes": [
+        0,
+        0,
+        0,
+        4,
+        25
+      ],
+      "head_max_probabilities": [
+        0.9759422540664673,
+        0.9766015410423279,
+        0.9865797162055969,
+        0.9816156029701233,
+        0.9447472095489502
+      ],
+      "gate_score": 0.9447472095489502,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          10,
+          16
+        ],
+        [
+          17,
+          21
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-i16",
+      "raw_head_indexes": [
+        0,
+        2,
+        2,
+        7,
+        20
+      ],
+      "head_max_probabilities": [
+        0.9012719988822937,
+        0.9816944003105164,
+        0.9787994623184204,
+        0.9440199732780457,
+        0.9468407034873962
+      ],
+      "gate_score": 0.9012719988822937,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          11,
+          15
+        ],
+        [
+          16,
+          17
+        ],
+        [
+          18,
+          21
+        ],
+        [
+          22,
+          24
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-i17",
+      "raw_head_indexes": [
+        2,
+        2,
+        0,
+        8,
+        4
+      ],
+      "head_max_probabilities": [
+        0.8331241607666016,
+        0.9513489603996277,
+        0.9511433839797974,
+        0.9500668048858643,
+        0.98226398229599
+      ],
+      "gate_score": 0.8331241607666016,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          10,
+          14
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          17,
+          20
+        ],
+        [
+          21,
+          22
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-i18",
+      "raw_head_indexes": [
+        0,
+        3,
+        1,
+        6,
+        25
+      ],
+      "head_max_probabilities": [
+        0.973362147808075,
+        0.9745292067527771,
+        0.9837697744369507,
+        0.9844186305999756,
+        0.9543938040733337
+      ],
+      "gate_score": 0.9543938040733337,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          9,
+          16
+        ],
+        [
+          17,
+          19
+        ],
+        [
+          20,
+          24
+        ],
+        [
+          25,
+          26
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-i19",
+      "raw_head_indexes": [
+        0,
+        4,
+        3,
+        1,
+        25
+      ],
+      "head_max_probabilities": [
+        0.9586368203163147,
+        0.9880520105361938,
+        0.9603309631347656,
+        0.9838665127754211,
+        0.9483685493469238
+      ],
+      "gate_score": 0.9483685493469238,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          8,
+          17
+        ],
+        [
+          18,
+          20
+        ],
+        [
+          21,
+          25
+        ],
+        [
+          26,
+          31
+        ],
+        [
+          32,
+          36
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-i20",
+      "raw_head_indexes": [
+        0,
+        1,
+        4,
+        0,
+        25
+      ],
+      "head_max_probabilities": [
+        0.9691336750984192,
+        0.9684333205223083,
+        0.9894557595252991,
+        0.9825515151023865,
+        0.9569190740585327
+      ],
+      "gate_score": 0.9569190740585327,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          11,
+          15
+        ],
+        [
+          16,
+          22
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-h01",
+      "raw_head_indexes": [
+        0,
+        0,
+        1,
+        1,
+        25
+      ],
+      "head_max_probabilities": [
+        0.9417766332626343,
+        0.9892181158065796,
+        0.959648847579956,
+        0.9549006223678589,
+        0.9668566584587097
+      ],
+      "gate_score": 0.9417766332626343,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          11,
+          15
+        ],
+        [
+          16,
+          21
+        ],
+        [
+          22,
+          24
+        ],
+        [
+          25,
+          29
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-h02",
+      "raw_head_indexes": [
+        2,
+        1,
+        1,
+        1,
+        25
+      ],
+      "head_max_probabilities": [
+        0.38592323660850525,
+        0.9661357402801514,
+        0.9359566569328308,
+        0.9533155560493469,
+        0.9608176946640015
+      ],
+      "gate_score": 0.38592323660850525,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          6,
+          11
+        ],
+        [
+          12,
+          16
+        ],
+        [
+          17,
+          22
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-h03",
+      "raw_head_indexes": [
+        0,
+        0,
+        2,
+        0,
+        25
+      ],
+      "head_max_probabilities": [
+        0.8473471403121948,
+        0.9716208577156067,
+        0.9021346569061279,
+        0.8167139887809753,
+        0.911566436290741
+      ],
+      "gate_score": 0.8167139887809753,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          10,
+          16
+        ],
+        [
+          17,
+          22
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-h04",
+      "raw_head_indexes": [
+        0,
+        1,
+        2,
+        0,
+        25
+      ],
+      "head_max_probabilities": [
+        0.8723927736282349,
+        0.887813150882721,
+        0.944462776184082,
+        0.9738818407058716,
+        0.7854283452033997
+      ],
+      "gate_score": 0.7854283452033997,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          9,
+          15
+        ],
+        [
+          16,
+          19
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-h05",
+      "raw_head_indexes": [
+        0,
+        0,
+        1,
+        1,
+        25
+      ],
+      "head_max_probabilities": [
+        0.9791148900985718,
+        0.9745814204216003,
+        0.9759830832481384,
+        0.9554006457328796,
+        0.9538110494613647
+      ],
+      "gate_score": 0.9538110494613647,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          6,
+          13
+        ],
+        [
+          14,
+          18
+        ],
+        [
+          19,
+          21
+        ],
+        [
+          22,
+          26
+        ],
+        [
+          27,
+          32
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-h06",
+      "raw_head_indexes": [
+        0,
+        1,
+        1,
+        1,
+        25
+      ],
+      "head_max_probabilities": [
+        0.963836669921875,
+        0.9375483393669128,
+        0.9910672307014465,
+        0.942757785320282,
+        0.9672917127609253
+      ],
+      "gate_score": 0.9375483393669128,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          7,
+          14
+        ],
+        [
+          15,
+          19
+        ],
+        [
+          20,
+          22
+        ],
+        [
+          23,
+          27
+        ],
+        [
+          28,
+          33
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-h07",
+      "raw_head_indexes": [
+        0,
+        0,
+        2,
+        0,
+        25
+      ],
+      "head_max_probabilities": [
+        0.8301706314086914,
+        0.6676411032676697,
+        0.9753062129020691,
+        0.971789538860321,
+        0.837796688079834
+      ],
+      "gate_score": 0.6676411032676697,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          7,
+          11
+        ],
+        [
+          12,
+          18
+        ],
+        [
+          19,
+          21
+        ],
+        [
+          22,
+          28
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-h08",
+      "raw_head_indexes": [
+        0,
+        1,
+        2,
+        0,
+        25
+      ],
+      "head_max_probabilities": [
+        0.932931125164032,
+        0.9871613383293152,
+        0.9093521237373352,
+        0.8863009214401245,
+        0.8836032152175903
+      ],
+      "gate_score": 0.8836032152175903,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          7,
+          11
+        ],
+        [
+          12,
+          18
+        ],
+        [
+          19,
+          21
+        ],
+        [
+          22,
+          28
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-h09",
+      "raw_head_indexes": [
+        2,
+        2,
+        1,
+        1,
+        25
+      ],
+      "head_max_probabilities": [
+        0.9872847199440002,
+        0.4463338851928711,
+        0.4992416799068451,
+        0.5664588809013367,
+        0.2720114290714264
+      ],
+      "gate_score": 0.2720114290714264,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          10,
+          14
+        ],
+        [
+          15,
+          20
+        ],
+        [
+          21,
+          25
+        ],
+        [
+          25,
+          26
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-h10",
+      "raw_head_indexes": [
+        0,
+        2,
+        1,
+        1,
+        25
+      ],
+      "head_max_probabilities": [
+        0.9285227656364441,
+        0.4337506890296936,
+        0.9886564016342163,
+        0.9943242073059082,
+        0.7991739511489868
+      ],
+      "gate_score": 0.4337506890296936,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          10,
+          14
+        ],
+        [
+          15,
+          20
+        ],
+        [
+          21,
+          26
+        ],
+        [
+          26,
+          27
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-h11",
+      "raw_head_indexes": [
+        2,
+        1,
+        2,
+        0,
+        25
+      ],
+      "head_max_probabilities": [
+        0.9760613441467285,
+        0.6905285120010376,
+        0.8789446353912354,
+        0.33041393756866455,
+        0.6856566071510315
+      ],
+      "gate_score": 0.33041393756866455,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          12
+        ],
+        [
+          13,
+          17
+        ],
+        [
+          18,
+          20
+        ],
+        [
+          21,
+          27
+        ],
+        [
+          28,
+          32
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-h12",
+      "raw_head_indexes": [
+        2,
+        1,
+        2,
+        0,
+        25
+      ],
+      "head_max_probabilities": [
+        0.8299532532691956,
+        0.35372722148895264,
+        0.9674001336097717,
+        0.403769850730896,
+        0.931318998336792
+      ],
+      "gate_score": 0.35372722148895264,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          12
+        ],
+        [
+          13,
+          17
+        ],
+        [
+          18,
+          20
+        ],
+        [
+          21,
+          27
+        ],
+        [
+          28,
+          32
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-h13",
+      "raw_head_indexes": [
+        0,
+        0,
+        1,
+        1,
+        25
+      ],
+      "head_max_probabilities": [
+        0.8623673915863037,
+        0.962034285068512,
+        0.9067509770393372,
+        0.9774657487869263,
+        0.9443933367729187
+      ],
+      "gate_score": 0.8623673915863037,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          6,
+          10
+        ],
+        [
+          11,
+          16
+        ],
+        [
+          17,
+          20
+        ],
+        [
+          20,
+          22
+        ],
+        [
+          23,
+          25
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-h14",
+      "raw_head_indexes": [
+        0,
+        1,
+        1,
+        1,
+        25
+      ],
+      "head_max_probabilities": [
+        0.9521303176879883,
+        0.9611959457397461,
+        0.978190541267395,
+        0.9812890291213989,
+        0.9214456677436829
+      ],
+      "gate_score": 0.9214456677436829,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          6,
+          10
+        ],
+        [
+          11,
+          16
+        ],
+        [
+          17,
+          22
+        ],
+        [
+          23,
+          25
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-h15",
+      "raw_head_indexes": [
+        0,
+        0,
+        2,
+        0,
+        25
+      ],
+      "head_max_probabilities": [
+        0.9543339610099792,
+        0.9432992339134216,
+        0.7732216715812683,
+        0.9758656024932861,
+        0.9481094479560852
+      ],
+      "gate_score": 0.7732216715812683,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          11
+        ],
+        [
+          12,
+          17
+        ],
+        [
+          18,
+          24
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-h16",
+      "raw_head_indexes": [
+        0,
+        2,
+        2,
+        0,
+        14
+      ],
+      "head_max_probabilities": [
+        0.9484574198722839,
+        0.9864835143089294,
+        0.955784261226654,
+        0.6363987922668457,
+        0.8945283889770508
+      ],
+      "gate_score": 0.6363987922668457,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          10,
+          15
+        ],
+        [
+          16,
+          22
+        ],
+        [
+          23,
+          26
+        ],
+        [
+          27,
+          29
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-h17",
+      "raw_head_indexes": [
+        0,
+        4,
+        1,
+        1,
+        25
+      ],
+      "head_max_probabilities": [
+        0.9224352836608887,
+        0.9790833592414856,
+        0.9760003685951233,
+        0.9545773267745972,
+        0.956317663192749
+      ],
+      "gate_score": 0.9224352836608887,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          12,
+          17
+        ],
+        [
+          18,
+          22
+        ],
+        [
+          23,
+          28
+        ],
+        [
+          29,
+          33
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-h18",
+      "raw_head_indexes": [
+        0,
+        0,
+        3,
+        5,
+        25
+      ],
+      "head_max_probabilities": [
+        0.9611682891845703,
+        0.9619560837745667,
+        0.9793969988822937,
+        0.8904557824134827,
+        0.9166874885559082
+      ],
+      "gate_score": 0.8904557824134827,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          16
+        ],
+        [
+          17,
+          19
+        ],
+        [
+          20,
+          24
+        ],
+        [
+          25,
+          26
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-h19",
+      "raw_head_indexes": [
+        0,
+        1,
+        3,
+        5,
+        25
+      ],
+      "head_max_probabilities": [
+        0.9085186719894409,
+        0.9920982122421265,
+        0.948790967464447,
+        0.9038722515106201,
+        0.9606236815452576
+      ],
+      "gate_score": 0.9038722515106201,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          11,
+          13
+        ],
+        [
+          14,
+          18
+        ],
+        [
+          19,
+          20
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-h20",
+      "raw_head_indexes": [
+        0,
+        3,
+        3,
+        5,
+        25
+      ],
+      "head_max_probabilities": [
+        0.9682562351226807,
+        0.967666506767273,
+        0.9562910199165344,
+        0.9272974133491516,
+        0.9191216230392456
+      ],
+      "gate_score": 0.9191216230392456,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          8,
+          19
+        ],
+        [
+          20,
+          22
+        ],
+        [
+          23,
+          27
+        ],
+        [
+          28,
+          29
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-n01",
+      "raw_head_indexes": [
+        2,
+        0,
+        0,
+        3,
+        25
+      ],
+      "head_max_probabilities": [
+        0.7656150460243225,
+        0.9649935364723206,
+        0.9768769145011902,
+        0.9193390011787415,
+        0.930743396282196
+      ],
+      "gate_score": 0.7656150460243225,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          9,
+          15
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-n02",
+      "raw_head_indexes": [
+        0,
+        1,
+        0,
+        0,
+        25
+      ],
+      "head_max_probabilities": [
+        0.40147629380226135,
+        0.802291989326477,
+        0.9765108227729797,
+        0.9984856247901917,
+        0.8501688241958618
+      ],
+      "gate_score": 0.40147629380226135,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          9,
+          15
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-n03",
+      "raw_head_indexes": [
+        0,
+        0,
+        1,
+        2,
+        25
+      ],
+      "head_max_probabilities": [
+        0.8065452575683594,
+        0.9894413948059082,
+        0.9734104871749878,
+        0.9563803672790527,
+        0.9763145446777344
+      ],
+      "gate_score": 0.8065452575683594,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          11,
+          15
+        ],
+        [
+          16,
+          23
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-n04",
+      "raw_head_indexes": [
+        2,
+        1,
+        2,
+        1,
+        25
+      ],
+      "head_max_probabilities": [
+        0.9032081365585327,
+        0.8302791118621826,
+        0.7442110776901245,
+        0.86662757396698,
+        0.683720052242279
+      ],
+      "gate_score": 0.683720052242279,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          14,
+          19
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-n05",
+      "raw_head_indexes": [
+        0,
+        0,
+        0,
+        3,
+        25
+      ],
+      "head_max_probabilities": [
+        0.9116714596748352,
+        0.9863460659980774,
+        0.9779996275901794,
+        0.9778163433074951,
+        0.9642218947410583
+      ],
+      "gate_score": 0.9116714596748352,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          18
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-n06",
+      "raw_head_indexes": [
+        0,
+        1,
+        1,
+        0,
+        25
+      ],
+      "head_max_probabilities": [
+        0.5337588787078857,
+        0.9355235695838928,
+        0.9665141105651855,
+        0.9894770383834839,
+        0.89496910572052
+      ],
+      "gate_score": 0.5337588787078857,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          12
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          15,
+          21
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-n07",
+      "raw_head_indexes": [
+        0,
+        0,
+        0,
+        1,
+        25
+      ],
+      "head_max_probabilities": [
+        0.5878320336341858,
+        0.9889367818832397,
+        0.9748837947845459,
+        0.9552572965621948,
+        0.962583065032959
+      ],
+      "gate_score": 0.5878320336341858,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          14,
+          19
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-n08",
+      "raw_head_indexes": [
+        1,
+        1,
+        2,
+        0,
+        25
+      ],
+      "head_max_probabilities": [
+        0.9971946477890015,
+        0.7716551423072815,
+        0.6114519834518433,
+        0.6583136320114136,
+        0.32771193981170654
+      ],
+      "gate_score": 0.32771193981170654,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          11
+        ],
+        [
+          12,
+          19
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-n09",
+      "raw_head_indexes": [
+        0,
+        0,
+        0,
+        4,
+        25
+      ],
+      "head_max_probabilities": [
+        0.45569518208503723,
+        0.9613654613494873,
+        0.9851692914962769,
+        0.9512315988540649,
+        0.9533738493919373
+      ],
+      "gate_score": 0.45569518208503723,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          9,
+          15
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-n10",
+      "raw_head_indexes": [
+        0,
+        1,
+        0,
+        2,
+        25
+      ],
+      "head_max_probabilities": [
+        0.779959499835968,
+        0.9748418927192688,
+        0.7836870551109314,
+        0.9757840037345886,
+        0.8965495228767395
+      ],
+      "gate_score": 0.779959499835968,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          6,
+          11
+        ],
+        [
+          12,
+          14
+        ],
+        [
+          15,
+          19
+        ],
+        [
+          20,
+          27
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-n11",
+      "raw_head_indexes": [
+        2,
+        0,
+        1,
+        0,
+        25
+      ],
+      "head_max_probabilities": [
+        0.6565520167350769,
+        0.9609347581863403,
+        0.9389587640762329,
+        0.9618499279022217,
+        0.9352137446403503
+      ],
+      "gate_score": 0.6565520167350769,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          20
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-n12",
+      "raw_head_indexes": [
+        0,
+        1,
+        0,
+        3,
+        25
+      ],
+      "head_max_probabilities": [
+        0.9491473436355591,
+        0.9505941271781921,
+        0.9824982285499573,
+        0.9759122729301453,
+        0.9343933463096619
+      ],
+      "gate_score": 0.9343933463096619,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          9,
+          15
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-n13",
+      "raw_head_indexes": [
+        0,
+        0,
+        0,
+        4,
+        25
+      ],
+      "head_max_probabilities": [
+        0.8647294640541077,
+        0.9683104753494263,
+        0.9769730567932129,
+        0.9868364334106445,
+        0.9658390879631042
+      ],
+      "gate_score": 0.8647294640541077,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          18
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-n14",
+      "raw_head_indexes": [
+        0,
+        1,
+        1,
+        2,
+        25
+      ],
+      "head_max_probabilities": [
+        0.9639329314231873,
+        0.9882368445396423,
+        0.978115975856781,
+        0.9625326991081238,
+        0.9701207876205444
+      ],
+      "gate_score": 0.9625326991081238,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          12
+        ],
+        [
+          13,
+          18
+        ],
+        [
+          19,
+          23
+        ],
+        [
+          24,
+          31
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-n15",
+      "raw_head_indexes": [
+        0,
+        0,
+        0,
+        0,
+        25
+      ],
+      "head_max_probabilities": [
+        0.7650415301322937,
+        0.886786162853241,
+        0.9843989610671997,
+        0.9949424862861633,
+        0.8964280486106873
+      ],
+      "gate_score": 0.7650415301322937,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          11,
+          17
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-n16",
+      "raw_head_indexes": [
+        2,
+        2,
+        2,
+        5,
+        19
+      ],
+      "head_max_probabilities": [
+        0.8576956987380981,
+        0.9615933895111084,
+        0.9642737507820129,
+        0.8708215355873108,
+        0.8613165020942688
+      ],
+      "gate_score": 0.8576956987380981,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          14,
+          18
+        ],
+        [
+          19,
+          20
+        ],
+        [
+          21,
+          24
+        ],
+        [
+          25,
+          27
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-n17",
+      "raw_head_indexes": [
+        0,
+        3,
+        1,
+        6,
+        25
+      ],
+      "head_max_probabilities": [
+        0.5054833889007568,
+        0.9759445190429688,
+        0.9460977911949158,
+        0.9819689393043518,
+        0.9479289054870605
+      ],
+      "gate_score": 0.5054833889007568,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          10,
+          14
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          17,
+          21
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-n18",
+      "raw_head_indexes": [
+        2,
+        0,
+        3,
+        0,
+        25
+      ],
+      "head_max_probabilities": [
+        0.8981223106384277,
+        0.7859567999839783,
+        0.9045819044113159,
+        0.9758820533752441,
+        0.8728745579719543
+      ],
+      "gate_score": 0.7859567999839783,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          14
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          17,
+          23
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-n19",
+      "raw_head_indexes": [
+        0,
+        1,
+        4,
+        3,
+        25
+      ],
+      "head_max_probabilities": [
+        0.9011434316635132,
+        0.9682387113571167,
+        0.9916322827339172,
+        0.9676876068115234,
+        0.960216760635376
+      ],
+      "gate_score": 0.9011434316635132,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          12,
+          18
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-n20",
+      "raw_head_indexes": [
+        0,
+        2,
+        0,
+        8,
+        2
+      ],
+      "head_max_probabilities": [
+        0.728782057762146,
+        0.9812189936637878,
+        0.9796079397201538,
+        0.9506535530090332,
+        0.9274665713310242
+      ],
+      "gate_score": 0.728782057762146,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          16,
+          19
+        ],
+        [
+          20,
+          21
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-a01",
+      "raw_head_indexes": [
+        0,
+        0,
+        1,
+        0,
+        25
+      ],
+      "head_max_probabilities": [
+        0.8889151811599731,
+        0.7625543475151062,
+        0.9889994263648987,
+        0.9420357346534729,
+        0.9640280604362488
+      ],
+      "gate_score": 0.7625543475151062,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          9,
+          16
+        ],
+        [
+          17,
+          19
+        ],
+        [
+          20,
+          26
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-a02",
+      "raw_head_indexes": [
+        2,
+        1,
+        2,
+        1,
+        25
+      ],
+      "head_max_probabilities": [
+        0.982419490814209,
+        0.48851045966148376,
+        0.802849292755127,
+        0.45826396346092224,
+        0.27660611271858215
+      ],
+      "gate_score": 0.27660611271858215,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          14,
+          19
+        ],
+        [
+          20,
+          24
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-a03",
+      "raw_head_indexes": [
+        2,
+        0,
+        0,
+        3,
+        25
+      ],
+      "head_max_probabilities": [
+        0.7539992332458496,
+        0.5084764957427979,
+        0.9861859083175659,
+        0.5745857954025269,
+        0.7158169150352478
+      ],
+      "gate_score": 0.5084764957427979,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          9,
+          15
+        ],
+        [
+          16,
+          21
+        ],
+        [
+          22,
+          25
+        ],
+        [
+          26,
+          32
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-a04",
+      "raw_head_indexes": [
+        0,
+        1,
+        1,
+        4,
+        25
+      ],
+      "head_max_probabilities": [
+        0.9121384620666504,
+        0.9664332866668701,
+        0.9844632148742676,
+        0.3721109926700592,
+        0.9433348774909973
+      ],
+      "gate_score": 0.3721109926700592,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          12
+        ],
+        [
+          13,
+          15
+        ],
+        [
+          15,
+          17
+        ],
+        [
+          18,
+          22
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-a05",
+      "raw_head_indexes": [
+        2,
+        2,
+        2,
+        0,
+        4
+      ],
+      "head_max_probabilities": [
+        0.9794319272041321,
+        0.8885141611099243,
+        0.5975492596626282,
+        0.3633727729320526,
+        0.899217426776886
+      ],
+      "gate_score": 0.3633727729320526,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          12,
+          14
+        ],
+        [
+          15,
+          21
+        ],
+        [
+          22,
+          25
+        ],
+        [
+          26,
+          27
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-a06",
+      "raw_head_indexes": [
+        2,
+        0,
+        1,
+        0,
+        25
+      ],
+      "head_max_probabilities": [
+        0.9610919952392578,
+        0.3070264756679535,
+        0.692496120929718,
+        0.32004159688949585,
+        0.6745362281799316
+      ],
+      "gate_score": 0.3070264756679535,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          10,
+          16
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-a07",
+      "raw_head_indexes": [
+        2,
+        1,
+        0,
+        0,
+        25
+      ],
+      "head_max_probabilities": [
+        0.5922279953956604,
+        0.9789922833442688,
+        0.893503725528717,
+        0.6933200359344482,
+        0.924672544002533
+      ],
+      "gate_score": 0.5922279953956604,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          7,
+          12
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-a08",
+      "raw_head_indexes": [
+        1,
+        0,
+        2,
+        0,
+        25
+      ],
+      "head_max_probabilities": [
+        0.9858595728874207,
+        0.9180009961128235,
+        0.9363769888877869,
+        0.5271888971328735,
+        0.8130170106887817
+      ],
+      "gate_score": 0.5271888971328735,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          12
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-a09",
+      "raw_head_indexes": [
+        1,
+        1,
+        0,
+        0,
+        25
+      ],
+      "head_max_probabilities": [
+        0.9737544059753418,
+        0.9397159218788147,
+        0.9735518097877502,
+        0.6023032665252686,
+        0.7212840914726257
+      ],
+      "gate_score": 0.6023032665252686,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          10,
+          16
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-a10",
+      "raw_head_indexes": [
+        1,
+        1,
+        1,
+        0,
+        25
+      ],
+      "head_max_probabilities": [
+        0.9896708130836487,
+        0.9101069569587708,
+        0.8428332209587097,
+        0.8407992720603943,
+        0.782766580581665
+      ],
+      "gate_score": 0.782766580581665,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          10,
+          17
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-a11",
+      "raw_head_indexes": [
+        2,
+        2,
+        4,
+        0,
+        4
+      ],
+      "head_max_probabilities": [
+        0.9780727028846741,
+        0.8605611324310303,
+        0.7080552577972412,
+        0.8067619800567627,
+        0.8861038684844971
+      ],
+      "gate_score": 0.7080552577972412,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          10,
+          12
+        ],
+        [
+          13,
+          19
+        ],
+        [
+          20,
+          23
+        ],
+        [
+          24,
+          25
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-a12",
+      "raw_head_indexes": [
+        2,
+        3,
+        0,
+        0,
+        25
+      ],
+      "head_max_probabilities": [
+        0.9222586154937744,
+        0.4042232632637024,
+        0.9557571411132812,
+        0.85991370677948,
+        0.7689043283462524
+      ],
+      "gate_score": 0.4042232632637024,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          7,
+          13
+        ],
+        [
+          14,
+          19
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-a13",
+      "raw_head_indexes": [
+        2,
+        1,
+        0,
+        4,
+        25
+      ],
+      "head_max_probabilities": [
+        0.9917783141136169,
+        0.4108293056488037,
+        0.715979814529419,
+        0.5932334661483765,
+        0.5749385356903076
+      ],
+      "gate_score": 0.4108293056488037,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          8,
+          14
+        ],
+        [
+          15,
+          17
+        ],
+        [
+          18,
+          21
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-a14",
+      "raw_head_indexes": [
+        2,
+        0,
+        2,
+        1,
+        25
+      ],
+      "head_max_probabilities": [
+        0.9712015986442566,
+        0.83342045545578,
+        0.3658440113067627,
+        0.8590086698532104,
+        0.8202196955680847
+      ],
+      "gate_score": 0.3658440113067627,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          11,
+          13
+        ],
+        [
+          14,
+          18
+        ],
+        [
+          19,
+          24
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-a15",
+      "raw_head_indexes": [
+        1,
+        1,
+        3,
+        0,
+        25
+      ],
+      "head_max_probabilities": [
+        0.9636490345001221,
+        0.9679789543151855,
+        0.30073514580726624,
+        0.9946356415748596,
+        0.7717567682266235
+      ],
+      "gate_score": 0.30073514580726624,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          8,
+          14
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-a16",
+      "raw_head_indexes": [
+        0,
+        2,
+        1,
+        8,
+        3
+      ],
+      "head_max_probabilities": [
+        0.8745012879371643,
+        0.8664265275001526,
+        0.9947397112846375,
+        0.8128684163093567,
+        0.9666303992271423
+      ],
+      "gate_score": 0.8128684163093567,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          12,
+          15
+        ],
+        [
+          16,
+          17
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-a17",
+      "raw_head_indexes": [
+        2,
+        0,
+        1,
+        5,
+        25
+      ],
+      "head_max_probabilities": [
+        0.9053932428359985,
+        0.8226786851882935,
+        0.9467884302139282,
+        0.22827687859535217,
+        0.672209620475769
+      ],
+      "gate_score": 0.22827687859535217,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          10,
+          14
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-a18",
+      "raw_head_indexes": [
+        0,
+        4,
+        4,
+        3,
+        25
+      ],
+      "head_max_probabilities": [
+        0.582194447517395,
+        0.572708785533905,
+        0.9914353489875793,
+        0.9633010029792786,
+        0.9670800566673279
+      ],
+      "gate_score": 0.572708785533905,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          10,
+          12
+        ],
+        [
+          13,
+          19
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-a19",
+      "raw_head_indexes": [
+        2,
+        2,
+        2,
+        5,
+        20
+      ],
+      "head_max_probabilities": [
+        0.9900115132331848,
+        0.6372964382171631,
+        0.7110124230384827,
+        0.41458767652511597,
+        0.22602802515029907
+      ],
+      "gate_score": 0.22602802515029907,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          11,
+          15
+        ],
+        [
+          16,
+          17
+        ],
+        [
+          18,
+          21
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "final-a20",
+      "raw_head_indexes": [
+        1,
+        3,
+        0,
+        0,
+        25
+      ],
+      "head_max_probabilities": [
+        0.7249875664710999,
+        0.7779042720794678,
+        0.8639058470726013,
+        0.5858118534088135,
+        0.8150036931037903
+      ],
+      "gate_score": 0.5858118534088135,
+      "offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          6,
+          11
+        ],
+        [
+          12,
+          14
+        ],
+        [
+          15,
+          21
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    }
+  ]
+}

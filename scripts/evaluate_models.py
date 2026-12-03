@@ -1,5 +1,6 @@
 from pathlib import Path
 import json
+import hashlib
 import sys
 import statistics
 import yaml
@@ -15,10 +16,13 @@ if __name__ == "__main__":
     import argparse
     p = argparse.ArgumentParser()
     p.add_argument("checkpoints", nargs="+", type=Path)
-    p.add_argument("--set", choices=("test", "dev_challenge", "final_challenge"), default="test")
+    p.add_argument("--set", choices=("test", "dev_challenge", "final_challenge", "coverage_challenge"), default="test")
+    p.add_argument("--allow-historical-final", action="store_true", help="Explicitly acknowledge that final_challenge has already been inspected")
     p.add_argument("--fit-gate", action="store_true")
     p.add_argument("--benchmark", action="store_true")
     args = p.parse_args()
+    if args.set == "final_challenge" and not args.allow_historical_final:
+        p.error("final_challenge is historical, not unseen. Use --allow-historical-final to audit it.")
     path = ROOT / (f"data/generated/{args.set}.jsonl" if args.set == "test" else f"data/challenge/{args.set}.jsonl")
     rows = read_jsonl(path)
     cfg = yaml.safe_load((ROOT / "configs/base.yaml").read_text(encoding="utf-8"))
@@ -29,7 +33,11 @@ if __name__ == "__main__":
         model, _, state = load_run(ROOT, checkpoint)
         if result["ids"] != [row["id"] for row in rows]:
             raise ValueError("Evaluation ID mismatch")
-        metadata = {"kind": state["kind"], "seed": state["seed"],
+        metadata = {"evaluation_data_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+                    "training_data_manifest_hash": state.get("data_manifest_hash"),
+                    "current_data_manifest_hash": hashlib.sha256((ROOT / "data/generated/manifest.json").read_bytes()).hexdigest(),
+                    "challenge_review": "pending human review" if args.set != "test" else None,
+                    "kind": state["kind"], "seed": state["seed"],
                     "trainable_parameters": sum(p.numel() for p in model.parameters() if p.requires_grad),
                     "checkpoint_bytes": checkpoint.stat().st_size,
                     "int8_weight_bytes_estimate": sum(p.numel() for p in model.parameters() if p.requires_grad)}
@@ -37,7 +45,8 @@ if __name__ == "__main__":
             metadata["teacher_forced_token_accuracy"] = teacher_forced_token_accuracy(ROOT, checkpoint, rows)
         if args.benchmark:
             metadata["benchmark"] = benchmark(ROOT, checkpoint, "شغل نور المطبخ")
-        destination = ROOT / "reports" / checkpoint.parent.name
+        revision = hashlib.sha256(path.read_bytes()).hexdigest()[:12]
+        destination = ROOT / "reports" / checkpoint.parent.name / revision
         destination.mkdir(parents=True, exist_ok=True)
         (destination / f"{args.set}.json").write_text(json.dumps({"threshold": threshold, "gate_note": reason, "metadata": metadata, **result}, ensure_ascii=False, indent=2), encoding="utf-8")
         summaries.append({"run": checkpoint.parent.name, "metadata": metadata, "metrics": result["post_validation"]["metrics"]})
@@ -51,6 +60,6 @@ if __name__ == "__main__":
             if values:
                 aggregate[kind][metric] = {"seeds": len(values), "mean": statistics.mean(values),
                                             "spread_sd": statistics.stdev(values) if len(values) > 1 else None}
-    summary_path = ROOT / "reports" / f"summary-{args.set}.json"
+    summary_path = ROOT / "reports" / f"summary-{args.set}-{revision}.json"
     summary_path.write_text(json.dumps({"runs": summaries, "aggregate": aggregate}, ensure_ascii=False, indent=2), encoding="utf-8")
     print(summary_path)

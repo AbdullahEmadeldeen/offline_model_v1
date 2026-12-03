@@ -1,0 +1,151 @@
+﻿id,split,text,status,action,device,room,number,reason,executable
+c480cf05e7c4de68,train,وقف النور الموجود في الصاله,OK,TURN_OFF,LIGHT,LIVING_ROOM,,,True
+3a874ec9af7335e0,train,ممكن علي نور صالة شوية,OK,INCREASE,LIGHT,LIVING_ROOM,,,True
+d8bae127638b8de3,train,يا ريت تحط مستوى مكيف بغرفة رقم تلاتة على تلاتة وعشرين,OK,SET,AC,ROOM3,23,,True
+5948c158a0d1b6c1,train,لا تقلل مروحة غرفة 4,UNSUPPORTED,,,,,negation,False
+f62e497972471b10,train,بص اظبط التكييف 22 في الحمام,OK,SET,AC,BATHROOM,22,,False
+cdab0caaf199f122,train,اسمع وقف المروحة,CLARIFY,,,,,clarify,False
+c9e197259f3b704e,train,بص يا ريت اعمل تكييف بتاع غرفة رقم تلاتة لحد 21,OK,SET,AC,ROOM3,21,,True
+2792e759e0550f6e,train,بعد اذنك افتح النور جوه الصاله,OK,TURN_ON,LIGHT,LIVING_ROOM,,,True
+bbd2b5330b10beca,train,اقفل الاضاءه اوضة رقم اتنين وبعدين افتح اللمبة المطبخ,UNSUPPORTED,,,,,multiple,False
+805325af560766f2,train,لمبة اللي في الحمام شغال دلوقتي؟,UNSUPPORTED,,,,,question,False
+cc07d2248498303c,train,عايزك تزود اللمبه أوضه النوم شويه,OK,INCREASE,LIGHT,BEDROOM,,,True
+6e7f80f2407624e4,train,ياريت طفي لمبة بتاعة أوضة النوم,OK,TURN_OFF,LIGHT,BEDROOM,,,True
+a9c43ba3fb938e00,train,علي مستوى الأنوار اللي في غرفة الأطفال,OK,INCREASE,LIGHT,KIDS_ROOM,,,True
+fa15d5c5ae8efea5,train,اسمع مش عايزك توقف الإضاءه بتاعه أوضه رقم 2,UNSUPPORTED,,,,,negation,False
+8cdd0c60a03d613c,train,وطيلي النور في الصاله شوية,OK,DECREASE,LIGHT,LIVING_ROOM,,,True
+8224e3a3a6ea0343,train,يا ريت وقف الأنوار جوه اوضة الولاد,OK,TURN_OFF,LIGHT,KIDS_ROOM,,,True
+ac2cce79b8245971,train,طفي اللمبة اللي في المطبخ,OK,TURN_OFF,LIGHT,KITCHEN,,,True
+a32c90f518201c32,train,بالله عليك ولع لي اللمبة اوضه النوم,OK,TURN_ON,LIGHT,BEDROOM,,,True
+1e068ca6db662827,train,يا مساعد شغل الموسيقى في المطبخ,UNSUPPORTED,,,,,unknown,False
+17563583eae4cbc3,train,أنا عايز صوت التلفزيون بتاع الحمام على اربعة,OK,SET,TV,BATHROOM,4,,False
+9e2292c8aa507247,train,بعد اذنك طفي بسرعه اللمبات بتاعه الحمام,OK,TURN_OFF,LIGHT,BATHROOM,,,True
+f25d685fccbc62cf,train,علي اللمبة الموجودة في المطبخ شوية,OK,INCREASE,LIGHT,KITCHEN,,,True
+873dff39fb00dcd5,train,يا مساعد خلي إضاءة أوضة النوم على خمسة بعد عشر دقايق,UNSUPPORTED,,,,,timing,False
+7da41f4e31fe8683,train,ولع اللمبة في اوضه الاطفال بس,OK,TURN_ON,LIGHT,KIDS_ROOM,,,True
+cbc381b24ba9f4b1,train,ما تشغلش المروحة بتاعة الحمام,UNSUPPORTED,,,,,negation,False
+22513ce7632a71ce,train,لو تكرمت اطفي لي اللمبه غرفه 1,OK,TURN_OFF,LIGHT,ROOM1,,,True
+ffd56d7b305d0d80,train,اقفل تليفزيون الحمام واطفي اللمبة أوضة 3,UNSUPPORTED,,,,,multiple,False
+e057c4d21fc7e1f5,train,عاوزك تظبط صوت التليفزيون بتاع اوضه الاطفال على 6,OK,SET,TV,KIDS_ROOM,6,,False
+b4d288685b88a6de,train,اقفل الجرس صالة بعد 20 دقيقة,UNSUPPORTED,,,,,timing,False
+ec4277098f2a63d4,train,يا مساعد أنا عايز الاضاءه اللي في المطبخ على اتنين,OK,SET,LIGHT,KITCHEN,2,,True
+26668d1a474e2a60,train,شغل النور ناحيه المطبخ,OK,TURN_ON,LIGHT,KITCHEN,,,True
+98f18f9ae19b0d55,train,خلي مروحة في أوضة رقم 2 على,CLARIFY,,,,,clarify,False
+430c1a450bf53092,train,علي الجرس في اوضه 2,UNSUPPORTED,,,,,setting,False
+d33515e71e65a314,train,خلي مكيف بتاع غرفة النوم لحد سبعة عشر,OK,SET,AC,BEDROOM,17,,True
+0a2dae87361b8911,train,تشغل تكييف أوضة 4 وتقفل المروحة الصالة,UNSUPPORTED,,,,,multiple,False
+47d20b0b2325747c,train,اقفل اللمبات ناحية أوضة رقم 2,OK,TURN_OFF,LIGHT,ROOM2,,,True
+b0d42f499ad14e05,train,يا مساعد ممكن النور اللي في الحمام شغل,OK,TURN_ON,LIGHT,BATHROOM,,,True
+325bf0aba99f1ce4,train,شغل بسرعة نور بتاع اوضة رقم واحد,OK,TURN_ON,LIGHT,ROOM1,,,True
+b67fd18633eb4b63,train,عاوزك تهدي الإضاءة اللي في أوضة النوم شوية,OK,DECREASE,LIGHT,BEDROOM,,,True
+0f464df12b1aaaf2,train,اطفي مروحة غرفة الاولاد وخلي المروحة المطبخ على ٨,UNSUPPORTED,,,,,multiple,False
+dcf10e0eb8836036,train,اسمع ياريت وقف كده الإضاءة بتاعة أوضة 3,OK,TURN_OFF,LIGHT,ROOM3,,,True
+7cd68cfcf24608f9,train,قلل التكييف في غرفة 2,CLARIFY,,,,,clarify,False
+aed99661e0b68c91,train,أوضة الأطفال خفف النور شوية,OK,DECREASE,LIGHT,KIDS_ROOM,,,True
+e2af8c4035d93121,train,يا مساعد اقفل مكيف المطبخ بكرة,UNSUPPORTED,,,,,timing,False
+d054434ca6ec2df0,train,علي المروحة في الأوضة,CLARIFY,,,,,clarify,False
+89a6f0ebb4f91770,train,هدى درجة الاضاءه المطبخ شوية,OK,DECREASE,LIGHT,KITCHEN,,,True
+13517c59497655be,train,عاوزك تنزل درجه لمبه بتاعه الحمام شويه,OK,DECREASE,LIGHT,BATHROOM,,,True
+07b72da038417d4f,train,لو سمحت ولع لمبة بتاعة أوضة رقم 2 حالا,OK,TURN_ON,LIGHT,ROOM2,,,True
+dcf46fe9a3aa0733,train,وطي إضاءة شوية,CLARIFY,,,,,clarify,False
+4d43e83efdac6dfd,train,طفي نور بتاع غرفه 4,OK,TURN_OFF,LIGHT,ROOM4,,,True
+0f3120d42f80da6c,val,اعمل صوت تليفزيون الموجود في اوضه 4 على اثنين,OK,SET,TV,ROOM4,2,,False
+b7e039edc2edbb1e,val,ياريت اعمل المكيف غرفة الأطفال على تسعة وعشرين,OK,SET,AC,KIDS_ROOM,29,,False
+75563e866e476fea,val,وطي الفرن في أوضة 4,UNSUPPORTED,,,,,unknown,False
+aa0f9ef60096e7ca,val,اسمع تقدر تنزل درجة اللمبات بالصالة شوية,OK,DECREASE,LIGHT,LIVING_ROOM,,,True
+443a4e46e50652bd,val,أنا عايزك تزود نور بتاع صالة شوية,OK,INCREASE,LIGHT,LIVING_ROOM,,,True
+3d331344e0190017,val,يا مساعد عايزك تظبط درجة المكيف اللي في أوضة النوم على 30,OK,SET,AC,BEDROOM,30,,True
+e2ed89c67d05c9b2,val,يا مساعد يا ريت تقوي مستوى الاضاءه باوضه النوم شوية,OK,INCREASE,LIGHT,BEDROOM,,,True
+9f19114b2c7927c4,val,الأنوار الموجودة في صالة خليها تطفي,OK,TURN_OFF,LIGHT,LIVING_ROOM,,,True
+c6e3a5c5d331baea,val,علي مكيف شوية,CLARIFY,,,,,clarify,False
+f1ed4a82ff69ada1,val,خلي الأنوار في الأوضة على 8,CLARIFY,,,,,clarify,False
+ab12b9faa2c1ae01,val,من فضلك صالة شغل اللمبة,OK,TURN_ON,LIGHT,LIVING_ROOM,,,True
+f1970e187b78b237,val,يا مساعد النور بتاع غرفة النوم قلل شوية,OK,DECREASE,LIGHT,BEDROOM,,,True
+a3005b52f5a0c2e7,val,اقفل اللمبة في ناحية اوضه النوم,OK,TURN_OFF,LIGHT,BEDROOM,,,True
+4871d264635554af,val,خلي الأنوار جوه اوضه 1 على 1,OK,SET,LIGHT,ROOM1,1,,True
+2adfc835e453fb15,val,أنا عايزك تزود اللمبة بتاعة غرفة الأطفال شوية,OK,INCREASE,LIGHT,KIDS_ROOM,,,True
+1275bbe0b194e480,val,ظبط صوت الشاشة جوه صالة على 2,OK,SET,TV,LIVING_ROOM,2,,True
+007cc2bb89b71787,val,اسمع تقفل المروحة الحمام كمان ساعة,UNSUPPORTED,,,,,timing,False
+f65947541b946c16,val,أنا عايزك تعلي اللمبة المطبخ شوية,OK,INCREASE,LIGHT,KITCHEN,,,True
+729f082577c3cfaa,val,حط مروحة بتاعة أوضة الأطفال على ثلاثة,OK,SET,FAN,KIDS_ROOM,3,,True
+5681c3d3929d47c9,val,من فضلك اضبط المروحة في أوضة 1 على واحدة,OK,SET,FAN,ROOM1,1,,True
+f40a1cb7d15945d7,val,خلي مروحة في الأوضة على 8,CLARIFY,,,,,clarify,False
+19061dd48c1f83f0,val,الإضاءة الموجودة في أوضة الأطفال خليها تطفي,OK,TURN_OFF,LIGHT,KIDS_ROOM,,,True
+e7fe22461a7067c1,val,يا مساعد يا ريت تقوي نور بالحمام شوية,OK,INCREASE,LIGHT,BATHROOM,,,True
+7422f5dbf4790752,val,أنا عايزك تعلي الاضاءه في اوضه رقم 1 شوية,OK,INCREASE,LIGHT,ROOM1,,,True
+645ff08b2e46b082,val,بص لمبة بتاعة اوضه 2 ارفع شوية,OK,INCREASE,LIGHT,ROOM2,,,True
+69c20a31b1f6ab5f,val,يا ريت تخفف درجة نور بأوضة الأطفال شوية,OK,DECREASE,LIGHT,KIDS_ROOM,,,True
+5fb9ad7e66c59681,val,إضاءة بتاعة المطبخ هدي شوية,OK,DECREASE,LIGHT,KITCHEN,,,True
+75ebf397d9b9871d,val,عايز لمبة في غرفة 4 على 0,UNSUPPORTED,,,,,setting,False
+922fa3212833d248,val,عايز لمبة في اوضه 2 على صفر,UNSUPPORTED,,,,,setting,False
+61a86a91aa64c2fa,val,لو سمحت تهدي اللمبات بالحمام شوية,OK,DECREASE,LIGHT,BATHROOM,,,True
+100ffe9b0057368a,val,خلي درجة المروحة اوضه النوم على 99,UNSUPPORTED,,,,,setting,False
+e06418bd36194dbc,val,خلي صوت شاشة المطبخ على ستة من فضلك,OK,SET,TV,KITCHEN,6,,False
+ab5af22f0601bad0,val,اقفل اللمبات الحمام مع التيليفزيون أوضة 4,UNSUPPORTED,,,,,multiple,False
+5c886cee4cb909b6,val,النهاردة الجو جميل في اوضه رقم 2,UNSUPPORTED,,,,,unknown,False
+c8dde77a995251a9,val,تقدر تعلي إضاءة باوضه رقم 3 شوية,OK,INCREASE,LIGHT,ROOM3,,,True
+e91a12bd9e032917,val,ولع اللمبات في ناحية أوضة النوم,OK,TURN_ON,LIGHT,BEDROOM,,,True
+6b151ef0d533aa54,val,تطفي المروحة اوضة الولاد كمان ساعة,UNSUPPORTED,,,,,timing,False
+63b2a4b7a28aeb57,val,أنا عايزك توطي الاضاءه بتاعة اوضة رقم واحد شوية,OK,DECREASE,LIGHT,ROOM1,,,True
+3dd2cac3fbcb7b5a,val,اضبط النور في اوضه رقم 3 على 11,UNSUPPORTED,,,,,setting,False
+1c3fd2efdd772c77,val,بص اعمل الإضاءة جوه الصالة على 8,OK,SET,LIGHT,LIVING_ROOM,8,,True
+bc3ab4bb4c636f24,val,ينفع تقوي درجة لمبة بأوضة رقم 4 شوية,OK,INCREASE,LIGHT,ROOM4,,,True
+01659f002b36a97b,val,ظبط النور بتاع اوضه رقم 2 على ستة من فضلك,OK,SET,LIGHT,ROOM2,6,,True
+a35fabb6908d7df7,val,من فضلك خلي صوت تيليفزيون بتاع اوضه 4 على تلاتة,OK,SET,TV,ROOM4,3,,False
+f946650c5a8ee291,val,مروحة اللي في الصاله علي شوية,OK,INCREASE,FAN,LIVING_ROOM,,,True
+6499c0e141761abe,val,بلاش تزود إضاءة اوضه 2,UNSUPPORTED,,,,,negation,False
+2745b39feb3372ae,val,يا مساعد نور اللي في اوضه 2 هدي شوية,OK,DECREASE,LIGHT,ROOM2,,,True
+82f32bd866256937,val,أوضة الأطفال فعّل الاضاءه,OK,TURN_ON,LIGHT,KIDS_ROOM,,,True
+d11a8149adecad08,val,وقف اللمبات في ناحية المطبخ,OK,TURN_OFF,LIGHT,KITCHEN,,,True
+40049c23f71ac33c,val,علي المكيف شوية,CLARIFY,,,,,clarify,False
+e9f75c958614a60f,val,خلي المروحة غرفة رقم واحد على 25,UNSUPPORTED,,,,,setting,False
+80f4d008b1af01b7,test,حالة الجرس الحمام ايه؟,UNSUPPORTED,,,,,question,False
+23e74f6535582464,test,اضبطلي تكييف في اوضه رقم 2 على تمانية وعشرين,OK,SET,AC,ROOM2,28,,True
+ed2fcc559205167f,test,اسمع في أوضة 2 متفتحش تكييف,UNSUPPORTED,,,,,negation,False
+5619c8272f47f624,test,شغل إضاءة جوا الصالة,OK,TURN_ON,LIGHT,LIVING_ROOM,,,True
+fb95fc0e60f78c0f,test,خليلي مستوى المكيف بتاع غرفة رقم اربعة على عشرين,OK,SET,AC,ROOM4,20,,False
+cf48776c22872560,test,محتاجك تعمل صوت تيليفزيون بتاع أوضة رقم 1 على 4,OK,SET,TV,ROOM1,4,,True
+d21fcc7946966a58,test,تقدر تقلل مستوى النور في الصالة,OK,DECREASE,LIGHT,LIVING_ROOM,,,True
+376b489485478cd3,test,ولع الجرس غرفة النوم بعد عشر دقايق,UNSUPPORTED,,,,,timing,False
+ff43f454e0d5fb5a,test,علي مروحة في أوضة 5,UNSUPPORTED,,,,,unknown,False
+dcc7246931074b75,test,اضبطلي نور المطبخ على ستة,OK,SET,LIGHT,KITCHEN,6,,True
+7dc497658fbbc0a1,test,وقف مروحة غرفة الاولاد لمدة ساعة,UNSUPPORTED,,,,,timing,False
+08d17706b74a1752,test,الاضاءه غرفة النوم ولع لو سمحت,OK,TURN_ON,LIGHT,BEDROOM,,,True
+44efa565760d350a,test,اسمع شغل المروحة الحمام وبعدين علي مروحة اوضه النوم,UNSUPPORTED,,,,,multiple,False
+e4f35611fc93529a,test,خلي تلفزيون في الطرقة على 1,UNSUPPORTED,,,,,unknown,False
+088561bcc1174520,test,بص محتاجك ترفع درجة لمبة في صالة شوية,OK,INCREASE,LIGHT,LIVING_ROOM,,,True
+bb74fdedabb177da,test,تكييف اوضة رقم اتنين اظبط على تلاتين,OK,SET,AC,ROOM2,30,,True
+afa2bb8c972d2055,test,شغل التكييف غرفة الأطفال على وضع التبريد,UNSUPPORTED,,,,,setting,False
+09157b9917cfeaf3,test,تقدر تولع اللمبة اللي في اوضة الولاد,OK,TURN_ON,LIGHT,KIDS_ROOM,,,True
+8c29ed19dd0f1f26,test,طفي الجرس غرفة الاولاد لمدة ساعة,UNSUPPORTED,,,,,timing,False
+c89fcd4265537a19,test,بص اقفل في الحمام,CLARIFY,,,,,clarify,False
+f8caa471a32f9542,test,بعد اذنك توقف اللمبات الموجودة في صالة,OK,TURN_OFF,LIGHT,LIVING_ROOM,,,True
+5e79bb14a149ae35,test,محتاجك تعمل التكييف اللي في غرفة 4 على ثلاثة وعشرين,OK,SET,AC,ROOM4,23,,False
+e4714d8bbfb958dd,test,بص شغل التكييف المطبخ على وضع التبريد,UNSUPPORTED,,,,,setting,False
+f56d1cd150961427,test,في أوضة النوم ما تقفلش الجرس,UNSUPPORTED,,,,,negation,False
+4a139776f7626e6f,test,محتاجك تعلي مستوى نور في غرفة النوم شوية,OK,INCREASE,LIGHT,BEDROOM,,,True
+38e038da0f93fd18,test,محتاجك تزود درجة الاضاءه بتاعة غرفة الأطفال شوية,OK,INCREASE,LIGHT,KIDS_ROOM,,,True
+b90d55981cb91a8f,test,لو سمحت تقوي درجة الاضاءه المطبخ,OK,INCREASE,LIGHT,KITCHEN,,,True
+398b7515961481a0,test,طفي إضاءة جوا اوضه النوم,OK,TURN_OFF,LIGHT,BEDROOM,,,True
+d45a2bb322b83890,test,خفف النور أوضة النوم كمان,OK,DECREASE,LIGHT,BEDROOM,,,True
+762ced174117ff57,test,يا مساعد اضبطلي التكييف اللي في اوضه رقم 1 على 30,OK,SET,AC,ROOM1,30,,True
+31c36a12a20db330,test,من فضلك تزود إضاءة الحمام,OK,INCREASE,LIGHT,BATHROOM,,,True
+5ef4567eac3a561a,test,بص من فضلك تولع إضاءة اللي في المطبخ,OK,TURN_ON,LIGHT,KITCHEN,,,True
+90c390b0edc4405d,test,فعّل الأنوار جوا الحمام,OK,TURN_ON,LIGHT,BATHROOM,,,True
+d3b0094966b7ea78,test,اسمع وقف إضاءة جوا غرفة الأطفال,OK,TURN_OFF,LIGHT,KIDS_ROOM,,,True
+dd728147f14ad216,test,محتاجك تخلي سرعة مروحة بتاعة الصاله على 4,OK,SET,FAN,LIVING_ROOM,4,,True
+250e1bd84ad86bc9,test,محتاجك تعمل صوت تيليفزيون اللي في أوضة النوم على اربعة,OK,SET,TV,BEDROOM,4,,True
+b10037d1fd281bd0,test,اضبطلي صوت شاشة اللي في غرفة 2 على 6,OK,SET,TV,ROOM2,6,,False
+d1996d1fe827923c,test,مروحة بتاعة غرفة رقم تلاتة حط على سبعة,OK,SET,FAN,ROOM3,7,,True
+bf37d813f636bbb4,test,لو سمحت وقف إضاءة جوا المطبخ,OK,TURN_OFF,LIGHT,KITCHEN,,,True
+55d8813663d3ddfe,test,اضبطلي مستوى نور اللي في المطبخ على 5,OK,SET,LIGHT,KITCHEN,5,,True
+11953e56a7d58bfe,test,اسمع خفف اللمبات غرفة الاولاد كمان,OK,DECREASE,LIGHT,KIDS_ROOM,,,True
+2265de113f46d602,test,محتاجك تظبط التكييف في المطبخ على اربعة وعشرين,OK,SET,AC,KITCHEN,24,,False
+9eaeb969adf62bbb,test,اظبطلي صوت التليفزيون الحمام على اثنين,OK,SET,TV,BATHROOM,2,,False
+b5de607f141fc3a6,test,المكيف المطبخ اعمل على 18,OK,SET,AC,KITCHEN,18,,False
+09e4c7f54ac542a5,test,محتاجك تظبط درجة المكيف الصاله على 19,OK,SET,AC,LIVING_ROOM,19,,True
+14807c8fd7d8c96f,test,ممكن اعرف شاشة الحمام مفتوح ولا مقفول؟,UNSUPPORTED,,,,,question,False
+c47207554071adca,test,قوي الإضاءة بتاعة غرفة رقم واحد كمان,OK,INCREASE,LIGHT,ROOM1,,,True
+57e0a1cfaffee979,test,ممكن تخلي النور في اوضة رقم واحد على 0,UNSUPPORTED,,,,,setting,False
+e2da0e4349e0e125,test,افتح إضاءة جوا غرفة رقم واحد,OK,TURN_ON,LIGHT,ROOM1,,,True
+5482b7af936f61f9,test,اللمبة الحمام طفي لو سمحت,OK,TURN_OFF,LIGHT,BATHROOM,,,True

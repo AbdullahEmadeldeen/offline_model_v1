@@ -1,63 +1,136 @@
 negation:
-  - 'مت{verb}ش {device} {room}'
-  - 'لا {verb} {device} {room}'
-  - 'بلاش {verb} {device} {room}'
-  - 'ما {verb}ش {device} {room}'
-  - 'مش عايزك {t_verb} {device} {room}'
-  - 'اوعى {t_verb} {device} {room}'
-  - 'مات{verb}ش {device} {connector} {room}'
-  - 'بلاش {t_verb} {device} {connector} {room}'
+- '{neg_verb} {device} {connector} {room}'
+- لا {t_verb_onoff} {device} {connector} {room}
+- بلاش {t_verb_onoff} {device} {connector} {room}
+- '{device} {connector} {room} {neg_verb}'
+- مش عايزك {neg_request} {device} {connector} {room}
+- اوعى {neg_request} {device} {connector} {room}
+- في {room} {neg_verb} {device}
+- مش محتاجك {neg_request} {device} {connector} {room}
+- متخليش {settable_device} {connector} {room} على {number}
+- بلاش تخلي {settable_device} {connector} {room} على {number}
+- متعليش {settable_device} {connector} {room}
+- متوطيش {settable_device} {connector} {room}
+- مش عايزك تعلي {settable_device} {room}
+- لا تقلل {settable_device} {room}
+- اوعى توطي {settable_device} {room}
+- بلاش تزود {settable_device} {room}
 question:
-  - '{device} {room} شغال؟'
-  - 'هو {device} {room} شغال؟'
-  - 'ممكن اعرف {device} {room} شغال ولا لا؟'
-  - 'هل {device} {room} شغال؟'
-  - 'حالة {device} {room} ايه؟'
-  - '{device} {room} مطفي؟'
-  - 'ممكن أعرف لو {device} {room} شغال؟'
-  - '{device} {connector} {room} شغال دلوقتي؟'
+- '{device} {room} شغال؟'
+- هو {device} {room} شغال؟
+- ممكن اعرف {device} {room} شغال ولا لا؟
+- هل {device} {room} شغال؟
+- حالة {device} {room} ايه؟
+- '{device} {room} مطفي؟'
+- ممكن أعرف لو {device} {room} شغال؟
+- '{device} {connector} {room} شغال دلوقتي؟'
+- درجة {settable_device} {connector} {room} كام؟
+- '{settable_device} {connector} {room} على كام دلوقتي؟'
+- هو {settable_device} {room} مظبوط على {number}؟
+- ممكن اعرف {device} {room} مفتوح ولا مقفول؟
+- كام درجة {settable_device} {room}؟
+- هل {device} {room} مطفي دلوقتي؟
+- صوت {settable_device} {room} عالي؟
+- مستوى {settable_device} {room} على كام؟
 multiple:
-  - '{verb} {device} {room} و{verb2} {device2} {room2}'
-  - '{verb} {device} {room} وشغل {device2} {room2}'
-  - '{verb} {device} {room} وبعدين {verb2} {device2} {room2}'
-  - '{verb} {device} {room} وكمان {verb2} {device2} {room2}'
-  - '{verb} {device} {room} واطفي {device2} {room2}'
-  - '{verb} {device} {room} مع {device2} {room2}'
-  - '{t_verb} {device} {room} و{t_verb2} {device2} {room2}'
-  - '{verb} {device} {connector} {room} و{verb2} {device2} {connector} {room2}'
+- '{verb_onoff} {device} {room} و{verb_onoff2} {device2} {room2}'
+- '{verb_onoff} {device} {room} وشغل {device2} {room2}'
+- '{verb_onoff} {device} {room} وبعدين {verb_onoff2} {device2} {room2}'
+- '{verb_onoff} {device} {room} وكمان {verb_onoff2} {device2} {room2}'
+- '{verb_onoff} {device} {room} واطفي {device2} {room2}'
+- '{verb_onoff} {device} {room} مع {device2} {room2}'
+- '{t_verb_onoff} {device} {room} و{t_verb_onoff2} {device2} {room2}'
+- '{verb_onoff} {device} {connector} {room} و{verb_onoff2} {device2} {connector} {room2}'
+- خلي {settable_device} {room} على {number} وشغل {device2} {room2}
+- '{verb_onoff} {device} {room} وخلي {settable_device} {room2} على {number}'
+- علي {settable_device} {room} ووطي {device2} {room2}
+- شغل {device} {room} وبعدين علي {settable_device} {room2}
+- افتح {device} {room} وكمان شغل {device2} {room2}
+- طفي {device} {room} واقفل {device2} {room2}
+- خلي {settable_device} {room} على {number} واطفي {device2} {room2}
+- ممكن تشغل {device} {room} وتطفي {device2} {room2}
 timing:
-  - '{verb} {device} {room} بعد عشر دقايق'
-  - '{verb} {device} {room} بكرة'
-  - '{verb} {device} {room} الساعة خمسة'
-  - '{verb} {device} {room} لمدة ساعة'
-  - '{verb} {device} {room} بعد شوية'
-  - '{verb} {device} {room} كل يوم'
-  - '{verb} {device} {connector} {room} بعد نص ساعة'
-  - '{t_verb} {device} {room} كمان ساعة'
+- '{verb_onoff} {device} {room} بعد عشر دقايق'
+- '{verb_onoff} {device} {room} بكرة'
+- '{verb_onoff} {device} {room} الساعة خمسة'
+- '{verb_onoff} {device} {room} لمدة ساعة'
+- '{verb_onoff} {device} {room} بعد شوية'
+- '{verb_onoff} {device} {room} كل يوم'
+- '{verb_onoff} {device} {connector} {room} بعد نص ساعة'
+- '{t_verb_onoff} {device} {room} كمان ساعة'
+- خلي {settable_device} {room} على {number} بعد عشر دقايق
+- خلي {settable_device} {room} على {number} الساعة 8
+- علي {settable_device} {room} بعد شوية
+- وطي {settable_device} {room} بالليل
+- '{verb_onoff} {device} {room} الساعة 9 الصبح'
+- '{verb_onoff} {device} {room} لمدة 15 دقيقة'
+- ممكن تشغل {device} {room} بكرة الصبح
+- اقفل {device} {room} بعد 20 دقيقة
 setting:
-  - 'خلي إضاءة {room} على خمسين في المية'
-  - 'علي {device} {room} شوية'
-  - 'قلل {device} {room}'
-  - 'زود {device} {room}'
-  - 'خلي التكييف {room} على ٢٤'
-  - 'اظبط {device} {room} على النص'
-  - 'وطي {device} {room} شوية'
-  - 'ارفع درجة {device} {room}'
+- خلي إضاءة {room} على خمسين في المية
+- خلي {settable_device} {room} على 50 في المية
+- زود {settable_device} {room} 20 في المية
+- قلل {settable_device} {room} بنسبة 30 في المية
+- اظبط {settable_device} {room} على النص
+- خلي {settable_device} {room} على الآخر
+- خلي التكييف {room} على 50
+- خلي التكييف {room} على 5
+- خلي نور {room} على 45
+- خلي المروحة {room} على 25
+- خلي الجرس {room} على 5
+- علي الجرس في {room}
+- وطي الجرس في {room}
+- غير لون نور {room} للأزرق
+- شغل التكييف {room} على وضع التبريد
+- خلي درجة {settable_device} {room} على 99
+- خلي {settable_device} في {room} على {invalid_number}
+- اضبط {settable_device} في {room} على {invalid_number}
+- '{settable_device} في {room} خليه على {invalid_number}'
+- ممكن تخلي {settable_device} في {room} على {invalid_number}
+- عايز {settable_device} في {room} على {invalid_number}
+- في {room} خلي {settable_device} على {invalid_number}
+- خلي {settable_device} في {room} على سالب واحد
+- خلي {settable_device} في {room} على 2.5
+- اضبط {settable_device} في {room} على ٣٫٥
+- غير قناة التلفزيون في {room} على {number}
+- زود سرعة التكييف في {room}
 unknown:
-  - '{verb} التلفزيون في {room}'
-  - '{verb} {device} المكتب'
-  - 'النهاردة الجو جميل في {room}'
-  - 'هات الريموت بتاع {device}'
-  - 'عايز افتح الشباك في {room}'
-  - 'شغل الموسيقى في {room}'
-  - '{verb} السخان في {room}'
-  - '{verb} {device} البلكونة'
+- '{verb_onoff} {unknown_device} في {room}'
+- ممكن {t_verb_onoff} {unknown_device} في {room}
+- علي {unknown_device} في {room}
+- وطي {unknown_device} في {room}
+- خلي {unknown_device} في {room} على 5
+- '{verb_onoff} {device} {unknown_room}'
+- '{verb_onoff} {device} في {unknown_room}'
+- خلي {settable_device} في {unknown_room} على {number}
+- علي {settable_device} في {unknown_room}
+- وطي {settable_device} في {unknown_room}
+- النهاردة الجو جميل في {room}
+- هات الريموت بتاع {device}
+- عايز افتح الشباك في {room}
+- شغل الموسيقى في {room}
+- شغل الراديو في {room}
+- افتح الباب بتاع {unknown_room}
 clarify:
-  - '{verb} {device}'
-  - '{verb} {device} في الأوضة'
-  - '{verb} {device} في الغرفة'
-  - '{verb} {device} في الصالون'
-  - '{verb} في {room}'
-  - '{verb} {device} دلوقتي'
-  - '{verb} {device} لو سمحت'
-  - '{verb} {device} هنا'
+- '{verb_onoff} {device}'
+- '{verb_onoff} {device} في الأوضة'
+- '{verb_onoff} {device} في الغرفة'
+- '{verb_onoff} {device} في الصالون'
+- '{verb_onoff} في {room}'
+- '{verb_onoff} {device} دلوقتي'
+- '{verb_onoff} {device} لو سمحت'
+- '{verb_onoff} {device} هنا'
+- خلي {settable_device} على {number}
+- خلي {settable_device} في الأوضة على {number}
+- خلي {settable_device} في الصالون على {number}
+- علي {settable_device} شوية
+- وطي {settable_device} شوية
+- علي {settable_device} في الأوضة
+- وطي {settable_device} في الغرفة
+- شغل {device} في الغرفة لو سمحت
+- خلي {settable_device} في {room} على
+- اضبط {settable_device} في {room}
+- علي التكييف في {room}
+- وطي التكييف في {room}
+- زود التكييف في {room}
+- قلل التكييف في {room}

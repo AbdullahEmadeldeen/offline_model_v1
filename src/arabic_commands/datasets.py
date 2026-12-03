@@ -1,4 +1,4 @@
-"""Rows and batch collation for both models."""
+"""Rows and batch collation for encoder and legacy decoder."""
 from __future__ import annotations
 
 import json
@@ -7,7 +7,7 @@ from pathlib import Path
 import torch
 from torch.utils.data import Dataset
 
-from .schema import ACTIONS, DEVICES, ROOMS, STATUSES
+from .schema import ACTIONS, DEVICES, NUMBERS, ROOMS, STATUSES
 from .tokenizer import encode, output_ids
 
 
@@ -23,6 +23,8 @@ def target_tokens(target: dict) -> list[str]:
 
 class CommandDataset(Dataset):
     def __init__(self, rows: list[dict], tokenizer, max_input_tokens: int, mode: str, max_context: int):
+        if mode != "encoder":
+            raise ValueError("v1.2 datasets support encoder only; legacy decoder schema is incomplete")
         self.rows, self.tokenizer, self.maximum, self.mode, self.context = rows, tokenizer, max_input_tokens, mode, max_context
         self.control = output_ids(tokenizer)
         self.pad = tokenizer.token_to_id("[PAD]")
@@ -36,9 +38,13 @@ class CommandDataset(Dataset):
         ids, _ = encode(self.tokenizer, row["text"], self.maximum)
         target = row["target"]
         if self.mode == "encoder":
-            return ids, [STATUSES.index(target["status"]), ACTIONS.index(target["action"]) if target["action"] else 2,
-                         DEVICES.index(target["device"]) if target["device"] else 3,
-                         ROOMS.index(target["room"]) if target["room"] else 5]
+            return ids, [
+                STATUSES.index(target["status"]),
+                ACTIONS.index(target["action"]) if target["action"] is not None else len(ACTIONS),
+                DEVICES.index(target["device"]) if target["device"] is not None else len(DEVICES),
+                ROOMS.index(target["room"]) if target["room"] is not None else len(ROOMS),
+                NUMBERS.index(target["number"]) if target["number"] is not None else len(NUMBERS),
+            ]
         sequence = ids + [self.sep] + [self.control[t] for t in target_tokens(target)]
         if len(sequence) > self.context:
             raise ValueError(f"Decoder context overflow: {len(sequence)} > {self.context}")
@@ -59,5 +65,5 @@ def collate_decoder(batch, pad: int):
         padded = sequence + [pad] * (width - len(sequence))
         inputs.append(padded[:-1])
         # At position sep_index the model predicts the first output token.
-        labels.append([-100] * sep_index + sequence[sep_index + 1:] + [-100] * (width - len(sequence)))
+        labels.append([-100] * sep_index + sequence[sep_index + 1 :] + [-100] * (width - len(sequence)))
     return torch.tensor(inputs, dtype=torch.long), torch.tensor(labels, dtype=torch.long)

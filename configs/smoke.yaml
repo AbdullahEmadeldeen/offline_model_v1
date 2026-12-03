@@ -1,27 +1,34 @@
 seed: 2026
-count: 480
-split_fractions: {train: 0.70, val: 0.15, test: 0.15}
-negative_fraction: 0.30
+count: 2000
+split_fractions:
+  train: 0.7
+  val: 0.15
+  test: 0.15
+negative_fraction: 0.3
 min_negative_per_subtype: 3
-min_ok_families_total: 40
-min_ok_families_per_action_split: 6
+min_ok_families_total: 60
+min_ok_families_per_action_split: 3
 min_negative_families_per_subtype_split: 3
-max_attempts_per_example: 100
+max_attempts_per_example: 150
 max_input_tokens: 48
-tokenizer_vocab_size: 512
-batch_size: 16
+tokenizer_vocab_size: 640
+batch_size: 32
 epochs: 1
-seeds: [11]
-learning_rate: 0.0003
+seeds:
+- 11
+learning_rate: 0.0004
+lr_schedule: cosine
 weight_decay: 0.01
+label_smoothing: 0.0
 grad_clip: 1.0
 num_workers: 0
 device: cpu
 model:
-  d_model: 64
+  d_model: 96
   heads: 4
   layers: 2
-  ff_dim: 128
+  ff_dim: 192
   dropout: 0.1
   max_context: 64
 threshold_target_false_execution: 0.01
+require_pair_coverage: false

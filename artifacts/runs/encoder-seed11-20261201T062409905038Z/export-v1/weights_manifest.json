@@ -1,0 +1,408 @@
+{
+  "version": 1,
+  "tensors": [
+    {
+      "name": "tokens.weight",
+      "shape": [
+        555,
+        192
+      ],
+      "dtype": "torch.float32",
+      "order": 0
+    },
+    {
+      "name": "positions.weight",
+      "shape": [
+        48,
+        192
+      ],
+      "dtype": "torch.float32",
+      "order": 1
+    },
+    {
+      "name": "blocks.layers.0.self_attn.in_proj_weight",
+      "shape": [
+        576,
+        192
+      ],
+      "dtype": "torch.float32",
+      "order": 2
+    },
+    {
+      "name": "blocks.layers.0.self_attn.in_proj_bias",
+      "shape": [
+        576
+      ],
+      "dtype": "torch.float32",
+      "order": 3
+    },
+    {
+      "name": "blocks.layers.0.self_attn.out_proj.weight",
+      "shape": [
+        192,
+        192
+      ],
+      "dtype": "torch.float32",
+      "order": 4
+    },
+    {
+      "name": "blocks.layers.0.self_attn.out_proj.bias",
+      "shape": [
+        192
+      ],
+      "dtype": "torch.float32",
+      "order": 5
+    },
+    {
+      "name": "blocks.layers.0.linear1.weight",
+      "shape": [
+        384,
+        192
+      ],
+      "dtype": "torch.float32",
+      "order": 6
+    },
+    {
+      "name": "blocks.layers.0.linear1.bias",
+      "shape": [
+        384
+      ],
+      "dtype": "torch.float32",
+      "order": 7
+    },
+    {
+      "name": "blocks.layers.0.linear2.weight",
+      "shape": [
+        192,
+        384
+      ],
+      "dtype": "torch.float32",
+      "order": 8
+    },
+    {
+      "name": "blocks.layers.0.linear2.bias",
+      "shape": [
+        192
+      ],
+      "dtype": "torch.float32",
+      "order": 9
+    },
+    {
+      "name": "blocks.layers.0.norm1.weight",
+      "shape": [
+        192
+      ],
+      "dtype": "torch.float32",
+      "order": 10
+    },
+    {
+      "name": "blocks.layers.0.norm1.bias",
+      "shape": [
+        192
+      ],
+      "dtype": "torch.float32",
+      "order": 11
+    },
+    {
+      "name": "blocks.layers.0.norm2.weight",
+      "shape": [
+        192
+      ],
+      "dtype": "torch.float32",
+      "order": 12
+    },
+    {
+      "name": "blocks.layers.0.norm2.bias",
+      "shape": [
+        192
+      ],
+      "dtype": "torch.float32",
+      "order": 13
+    },
+    {
+      "name": "blocks.layers.1.self_attn.in_proj_weight",
+      "shape": [
+        576,
+        192
+      ],
+      "dtype": "torch.float32",
+      "order": 14
+    },
+    {
+      "name": "blocks.layers.1.self_attn.in_proj_bias",
+      "shape": [
+        576
+      ],
+      "dtype": "torch.float32",
+      "order": 15
+    },
+    {
+      "name": "blocks.layers.1.self_attn.out_proj.weight",
+      "shape": [
+        192,
+        192
+      ],
+      "dtype": "torch.float32",
+      "order": 16
+    },
+    {
+      "name": "blocks.layers.1.self_attn.out_proj.bias",
+      "shape": [
+        192
+      ],
+      "dtype": "torch.float32",
+      "order": 17
+    },
+    {
+      "name": "blocks.layers.1.linear1.weight",
+      "shape": [
+        384,
+        192
+      ],
+      "dtype": "torch.float32",
+      "order": 18
+    },
+    {
+      "name": "blocks.layers.1.linear1.bias",
+      "shape": [
+        384
+      ],
+      "dtype": "torch.float32",
+      "order": 19
+    },
+    {
+      "name": "blocks.layers.1.linear2.weight",
+      "shape": [
+        192,
+        384
+      ],
+      "dtype": "torch.float32",
+      "order": 20
+    },
+    {
+      "name": "blocks.layers.1.linear2.bias",
+      "shape": [
+        192
+      ],
+      "dtype": "torch.float32",
+      "order": 21
+    },
+    {
+      "name": "blocks.layers.1.norm1.weight",
+      "shape": [
+        192
+      ],
+      "dtype": "torch.float32",
+      "order": 22
+    },
+    {
+      "name": "blocks.layers.1.norm1.bias",
+      "shape": [
+        192
+      ],
+      "dtype": "torch.float32",
+      "order": 23
+    },
+    {
+      "name": "blocks.layers.1.norm2.weight",
+      "shape": [
+        192
+      ],
+      "dtype": "torch.float32",
+      "order": 24
+    },
+    {
+      "name": "blocks.layers.1.norm2.bias",
+      "shape": [
+        192
+      ],
+      "dtype": "torch.float32",
+      "order": 25
+    },
+    {
+      "name": "blocks.layers.2.self_attn.in_proj_weight",
+      "shape": [
+        576,
+        192
+      ],
+      "dtype": "torch.float32",
+      "order": 26
+    },
+    {
+      "name": "blocks.layers.2.self_attn.in_proj_bias",
+      "shape": [
+        576
+      ],
+      "dtype": "torch.float32",
+      "order": 27
+    },
+    {
+      "name": "blocks.layers.2.self_attn.out_proj.weight",
+      "shape": [
+        192,
+        192
+      ],
+      "dtype": "torch.float32",
+      "order": 28
+    },
+    {
+      "name": "blocks.layers.2.self_attn.out_proj.bias",
+      "shape": [
+        192
+      ],
+      "dtype": "torch.float32",
+      "order": 29
+    },
+    {
+      "name": "blocks.layers.2.linear1.weight",
+      "shape": [
+        384,
+        192
+      ],
+      "dtype": "torch.float32",
+      "order": 30
+    },
+    {
+      "name": "blocks.layers.2.linear1.bias",
+      "shape": [
+        384
+      ],
+      "dtype": "torch.float32",
+      "order": 31
+    },
+    {
+      "name": "blocks.layers.2.linear2.weight",
+      "shape": [
+        192,
+        384
+      ],
+      "dtype": "torch.float32",
+      "order": 32
+    },
+    {
+      "name": "blocks.layers.2.linear2.bias",
+      "shape": [
+        192
+      ],
+      "dtype": "torch.float32",
+      "order": 33
+    },
+    {
+      "name": "blocks.layers.2.norm1.weight",
+      "shape": [
+        192
+      ],
+      "dtype": "torch.float32",
+      "order": 34
+    },
+    {
+      "name": "blocks.layers.2.norm1.bias",
+      "shape": [
+        192
+      ],
+      "dtype": "torch.float32",
+      "order": 35
+    },
+    {
+      "name": "blocks.layers.2.norm2.weight",
+      "shape": [
+        192
+      ],
+      "dtype": "torch.float32",
+      "order": 36
+    },
+    {
+      "name": "blocks.layers.2.norm2.bias",
+      "shape": [
+        192
+      ],
+      "dtype": "torch.float32",
+      "order": 37
+    },
+    {
+      "name": "heads.0.weight",
+      "shape": [
+        3,
+        192
+      ],
+      "dtype": "torch.float32",
+      "order": 38
+    },
+    {
+      "name": "heads.0.bias",
+      "shape": [
+        3
+      ],
+      "dtype": "torch.float32",
+      "order": 39
+    },
+    {
+      "name": "heads.1.weight",
+      "shape": [
+        6,
+        192
+      ],
+      "dtype": "torch.float32",
+      "order": 40
+    },
+    {
+      "name": "heads.1.bias",
+      "shape": [
+        6
+      ],
+      "dtype": "torch.float32",
+      "order": 41
+    },
+    {
+      "name": "heads.2.weight",
+      "shape": [
+        6,
+        192
+      ],
+      "dtype": "torch.float32",
+      "order": 42
+    },
+    {
+      "name": "heads.2.bias",
+      "shape": [
+        6
+      ],
+      "dtype": "torch.float32",
+      "order": 43
+    },
+    {
+      "name": "heads.3.weight",
+      "shape": [
+        10,
+        192
+      ],
+      "dtype": "torch.float32",
+      "order": 44
+    },
+    {
+      "name": "heads.3.bias",
+      "shape": [
+        10
+      ],
+      "dtype": "torch.float32",
+      "order": 45
+    },
+    {
+      "name": "heads.4.weight",
+      "shape": [
+        26,
+        192
+      ],
+      "dtype": "torch.float32",
+      "order": 46
+    },
+    {
+      "name": "heads.4.bias",
+      "shape": [
+        26
+      ],
+      "dtype": "torch.float32",
+      "order": 47
+    }
+  ]
+}

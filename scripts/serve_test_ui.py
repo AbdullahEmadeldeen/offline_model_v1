@@ -18,7 +18,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from arabic_commands.encoder import Encoder
 from arabic_commands.normalization import normalize
-from arabic_commands.schema import canonical, load_installations, validate_record
+from arabic_commands.schema import HEAD_SIZES, canonical, load_capabilities, load_installations, validate_record
 from arabic_commands.tokenizer import tokenizer_hash
 from arabic_commands.inference import load_run, predict_decoder, predict_encoder
 
@@ -44,7 +44,7 @@ def select_best_checkpoint(root: Path, kind: str) -> Path | None:
     return min(candidates, key=lambda item: item[0])[1] if candidates else None
 
 
-def build_int8_encoder(fp32_model: Encoder, vocab_size: int, pad_id: int, cfg: dict, max_input_tokens: int) -> Encoder:
+def build_int8_encoder(fp32_model: Encoder, vocab_size: int, pad_id: int, cfg: dict, max_input_tokens: int, head_sizes: tuple[int, ...]) -> Encoder:
     """Create a symmetric per-row INT8-quantized copy matching the ESP32-S3 export."""
     q_sd = {}
     for k, v in fp32_model.state_dict().items():
@@ -56,7 +56,7 @@ def build_int8_encoder(fp32_model: Encoder, vocab_size: int, pad_id: int, cfg: d
             q_sd[k] = torch.from_numpy(qi.astype(np.float32) * scale)
         else:
             q_sd[k] = v.clone()
-    q_model = Encoder(vocab_size, pad_id, cfg, max_input_tokens)
+    q_model = Encoder(vocab_size, pad_id, cfg, max_input_tokens, head_sizes=head_sizes)
     q_model.load_state_dict(q_sd)
     q_model.eval()
     return q_model
@@ -67,7 +67,9 @@ class ModelRuntime:
 
     def __init__(self, root: Path, encoder_ckpt: Path | None = None, decoder_ckpt: Path | None = None):
         self.root = root
-        self.installations = load_installations(root / "configs/devices.yaml")
+        devices_path = root / "configs/devices.yaml"
+        self.installations = load_installations(devices_path)
+        self.capabilities = load_capabilities(devices_path)
         self.models: dict[str, dict] = {}
         for kind, ckpt in (("encoder", encoder_ckpt), ("decoder", decoder_ckpt)):
             chosen = ckpt or select_best_checkpoint(root, kind)
@@ -88,8 +90,9 @@ class ModelRuntime:
             self.predict_one(kind, "شغل نور المطبخ")
             if kind == "encoder":
                 pad_id = tokenizer.token_to_id("[PAD]")
+                head_sizes = tuple(state.get("head_sizes", HEAD_SIZES))
                 q_model = build_int8_encoder(
-                    model, tokenizer.get_vocab_size(), pad_id, state["model_config"], state["max_input_tokens"]
+                    model, tokenizer.get_vocab_size(), pad_id, state["model_config"], state["max_input_tokens"], head_sizes
                 )
                 self.models["encoder_int8"] = {
                     "base_kind": "encoder",
@@ -130,7 +133,7 @@ class ModelRuntime:
         norm_text = normalize(text)
         raw, details = predictor(entry["model"], entry["tokenizer"], text, entry["max_input_tokens"])
         record = raw if raw is not None else canonical("UNSUPPORTED")
-        verdict = validate_record(record, self.installations)
+        verdict = validate_record(record, self.installations, self.capabilities)
         elapsed_ms = (time.perf_counter() - started) * 1000.0
 
         return {

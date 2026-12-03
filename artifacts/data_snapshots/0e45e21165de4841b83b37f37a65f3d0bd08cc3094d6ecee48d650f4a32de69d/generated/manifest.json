@@ -1,0 +1,86 @@
+{
+  "generator_seed": 2026,
+  "count": 12000,
+  "sha256": {
+    "train": "bcf0ae02f67d1ad804a5ab61b82443890d1bdb00feaa649754e7ab1e8f0e96f5",
+    "val": "20997330a4726c87b92dc87f917a3d5cb4f2072bd49e8a733e88d895cddc26b0",
+    "test": "2fbf316dcd9c80bcea19c4e902faa62cb32a0ef57ef26aac4184f7a527177e13"
+  },
+  "distributions": {
+    "train": {
+      "status": {
+        "OK": 5880,
+        "UNSUPPORTED": 2028,
+        "CLARIFY": 492
+      },
+      "action": {
+        "DECREASE": 1020,
+        "TURN_OFF": 1001,
+        "SET": 1809,
+        "null": 2520,
+        "TURN_ON": 1002,
+        "INCREASE": 1048
+      },
+      "reason": {
+        "null": 5880,
+        "negation": 433,
+        "clarify": 492,
+        "setting": 377,
+        "multiple": 281,
+        "question": 279,
+        "timing": 274,
+        "unknown": 384
+      }
+    },
+    "val": {
+      "status": {
+        "OK": 1260,
+        "CLARIFY": 120,
+        "UNSUPPORTED": 420
+      },
+      "action": {
+        "SET": 367,
+        "TURN_ON": 218,
+        "TURN_OFF": 224,
+        "DECREASE": 225,
+        "null": 540,
+        "INCREASE": 226
+      },
+      "reason": {
+        "null": 1260,
+        "clarify": 120,
+        "unknown": 79,
+        "setting": 97,
+        "negation": 81,
+        "multiple": 41,
+        "timing": 65,
+        "question": 57
+      }
+    },
+    "test": {
+      "status": {
+        "CLARIFY": 119,
+        "UNSUPPORTED": 421,
+        "OK": 1260
+      },
+      "action": {
+        "null": 540,
+        "TURN_OFF": 217,
+        "TURN_ON": 220,
+        "DECREASE": 215,
+        "SET": 375,
+        "INCREASE": 233
+      },
+      "reason": {
+        "clarify": 119,
+        "multiple": 68,
+        "null": 1260,
+        "unknown": 85,
+        "question": 62,
+        "negation": 91,
+        "setting": 66,
+        "timing": 49
+      }
+    }
+  }
+}

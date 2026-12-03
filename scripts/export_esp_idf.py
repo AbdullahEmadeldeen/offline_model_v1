@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import argparse
+import copy
+import hashlib
 import json
 import sys
 import unicodedata
@@ -13,15 +15,31 @@ import torch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from arabic_commands.inference import load_run, predict
+from arabic_commands.inference import load_run, predict_encoder
 from arabic_commands.normalization import VERSION, normalize
-from arabic_commands.schema import ACTIONS, DEVICES, ROOMS, STATUSES, load_installations
+from arabic_commands.schema import (
+    ACTIONS,
+    DEVICES,
+    HEAD_SIZES,
+    NUMBERS,
+    ROOMS,
+    STATUSES,
+    load_capabilities,
+    load_installations,
+    label_maps,
+    validate_record,
+)
 from arabic_commands.tokenizer import encode, tokenizer_hash
 
 
 DEFAULT_GOLDEN_INPUTS = [
     "شغل نور المطبخ",
     "اطفي لمبه الصاله",
+    "خلي تكييف اوضة 1 على 24",
+    "اضبط سرعة مروحة اوضة 2 على 5",
+    "علي صوت التيليفزيون في الصالة شوية",
+    "وطي إضاءة غرفة 3",
+    "شغل الجرس في المطبخ",
     "ممكن تطفي المكيف بتاع الصالة",
     "شغل مروحة المطبخ",
     "افتح النور",
@@ -29,8 +47,40 @@ DEFAULT_GOLDEN_INPUTS = [
     "شغل نور المطبخ واطفي مروحة الصالة",
     "إضاءةُ  المَطْبَخ ـ ٢٤؟",
     "شغل نور المكتب",
-    "عايز المروحة بتاعة الصالة تشتغل",
+    "خلي التكييف في الصالة على 5",
+    "علي الجرس في الصالة",
 ]
+
+
+DEFAULT_GOLDEN_INPUTS += [
+    "النور شغال في الصالة؟",
+    "شغل النور بعد ساعة",
+    "خلي التكييف في غرفة ١ على ٢٤",
+    "خلي التكييف في غرفة ۱ على ۲۴",
+    "",
+]
+
+
+def _sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def validate_export_inputs(root: Path, state: dict) -> dict:
+    """Refuse mixed dataset/tokenizer/schema revisions before writing any C files."""
+    manifest_path = root / "data/generated/manifest.json"
+    if state.get("data_manifest_hash") != _sha256(manifest_path):
+        raise ValueError("Checkpoint does not match the current data manifest")
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    for split, digest in manifest["sha256"].items():
+        if _sha256(root / f"data/generated/{split}.jsonl") != digest:
+            raise ValueError(f"Dataset split changed: {split}")
+    if manifest["sources_sha256"]["configs/devices.yaml"] != _sha256(root / "configs/devices.yaml"):
+        raise ValueError("Device configuration differs from the training data")
+    if state.get("tokenizer_hash") != tokenizer_hash(root / "artifacts/tokenizer.json"):
+        raise ValueError("Checkpoint does not match the active tokenizer")
+    if state.get("label_maps") != label_maps() or tuple(state.get("head_sizes", ())) != HEAD_SIZES:
+        raise ValueError("Checkpoint labels differ from the C runtime schema")
+    return manifest
 
 
 def select_best_encoder(root: Path) -> Path:
@@ -41,11 +91,15 @@ def select_best_encoder(root: Path) -> Path:
         state = torch.load(ckpt, map_location="cpu", weights_only=False)
         if state.get("tokenizer_hash") != cur_hash:
             continue
+        try:
+            validate_export_inputs(root, state)
+        except ValueError:
+            continue
         hist_path = ckpt.parent / "history.json"
         best_val = min(r["val_loss"] for r in json.loads(hist_path.read_text(encoding="utf-8"))) if hist_path.exists() else float("inf")
         candidates.append((best_val, ckpt))
     if not candidates:
-        raise FileNotFoundError("No encoder checkpoint matching artifacts/tokenizer.json")
+        raise FileNotFoundError("No encoder checkpoint matching current data, tokenizer and schema")
     return min(candidates, key=lambda item: item[0])[1]
 
 
@@ -83,6 +137,17 @@ def _quantize_rows(arr: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     return qi, scale.reshape(-1)
 
 
+def quantized_reference(model):
+    """Simulate exported row-wise INT8 weights; activations remain FP32."""
+    result = copy.deepcopy(model)
+    with torch.no_grad():
+        for param in result.parameters():
+            if param.ndim == 2:
+                qi, scale = _quantize_rows(param.detach().cpu().numpy())
+                param.copy_(torch.from_numpy(qi.astype(np.float32) * scale[:, None]))
+    return result.eval()
+
+
 def _format_float_array(name: str, arr: np.ndarray, cols: int = 8) -> str:
     flat = arr.reshape(-1)
     lines = [f"const float {name}[{len(flat)}] = {{"]
@@ -115,13 +180,20 @@ def export_to_esp_idf(root: Path, checkpoint: Path, deployment_dir: Path) -> Non
     model, tok, state = load_run(root, checkpoint)
     if state["kind"] != "encoder":
         raise ValueError(f"Expected encoder checkpoint, got {state['kind']}")
+    manifest = validate_export_inputs(root, state)
+    model_i8 = quantized_reference(model)
     cfg = state["model_config"]
     max_input = int(state["max_input_tokens"])
+    head_sizes = tuple(state.get("head_sizes", HEAD_SIZES))
+    if len(head_sizes) != 5:
+        raise ValueError(f"Expected 5 classification heads, got {head_sizes}")
     vocab = tok.get_vocab()
     vocab_size = tok.get_vocab_size()
-    tok_json = json.loads((root / "artifacts/tokenizer.json").read_text(encoding="utf-8"))
+    tok_json = json.loads(tok.to_str())
     merges = tok_json["model"]["merges"]
-    installations = load_installations(root / "configs/devices.yaml")
+    devices_path = root / "configs/devices.yaml"
+    installations = load_installations(devices_path)
+    capabilities = load_capabilities(devices_path)
 
     comp_inc = deployment_dir / "components/arabic_cmd/include"
     comp_src = deployment_dir / "components/arabic_cmd/src"
@@ -129,7 +201,6 @@ def export_to_esp_idf(root: Path, checkpoint: Path, deployment_dir: Path) -> Non
     for d in (comp_inc, comp_src, golden_dir):
         d.mkdir(parents=True, exist_ok=True)
 
-    # 1. Resolve vocab single-codepoint entries (sorted by UTF-8 bytes for binary search) & merges into integer IDs.
     single_char_entries: list[tuple[bytes, str, int]] = []
     for token_str, tid in vocab.items():
         if token_str in ("[PAD]", "[UNK]", "[BOS]", "[EOS]", "[SEP]"):
@@ -146,11 +217,28 @@ def export_to_esp_idf(root: Path, checkpoint: Path, deployment_dir: Path) -> Non
 
     nfkc_entries = _build_nfkc_table()
 
-    # 2. Emit arabic_cmd_model.h (dimensions, NFKC table, vocab, merges, installation matrix)
+    # Emit arabic_cmd_model.h
     h_lines = [
         "#pragma once",
         "#include <stdint.h>",
         "#include <stddef.h>",
+        "",
+        "#ifdef __has_include",
+        '#if __has_include("sdkconfig.h")',
+        '#include "sdkconfig.h"',
+        "#endif",
+        "#endif",
+        "",
+        "#ifndef ARABIC_CMD_USE_INT8",
+        "#ifdef CONFIG_ARABIC_CMD_USE_INT8",
+        "#define ARABIC_CMD_USE_INT8 1",
+        "#elif defined(CONFIG_IDF_TARGET)",
+        "/* Explicitly disabled in sdkconfig */",
+        "#define ARABIC_CMD_USE_INT8 0",
+        "#else",
+        "#define ARABIC_CMD_USE_INT8 1",
+        "#endif",
+        "#endif",
         "",
         f'#define ARABIC_CMD_RUN_NAME "{checkpoint.parent.name}"',
         f'#define ARABIC_CMD_NORM_VERSION "{VERSION}"',
@@ -169,6 +257,14 @@ def export_to_esp_idf(root: Path, checkpoint: Path, deployment_dir: Path) -> Non
         f"#define ARABIC_CMD_LAYERS {cfg['layers']}",
         f"#define ARABIC_CMD_FF_DIM {cfg['ff_dim']}",
         "#define ARABIC_CMD_LAYER_NORM_EPS 1.0e-5f",
+        f"#define ARABIC_CMD_HEAD0_SIZE {head_sizes[0]}",
+        f"#define ARABIC_CMD_HEAD1_SIZE {head_sizes[1]}",
+        f"#define ARABIC_CMD_HEAD2_SIZE {head_sizes[2]}",
+        f"#define ARABIC_CMD_HEAD3_SIZE {head_sizes[3]}",
+        f"#define ARABIC_CMD_HEAD4_SIZE {head_sizes[4]}",
+        f"#define ARABIC_CMD_NUM_DEVICES {len(DEVICES)}",
+        f"#define ARABIC_CMD_NUM_ROOMS {len(ROOMS)}",
+        f"#define ARABIC_CMD_NUM_NUMBERS {len(NUMBERS)}",
         "",
         "typedef struct {",
         "    uint16_t cp;",
@@ -189,7 +285,11 @@ def export_to_esp_idf(root: Path, checkpoint: Path, deployment_dir: Path) -> Non
         "extern const arabic_cmd_nfkc_t g_arabic_cmd_nfkc[ARABIC_CMD_NUM_NFKC];",
         "extern const arabic_cmd_char_vocab_t g_arabic_cmd_char_vocab[ARABIC_CMD_NUM_SINGLE_CHARS];",
         "extern const arabic_cmd_bpe_merge_t g_arabic_cmd_merges[ARABIC_CMD_NUM_MERGES];",
-        "extern const uint8_t g_arabic_cmd_installed[3][5];",
+        "extern const uint8_t g_arabic_cmd_installed[ARABIC_CMD_NUM_DEVICES][ARABIC_CMD_NUM_ROOMS];",
+        "extern const uint8_t g_arabic_cmd_action_mask[ARABIC_CMD_NUM_DEVICES];",
+        "extern const int16_t g_arabic_cmd_num_min[ARABIC_CMD_NUM_DEVICES];",
+        "extern const int16_t g_arabic_cmd_num_max[ARABIC_CMD_NUM_DEVICES];",
+        "extern const int16_t g_arabic_cmd_number_values[ARABIC_CMD_NUM_NUMBERS];",
         "",
         "/* Weight tensor declarations (both INT8 and FP32 supported via ARABIC_CMD_USE_INT8) */",
         "#if ARABIC_CMD_USE_INT8",
@@ -205,14 +305,11 @@ def export_to_esp_idf(root: Path, checkpoint: Path, deployment_dir: Path) -> Non
         "extern const float g_s_lin1[ARABIC_CMD_LAYERS][ARABIC_CMD_FF_DIM];",
         "extern const int8_t g_w_lin2_i8[ARABIC_CMD_LAYERS][ARABIC_CMD_D_MODEL * ARABIC_CMD_FF_DIM];",
         "extern const float g_s_lin2[ARABIC_CMD_LAYERS][ARABIC_CMD_D_MODEL];",
-        "extern const int8_t g_w_head0_i8[3 * ARABIC_CMD_D_MODEL];",
-        "extern const float g_s_head0[3];",
-        "extern const int8_t g_w_head1_i8[3 * ARABIC_CMD_D_MODEL];",
-        "extern const float g_s_head1[3];",
-        "extern const int8_t g_w_head2_i8[4 * ARABIC_CMD_D_MODEL];",
-        "extern const float g_s_head2[4];",
-        "extern const int8_t g_w_head3_i8[6 * ARABIC_CMD_D_MODEL];",
-        "extern const float g_s_head3[6];",
+    ]
+    for h_idx, h_sz in enumerate(head_sizes):
+        h_lines.append(f"extern const int8_t g_w_head{h_idx}_i8[{h_sz} * ARABIC_CMD_D_MODEL];")
+        h_lines.append(f"extern const float g_s_head{h_idx}[{h_sz}];")
+    h_lines.extend([
         "#else",
         "extern const float g_w_tokens_f32[ARABIC_CMD_VOCAB_SIZE * ARABIC_CMD_D_MODEL];",
         "extern const float g_w_positions_f32[ARABIC_CMD_MAX_TOKENS * ARABIC_CMD_D_MODEL];",
@@ -220,10 +317,10 @@ def export_to_esp_idf(root: Path, checkpoint: Path, deployment_dir: Path) -> Non
         "extern const float g_w_out_proj_f32[ARABIC_CMD_LAYERS][ARABIC_CMD_D_MODEL * ARABIC_CMD_D_MODEL];",
         "extern const float g_w_lin1_f32[ARABIC_CMD_LAYERS][ARABIC_CMD_FF_DIM * ARABIC_CMD_D_MODEL];",
         "extern const float g_w_lin2_f32[ARABIC_CMD_LAYERS][ARABIC_CMD_D_MODEL * ARABIC_CMD_FF_DIM];",
-        "extern const float g_w_head0_f32[3 * ARABIC_CMD_D_MODEL];",
-        "extern const float g_w_head1_f32[3 * ARABIC_CMD_D_MODEL];",
-        "extern const float g_w_head2_f32[4 * ARABIC_CMD_D_MODEL];",
-        "extern const float g_w_head3_f32[6 * ARABIC_CMD_D_MODEL];",
+    ])
+    for h_idx, h_sz in enumerate(head_sizes):
+        h_lines.append(f"extern const float g_w_head{h_idx}_f32[{h_sz} * ARABIC_CMD_D_MODEL];")
+    h_lines.extend([
         "#endif",
         "extern const float g_b_in_proj[ARABIC_CMD_LAYERS][3 * ARABIC_CMD_D_MODEL];",
         "extern const float g_b_out_proj[ARABIC_CMD_LAYERS][ARABIC_CMD_D_MODEL];",
@@ -233,15 +330,13 @@ def export_to_esp_idf(root: Path, checkpoint: Path, deployment_dir: Path) -> Non
         "extern const float g_b_norm1[ARABIC_CMD_LAYERS][ARABIC_CMD_D_MODEL];",
         "extern const float g_w_norm2[ARABIC_CMD_LAYERS][ARABIC_CMD_D_MODEL];",
         "extern const float g_b_norm2[ARABIC_CMD_LAYERS][ARABIC_CMD_D_MODEL];",
-        "extern const float g_b_head0[3];",
-        "extern const float g_b_head1[3];",
-        "extern const float g_b_head2[4];",
-        "extern const float g_b_head3[6];",
-        "",
-    ]
+    ])
+    for h_idx, h_sz in enumerate(head_sizes):
+        h_lines.append(f"extern const float g_b_head{h_idx}[{h_sz}];")
+    h_lines.append("")
     (comp_inc / "arabic_cmd_model.h").write_text("\n".join(h_lines), encoding="utf-8")
 
-    # 3. Emit arabic_cmd_weights.c (tables + both INT8 and FP32 guarded by ARABIC_CMD_USE_INT8)
+    # Emit arabic_cmd_weights.c
     sd = {k: v.detach().cpu().numpy().astype(np.float32) for k, v in model.state_dict().items()}
     c_lines = [
         '#include "arabic_cmd.h"',
@@ -263,11 +358,31 @@ def export_to_esp_idf(root: Path, checkpoint: Path, deployment_dir: Path) -> Non
         c_lines.append(f"    {{{left}, {right}, {merged}}},")
     c_lines.append("};")
     c_lines.append("")
-    c_lines.append("const uint8_t g_arabic_cmd_installed[3][5] = {")
+    c_lines.append("const uint8_t g_arabic_cmd_installed[ARABIC_CMD_NUM_DEVICES][ARABIC_CMD_NUM_ROOMS] = {")
     for dev in DEVICES:
         flags = ", ".join("1" if room in installations[dev] else "0" for room in ROOMS)
         c_lines.append(f"    {{{flags}}}, /* {dev} */")
     c_lines.append("};")
+    c_lines.append("")
+
+    # Action mask and numeric ranges per device
+    action_masks = []
+    min_nums = []
+    max_nums = []
+    for dev in DEVICES:
+        cap = capabilities[dev]
+        mask = 0
+        for idx, act in enumerate(ACTIONS):
+            if act in cap["actions"]:
+                mask |= 1 << idx
+        action_masks.append(str(mask))
+        rng = cap["number_range"]
+        min_nums.append(str(rng[0]) if rng else "-1")
+        max_nums.append(str(rng[1]) if rng else "-1")
+    c_lines.append(f"const uint8_t g_arabic_cmd_action_mask[ARABIC_CMD_NUM_DEVICES] = {{{', '.join(action_masks)}}};")
+    c_lines.append(f"const int16_t g_arabic_cmd_num_min[ARABIC_CMD_NUM_DEVICES] = {{{', '.join(min_nums)}}};")
+    c_lines.append(f"const int16_t g_arabic_cmd_num_max[ARABIC_CMD_NUM_DEVICES] = {{{', '.join(max_nums)}}};")
+    c_lines.append(f"const int16_t g_arabic_cmd_number_values[ARABIC_CMD_NUM_NUMBERS] = {{{', '.join(str(n) for n in NUMBERS)}}};")
     c_lines.append("")
 
     def stack_layers(suffix: str) -> np.ndarray:
@@ -335,7 +450,7 @@ def export_to_esp_idf(root: Path, checkpoint: Path, deployment_dir: Path) -> Non
     c_lines.extend(emit_layered_quant_pair("out_proj", stack_layers("self_attn.out_proj.weight")))
     c_lines.extend(emit_layered_quant_pair("lin1", stack_layers("linear1.weight")))
     c_lines.extend(emit_layered_quant_pair("lin2", stack_layers("linear2.weight")))
-    for h_idx in range(4):
+    for h_idx in range(len(head_sizes)):
         c_lines.extend(emit_quant_pair(f"head{h_idx}", sd[f"heads.{h_idx}.weight"]))
     c_lines.append("#else")
     c_lines.append(_format_float_array("g_w_tokens_f32", sd["tokens.weight"]))
@@ -344,12 +459,11 @@ def export_to_esp_idf(root: Path, checkpoint: Path, deployment_dir: Path) -> Non
     c_lines.append(fmt_layered_f32("g_w_out_proj_f32", stack_layers("self_attn.out_proj.weight")))
     c_lines.append(fmt_layered_f32("g_w_lin1_f32", stack_layers("linear1.weight")))
     c_lines.append(fmt_layered_f32("g_w_lin2_f32", stack_layers("linear2.weight")))
-    for h_idx in range(4):
+    for h_idx in range(len(head_sizes)):
         c_lines.append(_format_float_array(f"g_w_head{h_idx}_f32", sd[f"heads.{h_idx}.weight"]))
     c_lines.append("#endif")
     c_lines.append("")
 
-    # Always-FP32 biases and LayerNorm parameters
     c_lines.append(fmt_layered_f32("g_b_in_proj", stack_layers("self_attn.in_proj_bias")))
     c_lines.append(fmt_layered_f32("g_b_out_proj", stack_layers("self_attn.out_proj.bias")))
     c_lines.append(fmt_layered_f32("g_b_lin1", stack_layers("linear1.bias")))
@@ -358,11 +472,11 @@ def export_to_esp_idf(root: Path, checkpoint: Path, deployment_dir: Path) -> Non
     c_lines.append(fmt_layered_f32("g_b_norm1", stack_layers("norm1.bias")))
     c_lines.append(fmt_layered_f32("g_w_norm2", stack_layers("norm2.weight")))
     c_lines.append(fmt_layered_f32("g_b_norm2", stack_layers("norm2.bias")))
-    for h_idx in range(4):
+    for h_idx in range(len(head_sizes)):
         c_lines.append(_format_float_array(f"g_b_head{h_idx}", sd[f"heads.{h_idx}.bias"]))
     (comp_src / "arabic_cmd_weights.c").write_text("\n".join(c_lines) + "\n", encoding="utf-8")
 
-    # 4. Golden test cases (PyTorch FP32 reference)
+    # Golden test cases
     golden_records = []
     g_lines = [
         "#pragma once",
@@ -375,8 +489,10 @@ def export_to_esp_idf(root: Path, checkpoint: Path, deployment_dir: Path) -> Non
         "    int expected_action;",
         "    int expected_device;",
         "    int expected_room;",
+        "    int expected_number;",
         "    bool expected_executable;",
         "    int expected_token_count;",
+        "    uint16_t expected_token_ids[ARABIC_CMD_MAX_TOKENS];",
         "} arabic_cmd_golden_case_t;",
         "",
         f"#define ARABIC_CMD_NUM_GOLDEN {len(DEFAULT_GOLDEN_INPUTS)}",
@@ -384,19 +500,55 @@ def export_to_esp_idf(root: Path, checkpoint: Path, deployment_dir: Path) -> Non
         "static const arabic_cmd_golden_case_t g_arabic_cmd_golden[ARABIC_CMD_NUM_GOLDEN] = {",
     ]
     for text in DEFAULT_GOLDEN_INPUTS:
-        rec, diag = predict(root, checkpoint, text)
+        rec, _ = predict_encoder(model, tok, text, max_input)
+        rec_i8, _ = predict_encoder(model_i8, tok, text, max_input)
+        verdict = validate_record(rec, installations, capabilities)
+        verdict_i8 = validate_record(rec_i8, installations, capabilities)
         ids, _ = encode(tok, text, max_input)
-        golden_records.append({"text": text, "normalized": diag["normalized_text"], "token_ids": ids, "record": rec, "validation_reason": diag["validation_reason"], "executable": diag["executable"]})
-        g_lines.append(
-            f"    {{{_c_str_literal(text)}, {_c_str_literal(diag['normalized_text'])}, "
-            f"{_enum_idx(STATUSES, rec['status'])}, {_enum_idx(ACTIONS, rec['action'])}, "
-            f"{_enum_idx(DEVICES, rec['device'])}, {_enum_idx(ROOMS, rec['room'])}, "
-            f"{'true' if diag['executable'] else 'false'}, {len(ids)}}},"
+        golden_records.append(
+            {
+                "text": text,
+                "normalized": normalize(text),
+                "token_ids": ids,
+                "record": rec,
+                "validation_reason": verdict.reason,
+                "executable": verdict.executable,
+                "int8_record": rec_i8,
+                "int8_executable": verdict_i8.executable,
+                "int8_validation_reason": verdict_i8.reason,
+            }
         )
+        for directive, expected, valid in (("#if ARABIC_CMD_USE_INT8", rec_i8, verdict_i8),
+                                           ("#else", rec, verdict)):
+            number = -1 if expected["number"] is None else int(expected["number"])
+            g_lines.extend([directive,
+                f"    {{{_c_str_literal(text)}, {_c_str_literal(normalize(text))}, "
+                f"{_enum_idx(STATUSES, expected['status'])}, {_enum_idx(ACTIONS, expected['action'])}, "
+                f"{_enum_idx(DEVICES, expected['device'])}, {_enum_idx(ROOMS, expected['room'])}, "
+                f"{number}, {'true' if valid.executable else 'false'}, {len(ids)}, "
+                "{" + ", ".join(map(str, ids)) + "}},"])
+        g_lines.append("#endif")
     g_lines.append("};")
     (comp_inc / "arabic_cmd_golden.h").write_text("\n".join(g_lines) + "\n", encoding="utf-8")
     (golden_dir / "golden_cases.json").write_text(json.dumps(golden_records, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"Exported {checkpoint.parent.name} to {deployment_dir} (vocab={vocab_size}, merges={len(merge_triples)}, nfkc={len(nfkc_entries)})")
+    export_manifest = {
+        "run": checkpoint.parent.name, "checkpoint_sha256": _sha256(checkpoint),
+        "tokenizer_sha256": state["tokenizer_hash"], "data_manifest_sha256": state["data_manifest_hash"],
+        "data_version": manifest["version"], "devices_sha256": _sha256(devices_path),
+        "best_epoch": state["history"][-1]["epoch"], "val_loss": state["history"][-1]["val_loss"],
+        "vocab_size": vocab_size, "merges": len(merge_triples), "model_config": cfg,
+        "nfkc_entries": len(nfkc_entries), "unicode_version": unicodedata.unidata_version,
+        "max_input_tokens": max_input, "head_sizes": head_sizes,
+        "fp32_weight_bytes": sum(p.numel() * 4 for p in model.parameters()),
+        "int8_weight_bytes": sum(p.numel() + p.shape[0] * 4 if p.ndim == 2 else p.numel() * 4
+                                 for p in model.parameters()),
+        "golden_cases": len(golden_records), "golden_purpose": "Implementation parity, not ground-truth accuracy",
+        "files_sha256": {p.relative_to(deployment_dir).as_posix(): _sha256(p)
+                         for p in [comp_inc / "arabic_cmd_model.h", comp_src / "arabic_cmd_weights.c",
+                                   comp_inc / "arabic_cmd_golden.h", golden_dir / "golden_cases.json"]},
+    }
+    (deployment_dir / "export_manifest.json").write_text(json.dumps(export_manifest, indent=2) + "\n", encoding="utf-8")
+    print(f"Exported {checkpoint.parent.name} to {deployment_dir} (vocab={vocab_size}, merges={len(merge_triples)}, nfkc={len(nfkc_entries)}, heads={head_sizes})")
 
 
 if __name__ == "__main__":
@@ -404,5 +556,6 @@ if __name__ == "__main__":
     p.add_argument("--checkpoint", type=Path, default=None)
     p.add_argument("--out", type=Path, default=ROOT / "deployment")
     args = p.parse_args()
+    torch.set_num_threads(2)
     ckpt = args.checkpoint or select_best_encoder(ROOT)
     export_to_esp_idf(ROOT, ckpt, args.out)

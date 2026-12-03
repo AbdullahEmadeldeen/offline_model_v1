@@ -1,71 +1,81 @@
-# Arabic ON/OFF command models — offline pilot
+# Arabic smart-home command encoder — v1.2
 
-**Nothing in this repository has been executed or verified.** Nothing has been executed; all code is unverified until the user runs the first-run checklist.
+This branch supports the **encoder only**: three Transformer blocks, 192-dimensional embeddings, six attention heads, five output heads. Legacy decoder scripts and notebook 03 are disabled for this schema.
 
-This is a laptop-only PyTorch research comparison of a tiny classification encoder and a tiny autoregressive decoder for Egyptian Arabic smart-home text. It does not include speech, networking, firmware, board control, or any hardware command path. The eventual target is an ESP32-S3 N16R8 with SD card, but no embedded runtime or export format has been validated.
-
-## First-run checklist
-
-From this folder, with Python 3.10 or newer:
+## Prepare data without model training
 
 ```powershell
-python -m venv .venv
-.venv\Scripts\Activate.ps1
-python -m pip install -e ".[notebooks,test]"
-pytest -q
-python scripts/smoke_test.py
-python -m jupyter notebook
+python scripts/generate_dataset.py --config base
+python scripts/train_tokenizer.py --config base
+python -m pytest -q -p no:cacheprovider
 ```
 
-On Linux, activate with `source .venv/bin/activate`. Installing `torch`, `tokenizers`, `pyyaml`, `numpy`, `pandas`, `matplotlib`, `jupyter`, `nbformat`, and `pytest` needs network access once. Select the `.venv` Python kernel in Jupyter. Open notebooks in order: [01 dataset and tokenizer](notebooks/01_dataset_and_tokenizer.ipynb), [02 encoder](notebooks/02_train_encoder.ipynb), [03 decoder](notebooks/03_train_decoder.ipynb), [04 compare and try commands](notebooks/04_compare_and_try_commands.ipynb). Their `mode = 'smoke'` cells keep the first run small; switch to `base` for the pilot. Running the smoke script writes generated data and a tokenizer; notebook 01 regenerates both with the chosen configuration. Keep checkpoints paired with the tokenizer and data manifest that created them.
+The tokenizer command fits BPE vocabulary only; it does not train the encoder. Notebook 01 performs the same preparation. Notebook 02 and `scripts/train_encoder.py` explicitly train the encoder when you choose to run them. `scripts/smoke_test.py` defaults to data-only; `--train-model` explicitly opts into model training. Smoke preparation replaces the active dataset/tokenizer with the smoke version, after archiving the previous version. Regenerate base data and tokenizer before base training.
 
-CLI equivalents, in order:
+Base contains **12,000** rows; smoke contains **2,000** to accommodate the expanded coverage guarantees. Both use 70% train / 15% validation / 15% test, with 30% negative examples.
+
+## Output contract
+
+Every target has exactly `status, action, device, room, number`. Non-OK targets have null action/device/room/number.
+
+| Field | Values |
+|---|---|
+| Status | OK, CLARIFY, UNSUPPORTED |
+| Action | TURN_ON, TURN_OFF, SET, INCREASE, DECREASE |
+| Device | LIGHT, FAN, AC, TV, BELL |
+| Room | LIVING_ROOM, BEDROOM, KIDS_ROOM, KITCHEN, BATHROOM, ROOM1–ROOM4 |
+| Number | 1–10 for light/fan/TV levels; 16–30 for AC temperature; otherwise null |
+
+BELL supports ON/OFF only. INCREASE/DECREASE have no numeric amount. TV numeric/relative commands refer to volume, not channels. AC relative commands explicitly name temperature; bare `علي التكييف` / `وطي التكييف` are CLARIFY because temperature versus cooling strength is ambiguous.
+
+`الصالون` remains deliberately unmapped (CLARIFY), pending the household's room mapping. Known but uninstalled device/room pairs keep their semantic OK label; the installation validator rejects execution. Capabilities are checked even for uninstalled devices. The installation matrix in `configs/devices.yaml` is a mock assumption, not a household survey.
+
+Priority for unsupported or incomplete input:
+
+1. Negation, status questions, multiple commands/targets, or timing/scheduling: UNSUPPORTED.
+2. Unsupported capabilities, percentages, fractional/negative/out-of-range settings, unknown device/room, unrelated text: UNSUPPORTED.
+3. Missing required slots or ambiguous references/AC relative commands: CLARIFY.
+4. One supported immediate command with known device/room and a valid value when required: OK.
+
+Supported brightness/temperature/volume settings and relative changes are **not** automatically unsupported. Example: `خلي التكييف في اوضة 1 على اربعة وعشرين` → OK / SET / AC / ROOM1 / 24.
+
+## Generation and integrity
+
+Definitions live under `data/definitions/`; the generator is `src/arabic_commands/generate_data.py`. Generation is deterministic for a fixed seed and source revision.
+
+- Structural families, including optional polite/level wording and equivalent location phrasing, are allocated before expansion. Related ON/OFF or relative-action siblings stay in one split.
+- All generated and challenge sentences are disjoint after normalization. Contradictory normalized labels stop generation.
+- Training reserves FAN/BEDROOM, AC/LIVING_ROOM and TV/ROOM1 positive pairs for compositional evaluation.
+- Every split covers every supported device/value in both digits and Arabic number words, plus systematic invalid boundaries in both forms.
+- Base additionally covers each supported action/device/room combination except reserved training pairs.
+- Negative subtype minimums are enforced before sampling; SET sampling balances device/value combinations rather than heavily under-sampling individual AC temperatures.
+- Explicit negative verb forms replace mechanical, malformed conjugation. Device-aware verb choices and grammatical agreement reduce unnatural examples.
+- Training-only spelling augmentation is retained. The normalizer intentionally keeps `علي` and `على` distinct.
+- Generation validates in memory before writing. The manifest records data hashes, generation config, source hashes, word counts, structural families and label distributions.
+
+Synthetic labels still require native-speaker review; validation cannot prove linguistic correctness for every sentence.
+
+## Tokenizer, checkpoints and provenance
+
+BPE is fitted on **training text only**, with a maximum vocabulary size of 1,024 and a 48-token input limit including BOS/EOS. Actual vocabulary size is data-dependent; BPE tokens are not unique words. `artifacts/tokenizer_metadata.json` reports per-split words, unseen words, token lengths, unknown tokens and the training-file hash.
+
+Previous active datasets/tokenizers are archived under `artifacts/data_snapshots/` and `artifacts/tokenizer_snapshots/`. New encoder runs save their tokenizer and data manifest beside the checkpoint. Inference resolves only a tokenizer whose SHA-256 matches the checkpoint, including archived tokenizers for historical runs. Export uses that resolved tokenizer.
+
+Training preflight rejects stale data sources, inconsistent config/splits and a tokenizer fitted on another training split. Changing data requires rebuilding the tokenizer and later retraining the encoder; old model weights do not acquire the new behavior automatically. Existing deployment weights are historical until explicitly re-exported from a newly trained model.
+
+## Evaluation and challenge protocol
+
+`dev_challenge.jsonl` and `final_challenge.jsonl` are preserved historical fixtures. The existing final set has already been inspected/evaluated and is **not unseen**. Evaluating it requires `--allow-historical-final`.
+
+`coverage_challenge.jsonl` adds development-only numeric, relative-action, ON/OFF and negative coverage using separately specified sentence forms. It is synthetic, pending human review, and **not a replacement independent final benchmark**. Rebuild it with `scripts/build_coverage_challenge.py` before regenerating data so exclusions remain valid.
+
+A valid new final benchmark requires fresh independently authored utterances and reviewed labels, collected after development decisions. Do not copy challenge sentences into training or claim model improvement from data checks alone. See `data/challenge/README.md`.
 
 ```powershell
-python scripts/generate_dataset.py --config smoke
-python scripts/train_tokenizer.py --config smoke
-python scripts/train_encoder.py --config smoke
-python scripts/train_decoder.py --config smoke
-python scripts/evaluate_models.py artifacts/runs/<encoder-run>/best.pt artifacts/runs/<decoder-run>/best.pt --set test
-python scripts/predict.py artifacts/runs/<encoder-run>/best.pt "شغل نور المطبخ"
-python scripts/export_models.py artifacts/runs/<encoder-run>/best.pt artifacts/runs/<decoder-run>/best.pt
+python scripts/evaluate_models.py artifacts/runs/<encoder-run>/best.pt --set coverage_challenge
+python scripts/export_models.py artifacts/runs/<encoder-run>/best.pt
 ```
 
-Replace `<encoder-run>` and `<decoder-run>` with actual run folder names. Training creates unique run directories, never overwriting earlier checkpoints. Do not use a `base` checkpoint with a tokenizer regenerated in `smoke` mode; checkpoint loading checks the tokenizer hash. Scripts use `pathlib`; DataLoader defaults to zero workers for Windows and Linux. Notebooks locate the project root by walking upward to `pyproject.toml` and add `src` to the import path.
+Reports are keyed by evaluation-file hash, preserve old results, and include exact accuracy by action/device/room/negative category plus SET-only number accuracy. Gate fitting requires the checkpoint's original dataset revision; model probabilities are not calibrated confidence. Existing reports describe old data/models and do not measure the revised pipeline. Desktop latency and memory estimates are not ESP32 measurements.
 
-## Task and labels
-
-The canonical record has **exactly four fields**: `status`, `action`, `device`, `room`. Status is `OK`, `CLARIFY`, or `UNSUPPORTED`. On any non-OK record the other three fields are null. Supported actions are only `TURN_ON` and `TURN_OFF`; devices are `LIGHT`, `FAN`, `AC`; rooms are `LIVING_ROOM`, `BEDROOM`, `KIDS_ROOM`, `KITCHEN`, `BATHROOM`.
-
-First matching row wins:
-
-| Priority | Situation | Status |
-|---|---|---|
-| 1 | Negation | UNSUPPORTED |
-| 2 | Question or status query | UNSUPPORTED |
-| 3 | Multiple commands or targets | UNSUPPORTED |
-| 4 | Timing, delay, duration, schedule | UNSUPPORTED |
-| 5 | Brightness, percent, temperature, numeric setting, relative change, other capability | UNSUPPORTED |
-| 6 | Unrelated text, unknown device or room | UNSUPPORTED |
-| 7 | ON/OFF intent with missing device/room, generic room, or unmapped الصالون | CLARIFY |
-| 8 | ON/OFF intent, known device and known room | OK |
-
-Examples: `شغل نور المطبخ` → `OK/TURN_ON/LIGHT/KITCHEN`; `ممكن تطفي المروحة في أوضة الأطفال` → `OK/TURN_OFF/FAN/KIDS_ROOM`; `افتح النور`, `شغل نور الأوضة`, and `شغل نور الصالون` → `CLARIFY`; `خلي إضاءة الصالة على خمسين في المية` and `شغل نور المكتب` → `UNSUPPORTED`. No number parser or numeric field exists. `على` and `علي` remain distinct under normalization. `و` alone is never a multiple-command detector.
-
-`configs/devices.yaml` is a **mock installation assumption**, not a surveyed household. LIGHT is installed in all five rooms; FAN in living, bedroom, kids; AC in living, bedroom. Models predict the semantic command even for a known but uninstalled pair. The validator marks such predictions non-executable as `NOT_INSTALLED`. For example, `شغل مروحة المطبخ` has an OK semantic target and is non-executable. `الصالون` stays unmapped pending household mapping.
-
-## Data and challenge protocol
-
-The pilot targets roughly 4,000 unique synthetic rows; smoke targets 480. The generator assigns template families to train, validation, and test before expansion, reserves installed FAN/BEDROOM and AC/LIVING_ROOM from training for the compositional challenge, and rejects normalized duplicates. Training noise uses alef/hamza or spacing changes; the challenge noise uses spelling variants, omitted prepositions, and punctuation instead. Data rows, hashes, distributions, and a CSV preview appear under `data/generated/`. The split test is a sanity check. Synthetic accuracy does not prove real-user accuracy. Challenge files are Codex-authored and pending human review. The dev challenge may be inspected; seal the final challenge until model selection and threshold fitting are fixed, then evaluate it once. Neither challenge set enters training, checkpoint selection, or threshold fitting. See [challenge instructions](data/challenge/README.md) for adding real utterances.
-
-## Models, comparison, and artifacts
-
-Both candidates use the same locally trained BPE input tokenizer, trained on normalized train text only. Literal user text such as `<OK>` cannot become an output control ID because grammar IDs live beyond the BPE vocabulary. Maximum input is 48 tokens; overflow raises an error. Encoder: two Transformer blocks, masked mean pooling, four heads; non-OK field heads do not contribute loss. Decoder: two causal blocks and tied weights; it sees input, separator, then grammar tokens. Input and padding positions have no target loss. Its constrained greedy generation recomputes the prefix each token (no KV cache), with an eight-token output limit. The validator checks schema, nulls, enums and mock installation before any prediction is executable. Scores used for an optional validation-only gate are raw model scores, **not calibrated confidence**.
-
-`scripts/evaluate_models.py` writes per-run JSON under `reports/<run-id>/`. It reports exact record and field accuracy, executability, false execution, wrong-command execution, rejection, sequence validity, Wilson intervals, and grouped errors for identical frozen IDs. Compare three seeds per model in base mode and one seed in smoke. Avoid choosing by loss alone. Benchmark code in `evaluation.py` is a desktop batch-one method with a preloaded checkpoint; any measured latency must state device, threads, sample count, and GPU synchronization. Memory is reported only if measured; int8 byte counts are estimates, not deployment proof.
-
-`scripts/export_models.py` writes PyTorch checkpoints, a versioned tensor manifest, tokenizer, labels, normalization details, and golden float-reference predictions under each run's `export-v1/`. See [deployment notes](reports/deployment_notes.md) for unresolved ESP requirements. Do not treat a desktop export as an ESP32 or TFLite Micro model.
-
-## Limitations and next steps
-
-Labels and challenge sentences need native-speaker review. The synthetic templates cannot establish real-world generalization. The mock manifest must be replaced by an actual installation map. Check model failures on independent language, STT noise, ambiguity, held-out compositions, and wrong-command execution before any embedded work. Keep `final_challenge.jsonl` untouched after the single final evaluation. No code in this project sends commands to hardware.
+No project code here sends commands to hardware.

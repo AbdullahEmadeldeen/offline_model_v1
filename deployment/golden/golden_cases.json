@@ -4,198 +4,635 @@
     "normalized": "شغل نور المطبخ",
     "token_ids": [
       2,
-      97,
-      105,
-      57,
+      120,
+      223,
+      86,
       3
     ],
     "record": {
       "status": "OK",
       "action": "TURN_ON",
       "device": "LIGHT",
-      "room": "KITCHEN"
+      "room": "KITCHEN",
+      "number": null
     },
     "validation_reason": "EXECUTABLE",
-    "executable": true
+    "executable": true,
+    "int8_record": {
+      "status": "OK",
+      "action": "TURN_ON",
+      "device": "LIGHT",
+      "room": "KITCHEN",
+      "number": null
+    },
+    "int8_executable": true,
+    "int8_validation_reason": "EXECUTABLE"
   },
   {
     "text": "اطفي لمبه الصاله",
     "normalized": "اطفي لمبه الصاله",
     "token_ids": [
       2,
-      74,
-      186,
-      176,
+      197,
+      428,
+      194,
       3
     ],
     "record": {
       "status": "OK",
       "action": "TURN_OFF",
       "device": "LIGHT",
-      "room": "LIVING_ROOM"
+      "room": "LIVING_ROOM",
+      "number": null
     },
     "validation_reason": "EXECUTABLE",
-    "executable": true
+    "executable": true,
+    "int8_record": {
+      "status": "OK",
+      "action": "TURN_OFF",
+      "device": "LIGHT",
+      "room": "LIVING_ROOM",
+      "number": null
+    },
+    "int8_executable": true,
+    "int8_validation_reason": "EXECUTABLE"
+  },
+  {
+    "text": "خلي تكييف اوضة 1 على 24",
+    "normalized": "خلي تكييف اوضة 1 على 24",
+    "token_ids": [
+      2,
+      109,
+      81,
+      58,
+      6,
+      65,
+      454,
+      3
+    ],
+    "record": {
+      "status": "OK",
+      "action": "SET",
+      "device": "AC",
+      "room": "ROOM1",
+      "number": 24
+    },
+    "validation_reason": "EXECUTABLE",
+    "executable": true,
+    "int8_record": {
+      "status": "OK",
+      "action": "SET",
+      "device": "AC",
+      "room": "ROOM1",
+      "number": 24
+    },
+    "int8_executable": true,
+    "int8_validation_reason": "EXECUTABLE"
+  },
+  {
+    "text": "اضبط سرعة مروحة اوضة 2 على 5",
+    "normalized": "اضبط سرعة مروحة اوضة 2 على 5",
+    "token_ids": [
+      2,
+      250,
+      315,
+      113,
+      58,
+      7,
+      65,
+      10,
+      3
+    ],
+    "record": {
+      "status": "UNSUPPORTED",
+      "action": null,
+      "device": null,
+      "room": null,
+      "number": null
+    },
+    "validation_reason": "UNSUPPORTED",
+    "executable": false,
+    "int8_record": {
+      "status": "UNSUPPORTED",
+      "action": null,
+      "device": null,
+      "room": null,
+      "number": null
+    },
+    "int8_executable": false,
+    "int8_validation_reason": "UNSUPPORTED"
+  },
+  {
+    "text": "علي صوت التيليفزيون في الصالة شوية",
+    "normalized": "علي صوت التيليفزيون في الصالة شوية",
+    "token_ids": [
+      2,
+      111,
+      97,
+      232,
+      48,
+      241,
+      82,
+      3
+    ],
+    "record": {
+      "status": "OK",
+      "action": "INCREASE",
+      "device": "TV",
+      "room": "LIVING_ROOM",
+      "number": null
+    },
+    "validation_reason": "EXECUTABLE",
+    "executable": true,
+    "int8_record": {
+      "status": "OK",
+      "action": "INCREASE",
+      "device": "TV",
+      "room": "LIVING_ROOM",
+      "number": null
+    },
+    "int8_executable": true,
+    "int8_validation_reason": "EXECUTABLE"
+  },
+  {
+    "text": "وطي إضاءة غرفة 3",
+    "normalized": "وطي اضاءة غرفة 3",
+    "token_ids": [
+      2,
+      161,
+      258,
+      67,
+      8,
+      3
+    ],
+    "record": {
+      "status": "OK",
+      "action": "DECREASE",
+      "device": "LIGHT",
+      "room": "ROOM3",
+      "number": null
+    },
+    "validation_reason": "EXECUTABLE",
+    "executable": true,
+    "int8_record": {
+      "status": "OK",
+      "action": "DECREASE",
+      "device": "LIGHT",
+      "room": "ROOM3",
+      "number": null
+    },
+    "int8_executable": true,
+    "int8_validation_reason": "EXECUTABLE"
+  },
+  {
+    "text": "شغل الجرس في المطبخ",
+    "normalized": "شغل الجرس في المطبخ",
+    "token_ids": [
+      2,
+      120,
+      162,
+      48,
+      86,
+      3
+    ],
+    "record": {
+      "status": "OK",
+      "action": "TURN_ON",
+      "device": "BELL",
+      "room": "KITCHEN",
+      "number": null
+    },
+    "validation_reason": "EXECUTABLE",
+    "executable": true,
+    "int8_record": {
+      "status": "OK",
+      "action": "TURN_ON",
+      "device": "BELL",
+      "room": "KITCHEN",
+      "number": null
+    },
+    "int8_executable": true,
+    "int8_validation_reason": "EXECUTABLE"
   },
   {
     "text": "ممكن تطفي المكيف بتاع الصالة",
     "normalized": "ممكن تطفي المكيف بتاع الصالة",
     "token_ids": [
       2,
-      49,
-      174,
-      110,
-      62,
-      124,
+      166,
+      305,
+      144,
+      60,
+      241,
       3
     ],
     "record": {
-      "status": "UNSUPPORTED",
-      "action": null,
-      "device": null,
-      "room": null
+      "status": "OK",
+      "action": "TURN_OFF",
+      "device": "AC",
+      "room": "LIVING_ROOM",
+      "number": null
     },
-    "validation_reason": "UNSUPPORTED",
-    "executable": false
+    "validation_reason": "EXECUTABLE",
+    "executable": true,
+    "int8_record": {
+      "status": "OK",
+      "action": "TURN_OFF",
+      "device": "AC",
+      "room": "LIVING_ROOM",
+      "number": null
+    },
+    "int8_executable": true,
+    "int8_validation_reason": "EXECUTABLE"
   },
   {
     "text": "شغل مروحة المطبخ",
     "normalized": "شغل مروحة المطبخ",
     "token_ids": [
       2,
-      97,
-      89,
-      57,
+      120,
+      113,
+      86,
       3
     ],
     "record": {
       "status": "OK",
       "action": "TURN_ON",
       "device": "FAN",
-      "room": "KITCHEN"
+      "room": "KITCHEN",
+      "number": null
     },
     "validation_reason": "NOT_INSTALLED",
-    "executable": false
+    "executable": false,
+    "int8_record": {
+      "status": "OK",
+      "action": "TURN_ON",
+      "device": "FAN",
+      "room": "KITCHEN",
+      "number": null
+    },
+    "int8_executable": false,
+    "int8_validation_reason": "NOT_INSTALLED"
   },
   {
     "text": "افتح النور",
     "normalized": "افتح النور",
     "token_ids": [
       2,
-      102,
-      109,
+      167,
+      225,
       3
     ],
     "record": {
       "status": "CLARIFY",
       "action": null,
       "device": null,
-      "room": null
+      "room": null,
+      "number": null
     },
     "validation_reason": "CLARIFY",
-    "executable": false
+    "executable": false,
+    "int8_record": {
+      "status": "CLARIFY",
+      "action": null,
+      "device": null,
+      "room": null,
+      "number": null
+    },
+    "int8_executable": false,
+    "int8_validation_reason": "CLARIFY"
   },
   {
     "text": "متشغلش نور المطبخ",
     "normalized": "متشغلش نور المطبخ",
     "token_ids": [
       2,
-      29,
-      203,
-      18,
-      105,
-      57,
+      605,
+      223,
+      86,
       3
     ],
     "record": {
       "status": "UNSUPPORTED",
       "action": null,
       "device": null,
-      "room": null
+      "room": null,
+      "number": null
     },
     "validation_reason": "UNSUPPORTED",
-    "executable": false
+    "executable": false,
+    "int8_record": {
+      "status": "UNSUPPORTED",
+      "action": null,
+      "device": null,
+      "room": null,
+      "number": null
+    },
+    "int8_executable": false,
+    "int8_validation_reason": "UNSUPPORTED"
   },
   {
     "text": "شغل نور المطبخ واطفي مروحة الصالة",
     "normalized": "شغل نور المطبخ واطفي مروحة الصالة",
     "token_ids": [
       2,
-      97,
-      105,
-      57,
-      206,
-      89,
-      124,
+      120,
+      223,
+      86,
+      322,
+      113,
+      241,
       3
     ],
     "record": {
       "status": "UNSUPPORTED",
       "action": null,
       "device": null,
-      "room": null
+      "room": null,
+      "number": null
     },
     "validation_reason": "UNSUPPORTED",
-    "executable": false
+    "executable": false,
+    "int8_record": {
+      "status": "UNSUPPORTED",
+      "action": null,
+      "device": null,
+      "room": null,
+      "number": null
+    },
+    "int8_executable": false,
+    "int8_validation_reason": "UNSUPPORTED"
   },
   {
     "text": "إضاءةُ  المَطْبَخ ـ ٢٤؟",
     "normalized": "اضاءة المطبخ 24",
     "token_ids": [
       2,
-      93,
-      57,
-      1,
-      1,
+      258,
+      86,
+      454,
       3
     ],
     "record": {
-      "status": "UNSUPPORTED",
-      "action": null,
-      "device": null,
-      "room": null
+      "status": "OK",
+      "action": "SET",
+      "device": "LIGHT",
+      "room": "KITCHEN",
+      "number": null
     },
-    "validation_reason": "UNSUPPORTED",
-    "executable": false
+    "validation_reason": "NUMBER_RULE",
+    "executable": false,
+    "int8_record": {
+      "status": "OK",
+      "action": "SET",
+      "device": "LIGHT",
+      "room": "KITCHEN",
+      "number": null
+    },
+    "int8_executable": false,
+    "int8_validation_reason": "NUMBER_RULE"
   },
   {
     "text": "شغل نور المكتب",
     "normalized": "شغل نور المكتب",
     "token_ids": [
       2,
-      97,
-      105,
-      311,
+      120,
+      223,
+      529,
       3
     ],
     "record": {
       "status": "UNSUPPORTED",
       "action": null,
       "device": null,
-      "room": null
+      "room": null,
+      "number": null
     },
     "validation_reason": "UNSUPPORTED",
-    "executable": false
+    "executable": false,
+    "int8_record": {
+      "status": "UNSUPPORTED",
+      "action": null,
+      "device": null,
+      "room": null,
+      "number": null
+    },
+    "int8_executable": false,
+    "int8_validation_reason": "UNSUPPORTED"
   },
   {
-    "text": "عايز المروحة بتاعة الصالة تشتغل",
-    "normalized": "عايز المروحة بتاعة الصالة تشتغل",
+    "text": "خلي التكييف في الصالة على 5",
+    "normalized": "خلي التكييف في الصالة على 5",
     "token_ids": [
       2,
-      164,
-      87,
-      120,
-      124,
-      225,
+      109,
+      128,
+      48,
+      241,
+      65,
+      10,
       3
     ],
     "record": {
-      "status": "OK",
-      "action": "TURN_ON",
-      "device": "FAN",
-      "room": "LIVING_ROOM"
+      "status": "UNSUPPORTED",
+      "action": null,
+      "device": null,
+      "room": null,
+      "number": null
     },
-    "validation_reason": "EXECUTABLE",
-    "executable": true
+    "validation_reason": "UNSUPPORTED",
+    "executable": false,
+    "int8_record": {
+      "status": "UNSUPPORTED",
+      "action": null,
+      "device": null,
+      "room": null,
+      "number": null
+    },
+    "int8_executable": false,
+    "int8_validation_reason": "UNSUPPORTED"
+  },
+  {
+    "text": "علي الجرس في الصالة",
+    "normalized": "علي الجرس في الصالة",
+    "token_ids": [
+      2,
+      111,
+      162,
+      48,
+      241,
+      3
+    ],
+    "record": {
+      "status": "UNSUPPORTED",
+      "action": null,
+      "device": null,
+      "room": null,
+      "number": null
+    },
+    "validation_reason": "UNSUPPORTED",
+    "executable": false,
+    "int8_record": {
+      "status": "UNSUPPORTED",
+      "action": null,
+      "device": null,
+      "room": null,
+      "number": null
+    },
+    "int8_executable": false,
+    "int8_validation_reason": "UNSUPPORTED"
+  },
+  {
+    "text": "النور شغال في الصالة؟",
+    "normalized": "النور شغال في الصالة",
+    "token_ids": [
+      2,
+      225,
+      274,
+      48,
+      241,
+      3
+    ],
+    "record": {
+      "status": "UNSUPPORTED",
+      "action": null,
+      "device": null,
+      "room": null,
+      "number": null
+    },
+    "validation_reason": "UNSUPPORTED",
+    "executable": false,
+    "int8_record": {
+      "status": "UNSUPPORTED",
+      "action": null,
+      "device": null,
+      "room": null,
+      "number": null
+    },
+    "int8_executable": false,
+    "int8_validation_reason": "UNSUPPORTED"
+  },
+  {
+    "text": "شغل النور بعد ساعة",
+    "normalized": "شغل النور بعد ساعة",
+    "token_ids": [
+      2,
+      120,
+      225,
+      150,
+      340,
+      3
+    ],
+    "record": {
+      "status": "UNSUPPORTED",
+      "action": null,
+      "device": null,
+      "room": null,
+      "number": null
+    },
+    "validation_reason": "UNSUPPORTED",
+    "executable": false,
+    "int8_record": {
+      "status": "UNSUPPORTED",
+      "action": null,
+      "device": null,
+      "room": null,
+      "number": null
+    },
+    "int8_executable": false,
+    "int8_validation_reason": "UNSUPPORTED"
+  },
+  {
+    "text": "خلي التكييف في غرفة ١ على ٢٤",
+    "normalized": "خلي التكييف في غرفة 1 على 24",
+    "token_ids": [
+      2,
+      109,
+      128,
+      48,
+      67,
+      6,
+      65,
+      454,
+      3
+    ],
+    "record": {
+      "status": "CLARIFY",
+      "action": null,
+      "device": null,
+      "room": null,
+      "number": null
+    },
+    "validation_reason": "CLARIFY",
+    "executable": false,
+    "int8_record": {
+      "status": "CLARIFY",
+      "action": null,
+      "device": null,
+      "room": null,
+      "number": null
+    },
+    "int8_executable": false,
+    "int8_validation_reason": "CLARIFY"
+  },
+  {
+    "text": "خلي التكييف في غرفة ۱ على ۲۴",
+    "normalized": "خلي التكييف في غرفة 1 على 24",
+    "token_ids": [
+      2,
+      109,
+      128,
+      48,
+      67,
+      6,
+      65,
+      454,
+      3
+    ],
+    "record": {
+      "status": "CLARIFY",
+      "action": null,
+      "device": null,
+      "room": null,
+      "number": null
+    },
+    "validation_reason": "CLARIFY",
+    "executable": false,
+    "int8_record": {
+      "status": "CLARIFY",
+      "action": null,
+      "device": null,
+      "room": null,
+      "number": null
+    },
+    "int8_executable": false,
+    "int8_validation_reason": "CLARIFY"
+  },
+  {
+    "text": "",
+    "normalized": "",
+    "token_ids": [
+      2,
+      3
+    ],
+    "record": {
+      "status": "CLARIFY",
+      "action": null,
+      "device": null,
+      "room": null,
+      "number": null
+    },
+    "validation_reason": "CLARIFY",
+    "executable": false,
+    "int8_record": {
+      "status": "CLARIFY",
+      "action": null,
+      "device": null,
+      "room": null,
+      "number": null
+    },
+    "int8_executable": false,
+    "int8_validation_reason": "CLARIFY"
   }
 ]
