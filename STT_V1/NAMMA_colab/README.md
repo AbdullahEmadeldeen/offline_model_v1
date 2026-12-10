@@ -12,7 +12,7 @@ No sampling, shortening, text rewriting or training is performed.
    - **From Google Drive:** Upload this entire `NAMMA_colab/` folder to `MyDrive/NAMMA_colab` and open `NAMMA_colab.ipynb` with Google Colab.
 3. Run the cells in order:
    - Cell 1 mounts Google Drive (optional, enabled by default so `models/` and `output/` persist across disconnects) and locates or clones `NAMMA_colab`.
-   - Cell 2 installs `requirements.txt` (`torch==2.6.0+cu124`, `torchaudio==2.6.0+cu124`, `chatterbox-tts==0.1.7`, `soundfile`, `huggingface-hub`). If Colab asks to restart the runtime after updating `numpy`, click **Restart session** and continue from Cell 3.
+   - Cell 2 installs `requirements.txt` (`torch==2.6.0+cu124`, `torchvision==0.21.0+cu124`, `torchaudio==2.6.0+cu124`, `chatterbox-tts==0.1.7`, `soundfile`, `huggingface-hub`). If Colab asks to restart the runtime after updating `numpy` or `torch`, click **Restart session** and continue from Cell 1.
    - Cell 3 configures `MAX_PROMPTS`, `START_INDEX`, `REFERENCE_AUDIO`, `DEVICE`, and previews the selected prompts.
    - Cell 4 downloads the checkpoints (~3.2 GB total).
    - Cell 5 generates mono 16 kHz PCM16 WAVs + matching JSON metadata.
