@@ -1,0 +1,7 @@
+# Use a separate Python 3.11/3.12 environment. Do not install in the encoder environment.
+coqui-tts==0.28.0
+huggingface-hub>=0.34,<2
+imageio-ffmpeg>=0.6,<0.7
+pandas>=2,<3
+ipykernel>=6,<8
+# Install a matched torch/torchaudio pair for your CPU or GPU separately.

@@ -1,0 +1,11 @@
+{
+  "status": "blocked_before_synthesis",
+  "audio_files_created": 0,
+  "reason": "Package installation could not connect to PyPI: socket access denied, Windows error 10013.",
+  "required_action": "Run notebook 02 dependency installation and TTS cells on a connected computer.",
+  "provider": "edge-tts",
+  "voices": [
+    "ar-EG-SalmaNeural",
+    "ar-EG-ShakirNeural"
+  ]
+}

@@ -1,0 +1,3733 @@
+{
+  "version": "stt-text-v2",
+  "note": "Device-room bindings are plausible collection defaults from mock installation matrix, not STT rejection rules. Categories are not NLU targets. Human audio review required.",
+  "slots": {},
+  "families": [
+    {
+      "id": "LIGHT_direct",
+      "category": "complete",
+      "pattern": "{action} {bare_device} {room}",
+      "slots": {
+        "action": [
+          "شغل",
+          "اقفل",
+          "افتح",
+          "اطفي"
+        ]
+      },
+      "bindings": [
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "الصالة"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "أوضة النوم"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "غرفة النوم"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "أوضة الأطفال"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "غرفة الأطفال"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "أوضة الولاد"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "المطبخ"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "الحمام"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "أوضة واحد"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "أوضة رقم واحد"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "غرفة رقم واحد"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "أوضة اتنين"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "أوضة رقم اتنين"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "غرفة رقم اتنين"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "أوضة تلاتة"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "أوضة رقم تلاتة"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "غرفة رقم تلاتة"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "أوضة أربعة"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "أوضة رقم أربعة"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "غرفة رقم أربعة"
+        }
+      ]
+    },
+    {
+      "id": "LIGHT_location",
+      "category": "complete",
+      "pattern": "{action} {device} في {room}",
+      "slots": {
+        "action": [
+          "شغل",
+          "اقفل",
+          "افتح",
+          "اطفي"
+        ]
+      },
+      "bindings": [
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "الصالة"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "أوضة النوم"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "غرفة النوم"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "أوضة الأطفال"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "غرفة الأطفال"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "أوضة الولاد"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "المطبخ"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "الحمام"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "أوضة واحد"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "أوضة رقم واحد"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "غرفة رقم واحد"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "أوضة اتنين"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "أوضة رقم اتنين"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "غرفة رقم اتنين"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "أوضة تلاتة"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "أوضة رقم تلاتة"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "غرفة رقم تلاتة"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "أوضة أربعة"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "أوضة رقم أربعة"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "غرفة رقم أربعة"
+        }
+      ]
+    },
+    {
+      "id": "LIGHT_polite",
+      "category": "complete",
+      "pattern": "لو سمحت {action} {bare_device} {room}",
+      "slots": {
+        "action": [
+          "شغل",
+          "اقفل",
+          "افتح",
+          "اطفي"
+        ]
+      },
+      "bindings": [
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "الصالة"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "أوضة النوم"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "غرفة النوم"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "أوضة الأطفال"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "غرفة الأطفال"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "أوضة الولاد"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "المطبخ"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "الحمام"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "أوضة واحد"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "أوضة رقم واحد"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "غرفة رقم واحد"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "أوضة اتنين"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "أوضة رقم اتنين"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "غرفة رقم اتنين"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "أوضة تلاتة"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "أوضة رقم تلاتة"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "غرفة رقم تلاتة"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "أوضة أربعة"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "أوضة رقم أربعة"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "غرفة رقم أربعة"
+        }
+      ]
+    },
+    {
+      "id": "LIGHT_negation",
+      "category": "negation",
+      "pattern": "{negative} {bare_device} {room}",
+      "slots": {
+        "negative": [
+          "متشغلش",
+          "متقفلش"
+        ]
+      },
+      "bindings": [
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "الصالة"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "أوضة النوم"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "غرفة النوم"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "أوضة الأطفال"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "غرفة الأطفال"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "أوضة الولاد"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "المطبخ"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "الحمام"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "أوضة واحد"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "أوضة رقم واحد"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "غرفة رقم واحد"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "أوضة اتنين"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "أوضة رقم اتنين"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "غرفة رقم اتنين"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "أوضة تلاتة"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "أوضة رقم تلاتة"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "غرفة رقم تلاتة"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "أوضة أربعة"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "أوضة رقم أربعة"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "غرفة رقم أربعة"
+        }
+      ]
+    },
+    {
+      "id": "LIGHT_number",
+      "category": "number",
+      "pattern": "{set_verb} إضاءة {bare_device} {room} على {number}",
+      "slots": {
+        "set_verb": [
+          "خلي",
+          "ظبط",
+          "اضبط"
+        ],
+        "number": [
+          "واحد",
+          "اتنين",
+          "تلاتة",
+          "أربعة",
+          "خمسة",
+          "ستة",
+          "سبعة",
+          "تمانية",
+          "تسعة",
+          "عشرة"
+        ]
+      },
+      "bindings": [
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "الصالة"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "أوضة النوم"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "غرفة النوم"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "أوضة الأطفال"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "غرفة الأطفال"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "أوضة الولاد"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "المطبخ"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "الحمام"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "أوضة واحد"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "أوضة رقم واحد"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "غرفة رقم واحد"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "أوضة اتنين"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "أوضة رقم اتنين"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "غرفة رقم اتنين"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "أوضة تلاتة"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "أوضة رقم تلاتة"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "غرفة رقم تلاتة"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "أوضة أربعة"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "أوضة رقم أربعة"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "غرفة رقم أربعة"
+        }
+      ]
+    },
+    {
+      "id": "LIGHT_INCREASE",
+      "category": "relative",
+      "pattern": "{verb} إضاءة {bare_device} {room}",
+      "slots": {
+        "verb": [
+          "علي",
+          "زود",
+          "ارفع",
+          "قوي"
+        ]
+      },
+      "bindings": [
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "الصالة"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "أوضة النوم"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "غرفة النوم"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "أوضة الأطفال"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "غرفة الأطفال"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "أوضة الولاد"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "المطبخ"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "الحمام"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "أوضة واحد"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "أوضة رقم واحد"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "غرفة رقم واحد"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "أوضة اتنين"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "أوضة رقم اتنين"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "غرفة رقم اتنين"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "أوضة تلاتة"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "أوضة رقم تلاتة"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "غرفة رقم تلاتة"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "أوضة أربعة"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "أوضة رقم أربعة"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "غرفة رقم أربعة"
+        }
+      ]
+    },
+    {
+      "id": "LIGHT_DECREASE",
+      "category": "relative",
+      "pattern": "{verb} إضاءة {bare_device} {room}",
+      "slots": {
+        "verb": [
+          "وطي",
+          "قلل",
+          "نزل",
+          "خفف",
+          "هدي"
+        ]
+      },
+      "bindings": [
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "الصالة"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "أوضة النوم"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "غرفة النوم"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "أوضة الأطفال"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "غرفة الأطفال"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "أوضة الولاد"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "المطبخ"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "الحمام"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "أوضة واحد"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "أوضة رقم واحد"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "غرفة رقم واحد"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "أوضة اتنين"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "أوضة رقم اتنين"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "غرفة رقم اتنين"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "أوضة تلاتة"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "أوضة رقم تلاتة"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "غرفة رقم تلاتة"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "أوضة أربعة"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "أوضة رقم أربعة"
+        },
+        {
+          "device": "النور",
+          "bare_device": "نور",
+          "room": "غرفة رقم أربعة"
+        }
+      ]
+    },
+    {
+      "id": "FAN_direct",
+      "category": "complete",
+      "pattern": "{action} {bare_device} {room}",
+      "slots": {
+        "action": [
+          "شغل",
+          "اقفل",
+          "افتح",
+          "اطفي"
+        ]
+      },
+      "bindings": [
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "الصالة"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "أوضة النوم"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "غرفة النوم"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "أوضة الأطفال"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "غرفة الأطفال"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "أوضة الولاد"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "أوضة واحد"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "أوضة رقم واحد"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "غرفة رقم واحد"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "أوضة اتنين"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "أوضة رقم اتنين"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "غرفة رقم اتنين"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "أوضة تلاتة"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "أوضة رقم تلاتة"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "غرفة رقم تلاتة"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "أوضة أربعة"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "أوضة رقم أربعة"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "غرفة رقم أربعة"
+        }
+      ]
+    },
+    {
+      "id": "FAN_location",
+      "category": "complete",
+      "pattern": "{action} {device} في {room}",
+      "slots": {
+        "action": [
+          "شغل",
+          "اقفل",
+          "افتح",
+          "اطفي"
+        ]
+      },
+      "bindings": [
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "الصالة"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "أوضة النوم"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "غرفة النوم"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "أوضة الأطفال"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "غرفة الأطفال"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "أوضة الولاد"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "أوضة واحد"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "أوضة رقم واحد"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "غرفة رقم واحد"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "أوضة اتنين"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "أوضة رقم اتنين"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "غرفة رقم اتنين"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "أوضة تلاتة"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "أوضة رقم تلاتة"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "غرفة رقم تلاتة"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "أوضة أربعة"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "أوضة رقم أربعة"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "غرفة رقم أربعة"
+        }
+      ]
+    },
+    {
+      "id": "FAN_polite",
+      "category": "complete",
+      "pattern": "لو سمحت {action} {bare_device} {room}",
+      "slots": {
+        "action": [
+          "شغل",
+          "اقفل",
+          "افتح",
+          "اطفي"
+        ]
+      },
+      "bindings": [
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "الصالة"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "أوضة النوم"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "غرفة النوم"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "أوضة الأطفال"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "غرفة الأطفال"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "أوضة الولاد"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "أوضة واحد"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "أوضة رقم واحد"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "غرفة رقم واحد"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "أوضة اتنين"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "أوضة رقم اتنين"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "غرفة رقم اتنين"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "أوضة تلاتة"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "أوضة رقم تلاتة"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "غرفة رقم تلاتة"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "أوضة أربعة"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "أوضة رقم أربعة"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "غرفة رقم أربعة"
+        }
+      ]
+    },
+    {
+      "id": "FAN_negation",
+      "category": "negation",
+      "pattern": "{negative} {bare_device} {room}",
+      "slots": {
+        "negative": [
+          "متشغلش",
+          "متقفلش"
+        ]
+      },
+      "bindings": [
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "الصالة"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "أوضة النوم"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "غرفة النوم"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "أوضة الأطفال"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "غرفة الأطفال"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "أوضة الولاد"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "أوضة واحد"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "أوضة رقم واحد"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "غرفة رقم واحد"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "أوضة اتنين"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "أوضة رقم اتنين"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "غرفة رقم اتنين"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "أوضة تلاتة"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "أوضة رقم تلاتة"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "غرفة رقم تلاتة"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "أوضة أربعة"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "أوضة رقم أربعة"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "غرفة رقم أربعة"
+        }
+      ]
+    },
+    {
+      "id": "FAN_number",
+      "category": "number",
+      "pattern": "{set_verb} سرعة {bare_device} {room} على {number}",
+      "slots": {
+        "set_verb": [
+          "خلي",
+          "ظبط",
+          "اضبط"
+        ],
+        "number": [
+          "واحد",
+          "اتنين",
+          "تلاتة",
+          "أربعة",
+          "خمسة",
+          "ستة",
+          "سبعة",
+          "تمانية",
+          "تسعة",
+          "عشرة"
+        ]
+      },
+      "bindings": [
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "الصالة"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "أوضة النوم"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "غرفة النوم"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "أوضة الأطفال"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "غرفة الأطفال"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "أوضة الولاد"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "أوضة واحد"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "أوضة رقم واحد"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "غرفة رقم واحد"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "أوضة اتنين"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "أوضة رقم اتنين"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "غرفة رقم اتنين"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "أوضة تلاتة"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "أوضة رقم تلاتة"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "غرفة رقم تلاتة"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "أوضة أربعة"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "أوضة رقم أربعة"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "غرفة رقم أربعة"
+        }
+      ]
+    },
+    {
+      "id": "FAN_INCREASE",
+      "category": "relative",
+      "pattern": "{verb} سرعة {bare_device} {room}",
+      "slots": {
+        "verb": [
+          "علي",
+          "زود",
+          "ارفع",
+          "قوي"
+        ]
+      },
+      "bindings": [
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "الصالة"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "أوضة النوم"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "غرفة النوم"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "أوضة الأطفال"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "غرفة الأطفال"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "أوضة الولاد"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "أوضة واحد"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "أوضة رقم واحد"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "غرفة رقم واحد"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "أوضة اتنين"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "أوضة رقم اتنين"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "غرفة رقم اتنين"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "أوضة تلاتة"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "أوضة رقم تلاتة"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "غرفة رقم تلاتة"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "أوضة أربعة"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "أوضة رقم أربعة"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "غرفة رقم أربعة"
+        }
+      ]
+    },
+    {
+      "id": "FAN_DECREASE",
+      "category": "relative",
+      "pattern": "{verb} سرعة {bare_device} {room}",
+      "slots": {
+        "verb": [
+          "وطي",
+          "قلل",
+          "نزل",
+          "خفف",
+          "هدي"
+        ]
+      },
+      "bindings": [
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "الصالة"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "أوضة النوم"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "غرفة النوم"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "أوضة الأطفال"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "غرفة الأطفال"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "أوضة الولاد"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "أوضة واحد"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "أوضة رقم واحد"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "غرفة رقم واحد"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "أوضة اتنين"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "أوضة رقم اتنين"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "غرفة رقم اتنين"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "أوضة تلاتة"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "أوضة رقم تلاتة"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "غرفة رقم تلاتة"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "أوضة أربعة"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "أوضة رقم أربعة"
+        },
+        {
+          "device": "المروحة",
+          "bare_device": "مروحة",
+          "room": "غرفة رقم أربعة"
+        }
+      ]
+    },
+    {
+      "id": "AC_direct",
+      "category": "complete",
+      "pattern": "{action} {bare_device} {room}",
+      "slots": {
+        "action": [
+          "شغل",
+          "اقفل",
+          "افتح",
+          "اطفي"
+        ]
+      },
+      "bindings": [
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "الصالة"
+        },
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "أوضة النوم"
+        },
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "غرفة النوم"
+        },
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "أوضة واحد"
+        },
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "أوضة رقم واحد"
+        },
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "غرفة رقم واحد"
+        },
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "أوضة اتنين"
+        },
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "أوضة رقم اتنين"
+        },
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "غرفة رقم اتنين"
+        },
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "أوضة تلاتة"
+        },
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "أوضة رقم تلاتة"
+        },
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "غرفة رقم تلاتة"
+        }
+      ]
+    },
+    {
+      "id": "AC_location",
+      "category": "complete",
+      "pattern": "{action} {device} في {room}",
+      "slots": {
+        "action": [
+          "شغل",
+          "اقفل",
+          "افتح",
+          "اطفي"
+        ]
+      },
+      "bindings": [
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "الصالة"
+        },
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "أوضة النوم"
+        },
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "غرفة النوم"
+        },
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "أوضة واحد"
+        },
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "أوضة رقم واحد"
+        },
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "غرفة رقم واحد"
+        },
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "أوضة اتنين"
+        },
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "أوضة رقم اتنين"
+        },
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "غرفة رقم اتنين"
+        },
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "أوضة تلاتة"
+        },
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "أوضة رقم تلاتة"
+        },
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "غرفة رقم تلاتة"
+        }
+      ]
+    },
+    {
+      "id": "AC_polite",
+      "category": "complete",
+      "pattern": "لو سمحت {action} {bare_device} {room}",
+      "slots": {
+        "action": [
+          "شغل",
+          "اقفل",
+          "افتح",
+          "اطفي"
+        ]
+      },
+      "bindings": [
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "الصالة"
+        },
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "أوضة النوم"
+        },
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "غرفة النوم"
+        },
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "أوضة واحد"
+        },
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "أوضة رقم واحد"
+        },
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "غرفة رقم واحد"
+        },
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "أوضة اتنين"
+        },
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "أوضة رقم اتنين"
+        },
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "غرفة رقم اتنين"
+        },
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "أوضة تلاتة"
+        },
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "أوضة رقم تلاتة"
+        },
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "غرفة رقم تلاتة"
+        }
+      ]
+    },
+    {
+      "id": "AC_negation",
+      "category": "negation",
+      "pattern": "{negative} {bare_device} {room}",
+      "slots": {
+        "negative": [
+          "متشغلش",
+          "متقفلش"
+        ]
+      },
+      "bindings": [
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "الصالة"
+        },
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "أوضة النوم"
+        },
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "غرفة النوم"
+        },
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "أوضة واحد"
+        },
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "أوضة رقم واحد"
+        },
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "غرفة رقم واحد"
+        },
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "أوضة اتنين"
+        },
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "أوضة رقم اتنين"
+        },
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "غرفة رقم اتنين"
+        },
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "أوضة تلاتة"
+        },
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "أوضة رقم تلاتة"
+        },
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "غرفة رقم تلاتة"
+        }
+      ]
+    },
+    {
+      "id": "AC_number",
+      "category": "number",
+      "pattern": "{set_verb} حرارة {bare_device} {room} على {number}",
+      "slots": {
+        "set_verb": [
+          "خلي",
+          "ظبط",
+          "اضبط"
+        ],
+        "number": [
+          "ستاشر",
+          "سبعتاشر",
+          "تمنتاشر",
+          "تسعتاشر",
+          "عشرين",
+          "واحد وعشرين",
+          "اتنين وعشرين",
+          "تلاتة وعشرين",
+          "أربعة وعشرين",
+          "خمسة وعشرين",
+          "ستة وعشرين",
+          "سبعة وعشرين",
+          "تمانية وعشرين",
+          "تسعة وعشرين",
+          "تلاتين"
+        ]
+      },
+      "bindings": [
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "الصالة"
+        },
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "أوضة النوم"
+        },
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "غرفة النوم"
+        },
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "أوضة واحد"
+        },
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "أوضة رقم واحد"
+        },
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "غرفة رقم واحد"
+        },
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "أوضة اتنين"
+        },
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "أوضة رقم اتنين"
+        },
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "غرفة رقم اتنين"
+        },
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "أوضة تلاتة"
+        },
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "أوضة رقم تلاتة"
+        },
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "غرفة رقم تلاتة"
+        }
+      ]
+    },
+    {
+      "id": "AC_INCREASE",
+      "category": "relative",
+      "pattern": "{verb} حرارة {bare_device} {room}",
+      "slots": {
+        "verb": [
+          "علي",
+          "زود",
+          "ارفع",
+          "قوي"
+        ]
+      },
+      "bindings": [
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "الصالة"
+        },
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "أوضة النوم"
+        },
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "غرفة النوم"
+        },
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "أوضة واحد"
+        },
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "أوضة رقم واحد"
+        },
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "غرفة رقم واحد"
+        },
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "أوضة اتنين"
+        },
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "أوضة رقم اتنين"
+        },
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "غرفة رقم اتنين"
+        },
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "أوضة تلاتة"
+        },
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "أوضة رقم تلاتة"
+        },
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "غرفة رقم تلاتة"
+        }
+      ]
+    },
+    {
+      "id": "AC_DECREASE",
+      "category": "relative",
+      "pattern": "{verb} حرارة {bare_device} {room}",
+      "slots": {
+        "verb": [
+          "وطي",
+          "قلل",
+          "نزل",
+          "خفف",
+          "هدي"
+        ]
+      },
+      "bindings": [
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "الصالة"
+        },
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "أوضة النوم"
+        },
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "غرفة النوم"
+        },
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "أوضة واحد"
+        },
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "أوضة رقم واحد"
+        },
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "غرفة رقم واحد"
+        },
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "أوضة اتنين"
+        },
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "أوضة رقم اتنين"
+        },
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "غرفة رقم اتنين"
+        },
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "أوضة تلاتة"
+        },
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "أوضة رقم تلاتة"
+        },
+        {
+          "device": "التكييف",
+          "bare_device": "تكييف",
+          "room": "غرفة رقم تلاتة"
+        }
+      ]
+    },
+    {
+      "id": "TV_direct",
+      "category": "complete",
+      "pattern": "{action} {bare_device} {room}",
+      "slots": {
+        "action": [
+          "شغل",
+          "اقفل",
+          "افتح",
+          "اطفي"
+        ]
+      },
+      "bindings": [
+        {
+          "device": "التلفزيون",
+          "bare_device": "تلفزيون",
+          "room": "الصالة"
+        },
+        {
+          "device": "التلفزيون",
+          "bare_device": "تلفزيون",
+          "room": "أوضة النوم"
+        },
+        {
+          "device": "التلفزيون",
+          "bare_device": "تلفزيون",
+          "room": "غرفة النوم"
+        },
+        {
+          "device": "التلفزيون",
+          "bare_device": "تلفزيون",
+          "room": "أوضة واحد"
+        },
+        {
+          "device": "التلفزيون",
+          "bare_device": "تلفزيون",
+          "room": "أوضة رقم واحد"
+        },
+        {
+          "device": "التلفزيون",
+          "bare_device": "تلفزيون",
+          "room": "غرفة رقم واحد"
+        }
+      ]
+    },
+    {
+      "id": "TV_location",
+      "category": "complete",
+      "pattern": "{action} {device} في {room}",
+      "slots": {
+        "action": [
+          "شغل",
+          "اقفل",
+          "افتح",
+          "اطفي"
+        ]
+      },
+      "bindings": [
+        {
+          "device": "التلفزيون",
+          "bare_device": "تلفزيون",
+          "room": "الصالة"
+        },
+        {
+          "device": "التلفزيون",
+          "bare_device": "تلفزيون",
+          "room": "أوضة النوم"
+        },
+        {
+          "device": "التلفزيون",
+          "bare_device": "تلفزيون",
+          "room": "غرفة النوم"
+        },
+        {
+          "device": "التلفزيون",
+          "bare_device": "تلفزيون",
+          "room": "أوضة واحد"
+        },
+        {
+          "device": "التلفزيون",
+          "bare_device": "تلفزيون",
+          "room": "أوضة رقم واحد"
+        },
+        {
+          "device": "التلفزيون",
+          "bare_device": "تلفزيون",
+          "room": "غرفة رقم واحد"
+        }
+      ]
+    },
+    {
+      "id": "TV_polite",
+      "category": "complete",
+      "pattern": "لو سمحت {action} {bare_device} {room}",
+      "slots": {
+        "action": [
+          "شغل",
+          "اقفل",
+          "افتح",
+          "اطفي"
+        ]
+      },
+      "bindings": [
+        {
+          "device": "التلفزيون",
+          "bare_device": "تلفزيون",
+          "room": "الصالة"
+        },
+        {
+          "device": "التلفزيون",
+          "bare_device": "تلفزيون",
+          "room": "أوضة النوم"
+        },
+        {
+          "device": "التلفزيون",
+          "bare_device": "تلفزيون",
+          "room": "غرفة النوم"
+        },
+        {
+          "device": "التلفزيون",
+          "bare_device": "تلفزيون",
+          "room": "أوضة واحد"
+        },
+        {
+          "device": "التلفزيون",
+          "bare_device": "تلفزيون",
+          "room": "أوضة رقم واحد"
+        },
+        {
+          "device": "التلفزيون",
+          "bare_device": "تلفزيون",
+          "room": "غرفة رقم واحد"
+        }
+      ]
+    },
+    {
+      "id": "TV_negation",
+      "category": "negation",
+      "pattern": "{negative} {bare_device} {room}",
+      "slots": {
+        "negative": [
+          "متشغلش",
+          "متقفلش"
+        ]
+      },
+      "bindings": [
+        {
+          "device": "التلفزيون",
+          "bare_device": "تلفزيون",
+          "room": "الصالة"
+        },
+        {
+          "device": "التلفزيون",
+          "bare_device": "تلفزيون",
+          "room": "أوضة النوم"
+        },
+        {
+          "device": "التلفزيون",
+          "bare_device": "تلفزيون",
+          "room": "غرفة النوم"
+        },
+        {
+          "device": "التلفزيون",
+          "bare_device": "تلفزيون",
+          "room": "أوضة واحد"
+        },
+        {
+          "device": "التلفزيون",
+          "bare_device": "تلفزيون",
+          "room": "أوضة رقم واحد"
+        },
+        {
+          "device": "التلفزيون",
+          "bare_device": "تلفزيون",
+          "room": "غرفة رقم واحد"
+        }
+      ]
+    },
+    {
+      "id": "TV_number",
+      "category": "number",
+      "pattern": "{set_verb} صوت {bare_device} {room} على {number}",
+      "slots": {
+        "set_verb": [
+          "خلي",
+          "ظبط",
+          "اضبط"
+        ],
+        "number": [
+          "واحد",
+          "اتنين",
+          "تلاتة",
+          "أربعة",
+          "خمسة",
+          "ستة",
+          "سبعة",
+          "تمانية",
+          "تسعة",
+          "عشرة"
+        ]
+      },
+      "bindings": [
+        {
+          "device": "التلفزيون",
+          "bare_device": "تلفزيون",
+          "room": "الصالة"
+        },
+        {
+          "device": "التلفزيون",
+          "bare_device": "تلفزيون",
+          "room": "أوضة النوم"
+        },
+        {
+          "device": "التلفزيون",
+          "bare_device": "تلفزيون",
+          "room": "غرفة النوم"
+        },
+        {
+          "device": "التلفزيون",
+          "bare_device": "تلفزيون",
+          "room": "أوضة واحد"
+        },
+        {
+          "device": "التلفزيون",
+          "bare_device": "تلفزيون",
+          "room": "أوضة رقم واحد"
+        },
+        {
+          "device": "التلفزيون",
+          "bare_device": "تلفزيون",
+          "room": "غرفة رقم واحد"
+        }
+      ]
+    },
+    {
+      "id": "TV_INCREASE",
+      "category": "relative",
+      "pattern": "{verb} صوت {bare_device} {room}",
+      "slots": {
+        "verb": [
+          "علي",
+          "زود",
+          "ارفع",
+          "قوي"
+        ]
+      },
+      "bindings": [
+        {
+          "device": "التلفزيون",
+          "bare_device": "تلفزيون",
+          "room": "الصالة"
+        },
+        {
+          "device": "التلفزيون",
+          "bare_device": "تلفزيون",
+          "room": "أوضة النوم"
+        },
+        {
+          "device": "التلفزيون",
+          "bare_device": "تلفزيون",
+          "room": "غرفة النوم"
+        },
+        {
+          "device": "التلفزيون",
+          "bare_device": "تلفزيون",
+          "room": "أوضة واحد"
+        },
+        {
+          "device": "التلفزيون",
+          "bare_device": "تلفزيون",
+          "room": "أوضة رقم واحد"
+        },
+        {
+          "device": "التلفزيون",
+          "bare_device": "تلفزيون",
+          "room": "غرفة رقم واحد"
+        }
+      ]
+    },
+    {
+      "id": "TV_DECREASE",
+      "category": "relative",
+      "pattern": "{verb} صوت {bare_device} {room}",
+      "slots": {
+        "verb": [
+          "وطي",
+          "قلل",
+          "نزل",
+          "خفف",
+          "هدي"
+        ]
+      },
+      "bindings": [
+        {
+          "device": "التلفزيون",
+          "bare_device": "تلفزيون",
+          "room": "الصالة"
+        },
+        {
+          "device": "التلفزيون",
+          "bare_device": "تلفزيون",
+          "room": "أوضة النوم"
+        },
+        {
+          "device": "التلفزيون",
+          "bare_device": "تلفزيون",
+          "room": "غرفة النوم"
+        },
+        {
+          "device": "التلفزيون",
+          "bare_device": "تلفزيون",
+          "room": "أوضة واحد"
+        },
+        {
+          "device": "التلفزيون",
+          "bare_device": "تلفزيون",
+          "room": "أوضة رقم واحد"
+        },
+        {
+          "device": "التلفزيون",
+          "bare_device": "تلفزيون",
+          "room": "غرفة رقم واحد"
+        }
+      ]
+    },
+    {
+      "id": "BELL_direct",
+      "category": "complete",
+      "pattern": "{action} {bare_device} {room}",
+      "slots": {
+        "action": [
+          "شغل",
+          "اقفل",
+          "فعل",
+          "وقف"
+        ]
+      },
+      "bindings": [
+        {
+          "device": "الجرس",
+          "bare_device": "جرس",
+          "room": "الصالة"
+        },
+        {
+          "device": "الجرس",
+          "bare_device": "جرس",
+          "room": "المطبخ"
+        }
+      ]
+    },
+    {
+      "id": "BELL_location",
+      "category": "complete",
+      "pattern": "{action} {device} في {room}",
+      "slots": {
+        "action": [
+          "شغل",
+          "اقفل",
+          "فعل",
+          "وقف"
+        ]
+      },
+      "bindings": [
+        {
+          "device": "الجرس",
+          "bare_device": "جرس",
+          "room": "الصالة"
+        },
+        {
+          "device": "الجرس",
+          "bare_device": "جرس",
+          "room": "المطبخ"
+        }
+      ]
+    },
+    {
+      "id": "BELL_polite",
+      "category": "complete",
+      "pattern": "لو سمحت {action} {bare_device} {room}",
+      "slots": {
+        "action": [
+          "شغل",
+          "اقفل",
+          "فعل",
+          "وقف"
+        ]
+      },
+      "bindings": [
+        {
+          "device": "الجرس",
+          "bare_device": "جرس",
+          "room": "الصالة"
+        },
+        {
+          "device": "الجرس",
+          "bare_device": "جرس",
+          "room": "المطبخ"
+        }
+      ]
+    },
+    {
+      "id": "BELL_negation",
+      "category": "negation",
+      "pattern": "{negative} {bare_device} {room}",
+      "slots": {
+        "negative": [
+          "متشغلش",
+          "متقفلش"
+        ]
+      },
+      "bindings": [
+        {
+          "device": "الجرس",
+          "bare_device": "جرس",
+          "room": "الصالة"
+        },
+        {
+          "device": "الجرس",
+          "bare_device": "جرس",
+          "room": "المطبخ"
+        }
+      ]
+    },
+    {
+      "id": "light_betaa",
+      "category": "complete",
+      "pattern": "{action} النور بتاع {room}",
+      "slots": {
+        "action": [
+          "شغل",
+          "اطفي"
+        ],
+        "room": [
+          "الصالة",
+          "المطبخ",
+          "الحمام"
+        ]
+      }
+    },
+    {
+      "id": "fan_betaet",
+      "category": "complete",
+      "pattern": "{action} المروحة بتاعة {room}",
+      "slots": {
+        "action": [
+          "شغل",
+          "اقفل"
+        ],
+        "room": [
+          "الصالة",
+          "أوضة النوم"
+        ]
+      }
+    },
+    {
+      "id": "question_light",
+      "category": "question",
+      "pattern": "هو نور {room} شغال",
+      "slots": {
+        "room": [
+          "الصالة",
+          "أوضة النوم",
+          "أوضة واحد"
+        ]
+      }
+    },
+    {
+      "id": "missing_room",
+      "category": "incomplete",
+      "pattern": "{action} {device}",
+      "slots": {
+        "action": [
+          "شغل",
+          "اقفل"
+        ],
+        "device": [
+          "النور",
+          "المروحة",
+          "التكييف",
+          "التلفزيون",
+          "الجرس"
+        ]
+      }
+    },
+    {
+      "id": "verbs_TURN_ON",
+      "category": "verb_coverage",
+      "pattern": "{verb} نور الصالة",
+      "slots": {
+        "verb": [
+          "شغل",
+          "افتح",
+          "ولع",
+          "فعّل"
+        ]
+      }
+    },
+    {
+      "id": "verbs_TURN_OFF",
+      "category": "verb_coverage",
+      "pattern": "{verb} نور الصالة",
+      "slots": {
+        "verb": [
+          "طفي",
+          "اقفل",
+          "اطفي",
+          "وقف"
+        ]
+      }
+    },
+    {
+      "id": "verbs_SET",
+      "category": "verb_coverage",
+      "pattern": "{verb} حرارة التكييف على اتنين وعشرين",
+      "slots": {
+        "verb": [
+          "خلي",
+          "اظبط",
+          "اضبط",
+          "حط",
+          "اعمل",
+          "ظبط"
+        ]
+      }
+    },
+    {
+      "id": "verbs_INCREASE",
+      "category": "verb_coverage",
+      "pattern": "{verb} صوت التلفزيون",
+      "slots": {
+        "verb": [
+          "علي",
+          "زود",
+          "ارفع",
+          "قوي"
+        ]
+      }
+    },
+    {
+      "id": "verbs_DECREASE",
+      "category": "verb_coverage",
+      "pattern": "{verb} سرعة المروحة",
+      "slots": {
+        "verb": [
+          "وطي",
+          "قلل",
+          "نزل",
+          "خفف",
+          "هدي"
+        ]
+      }
+    },
+    {
+      "id": "t_verbs_TURN_ON",
+      "category": "verb_coverage",
+      "pattern": "ممكن {verb} نور الصالة",
+      "slots": {
+        "verb": [
+          "تشغل",
+          "تفتح",
+          "تولع",
+          "تفعل"
+        ]
+      }
+    },
+    {
+      "id": "t_verbs_TURN_OFF",
+      "category": "verb_coverage",
+      "pattern": "ممكن {verb} نور الصالة",
+      "slots": {
+        "verb": [
+          "تطفي",
+          "تقفل",
+          "توقف"
+        ]
+      }
+    },
+    {
+      "id": "t_verbs_SET",
+      "category": "verb_coverage",
+      "pattern": "ممكن {verb} حرارة التكييف على اتنين وعشرين",
+      "slots": {
+        "verb": [
+          "تخلي",
+          "تظبط",
+          "تضبط",
+          "تحط",
+          "تعمل"
+        ]
+      }
+    },
+    {
+      "id": "t_verbs_INCREASE",
+      "category": "verb_coverage",
+      "pattern": "ممكن {verb} صوت التلفزيون",
+      "slots": {
+        "verb": [
+          "تعلي",
+          "تزود",
+          "ترفع",
+          "تقوي"
+        ]
+      }
+    },
+    {
+      "id": "t_verbs_DECREASE",
+      "category": "verb_coverage",
+      "pattern": "ممكن {verb} سرعة المروحة",
+      "slots": {
+        "verb": [
+          "توطي",
+          "تقلل",
+          "تنزل",
+          "تخفف",
+          "تهدي"
+        ]
+      }
+    },
+    {
+      "id": "li_verbs_TURN_ON",
+      "category": "verb_coverage",
+      "pattern": "{verb} نور الصالة",
+      "slots": {
+        "verb": [
+          "شغلي",
+          "افتحلي",
+          "ولعلي",
+          "شغللي"
+        ]
+      }
+    },
+    {
+      "id": "li_verbs_TURN_OFF",
+      "category": "verb_coverage",
+      "pattern": "{verb} نور الصالة",
+      "slots": {
+        "verb": [
+          "طفيلي",
+          "اقفللي",
+          "وقفلي",
+          "اطفيلي"
+        ]
+      }
+    },
+    {
+      "id": "li_verbs_SET",
+      "category": "verb_coverage",
+      "pattern": "{verb} حرارة التكييف على اتنين وعشرين",
+      "slots": {
+        "verb": [
+          "خليلي",
+          "اظبطلي",
+          "اضبطلي"
+        ]
+      }
+    },
+    {
+      "id": "li_verbs_INCREASE",
+      "category": "verb_coverage",
+      "pattern": "{verb} صوت التلفزيون",
+      "slots": {
+        "verb": [
+          "عليلي",
+          "زودلي",
+          "ارفعلي"
+        ]
+      }
+    },
+    {
+      "id": "li_verbs_DECREASE",
+      "category": "verb_coverage",
+      "pattern": "{verb} سرعة المروحة",
+      "slots": {
+        "verb": [
+          "وطيلي",
+          "قلللي",
+          "نزلي"
+        ]
+      }
+    },
+    {
+      "id": "pronoun_TURN_ON",
+      "category": "incomplete",
+      "pattern": "{verb}",
+      "slots": {
+        "verb": [
+          "افتحه",
+          "افتحها",
+          "شغله",
+          "شغلها",
+          "ولعه",
+          "ولعها"
+        ]
+      }
+    },
+    {
+      "id": "pronoun_TURN_OFF",
+      "category": "incomplete",
+      "pattern": "{verb}",
+      "slots": {
+        "verb": [
+          "اطفيه",
+          "اطفيها",
+          "اقفله",
+          "اقفلها",
+          "طفيه",
+          "طفيها"
+        ]
+      }
+    },
+    {
+      "id": "alias_LIGHT",
+      "category": "device_alias",
+      "pattern": "شغل {alias} في الصالة",
+      "slots": {
+        "alias": [
+          "نور",
+          "النور",
+          "لمبة",
+          "اللمبة",
+          "إضاءة",
+          "الإضاءة",
+          "الاضاءه",
+          "اللمبات",
+          "الأنوار"
+        ]
+      }
+    },
+    {
+      "id": "alias_FAN",
+      "category": "device_alias",
+      "pattern": "شغل {alias} في الصالة",
+      "slots": {
+        "alias": [
+          "مروحة",
+          "المروحة"
+        ]
+      }
+    },
+    {
+      "id": "alias_AC",
+      "category": "device_alias",
+      "pattern": "شغل {alias} في الصالة",
+      "slots": {
+        "alias": [
+          "تكييف",
+          "التكييف",
+          "مكيف",
+          "المكيف"
+        ]
+      }
+    },
+    {
+      "id": "alias_TV",
+      "category": "device_alias",
+      "pattern": "شغل {alias} في الصالة",
+      "slots": {
+        "alias": [
+          "تلفزيون",
+          "التلفزيون",
+          "تيليفزيون",
+          "التيليفزيون",
+          "تليفزيون",
+          "التليفزيون",
+          "شاشة",
+          "الشاشة"
+        ]
+      }
+    },
+    {
+      "id": "alias_BELL",
+      "category": "device_alias",
+      "pattern": "شغل {alias} في الصالة",
+      "slots": {
+        "alias": [
+          "جرس",
+          "الجرس"
+        ]
+      }
+    }
+  ],
+  "examples": [
+    {
+      "text": "اطفيه",
+      "category": "incomplete"
+    },
+    {
+      "text": "شغلها",
+      "category": "incomplete"
+    },
+    {
+      "text": "اقفل",
+      "category": "incomplete"
+    },
+    {
+      "text": "النور",
+      "category": "incomplete"
+    },
+    {
+      "text": "في الصالة",
+      "category": "incomplete"
+    },
+    {
+      "text": "لا متشغلش النور",
+      "category": "negation"
+    },
+    {
+      "text": "بلاش تطفي النور",
+      "category": "negation"
+    },
+    {
+      "text": "ما تقفلش المروحة",
+      "category": "negation"
+    },
+    {
+      "text": "عايز النور يطفي",
+      "category": "indirect"
+    },
+    {
+      "text": "ممكن تشغل نور الصالة",
+      "category": "polite"
+    },
+    {
+      "text": "عايزك توطي صوت التلفزيون",
+      "category": "relative"
+    },
+    {
+      "text": "افتح الشباك",
+      "category": "other_device"
+    },
+    {
+      "text": "شغل الغسالة",
+      "category": "other_device"
+    },
+    {
+      "text": "اقفل السخان",
+      "category": "other_device"
+    },
+    {
+      "text": "غير لون النور للأزرق",
+      "category": "other_setting"
+    },
+    {
+      "text": "خلي حرارة التكييف على عشرة",
+      "category": "other_setting"
+    },
+    {
+      "text": "الجو جميل النهاردة",
+      "category": "unrelated"
+    },
+    {
+      "text": "الساعة كام",
+      "category": "unrelated"
+    },
+    {
+      "text": "أنا عايز أعرف حالة النور",
+      "category": "question"
+    },
+    {
+      "text": "شغل النور لا اقفل النور",
+      "category": "self_correction"
+    },
+    {
+      "text": "متخليش النور يطفي",
+      "category": "context_coverage"
+    },
+    {
+      "text": "متعليش صوت التلفزيون",
+      "category": "context_coverage"
+    },
+    {
+      "text": "متوطيش صوت التلفزيون",
+      "category": "context_coverage"
+    },
+    {
+      "text": "متوقفش المروحة",
+      "category": "context_coverage"
+    },
+    {
+      "text": "متولعش النور",
+      "category": "context_coverage"
+    },
+    {
+      "text": "بلاش تفتح الشباك",
+      "category": "context_coverage"
+    },
+    {
+      "text": "اوعى تطفي النور",
+      "category": "context_coverage"
+    },
+    {
+      "text": "النور اللي في الصالة مطفي",
+      "category": "context_coverage"
+    },
+    {
+      "text": "اللمبة الموجودة في المطبخ منورة",
+      "category": "context_coverage"
+    },
+    {
+      "text": "النور الموجود في الحمام شغال",
+      "category": "context_coverage"
+    },
+    {
+      "text": "شغل نور الأوضة",
+      "category": "context_coverage"
+    },
+    {
+      "text": "شغل نور الغرفة",
+      "category": "context_coverage"
+    },
+    {
+      "text": "شغل نور الصالون",
+      "category": "context_coverage"
+    },
+    {
+      "text": "اقفل نور السفرة",
+      "category": "context_coverage"
+    },
+    {
+      "text": "افتح نور الطرقة",
+      "category": "context_coverage"
+    },
+    {
+      "text": "شغل نور المكتب",
+      "category": "context_coverage"
+    },
+    {
+      "text": "شغل نور البلكونة",
+      "category": "context_coverage"
+    },
+    {
+      "text": "اطفي نور الجراج",
+      "category": "context_coverage"
+    },
+    {
+      "text": "افتح نور الجنينة",
+      "category": "context_coverage"
+    },
+    {
+      "text": "اقفل الباب",
+      "category": "context_coverage"
+    },
+    {
+      "text": "شغل الراديو",
+      "category": "context_coverage"
+    },
+    {
+      "text": "اقفل الفرن",
+      "category": "context_coverage"
+    },
+    {
+      "text": "شغل الميكروويف",
+      "category": "context_coverage"
+    },
+    {
+      "text": "افتح التلاجة",
+      "category": "context_coverage"
+    },
+    {
+      "text": "اقفل الثلاجة",
+      "category": "context_coverage"
+    },
+    {
+      "text": "شغل الموسيقى",
+      "category": "context_coverage"
+    },
+    {
+      "text": "قلل التبريد",
+      "category": "context_coverage"
+    },
+    {
+      "text": "خلي النور على النص",
+      "category": "context_coverage"
+    },
+    {
+      "text": "خلي النور على نص درجة",
+      "category": "context_coverage"
+    },
+    {
+      "text": "زود النور حبة",
+      "category": "context_coverage"
+    },
+    {
+      "text": "وطي الصوت شوية",
+      "category": "context_coverage"
+    },
+    {
+      "text": "خلي النور عالي",
+      "category": "context_coverage"
+    },
+    {
+      "text": "شغل النور دلوقتي",
+      "category": "context_coverage"
+    },
+    {
+      "text": "شغل النور حالا",
+      "category": "context_coverage"
+    },
+    {
+      "text": "شغل النور بسرعة",
+      "category": "context_coverage"
+    },
+    {
+      "text": "شغل النور بكرة",
+      "category": "context_coverage"
+    },
+    {
+      "text": "شغل النور الصبح",
+      "category": "context_coverage"
+    },
+    {
+      "text": "شغل النور بالليل",
+      "category": "context_coverage"
+    },
+    {
+      "text": "شغل النور لمدة ساعة",
+      "category": "context_coverage"
+    },
+    {
+      "text": "اقفل النور بعد دقيقة",
+      "category": "context_coverage"
+    },
+    {
+      "text": "اقفل النور بعد يوم",
+      "category": "context_coverage"
+    },
+    {
+      "text": "شغل كل الأنوار",
+      "category": "context_coverage"
+    },
+    {
+      "text": "مفيش نور هنا",
+      "category": "context_coverage"
+    },
+    {
+      "text": "النور كان مفتوح",
+      "category": "context_coverage"
+    },
+    {
+      "text": "التلفزيون مقفول",
+      "category": "context_coverage"
+    },
+    {
+      "text": "المروحة مقفولة",
+      "category": "context_coverage"
+    },
+    {
+      "text": "التكييف مش مظبوط",
+      "category": "context_coverage"
+    },
+    {
+      "text": "الجرس بتاعنا شغال",
+      "category": "context_coverage"
+    },
+    {
+      "text": "شغل النور عندنا",
+      "category": "context_coverage"
+    },
+    {
+      "text": "بص النور مولع",
+      "category": "context_coverage"
+    },
+    {
+      "text": "اسمع أنا عاوز النور",
+      "category": "context_coverage"
+    },
+    {
+      "text": "عاوزك تشغل النور",
+      "category": "context_coverage"
+    },
+    {
+      "text": "محتاج نور الصالة",
+      "category": "context_coverage"
+    },
+    {
+      "text": "محتاجك تشغل النور",
+      "category": "context_coverage"
+    },
+    {
+      "text": "أنا طالب نور أكتر",
+      "category": "context_coverage"
+    },
+    {
+      "text": "شغل النور بس",
+      "category": "context_coverage"
+    },
+    {
+      "text": "شغل النور كمان",
+      "category": "context_coverage"
+    },
+    {
+      "text": "شغل النور كده",
+      "category": "context_coverage"
+    },
+    {
+      "text": "ممكن تشغل النور لي",
+      "category": "context_coverage"
+    },
+    {
+      "text": "أنا محتاج منك تشغل النور",
+      "category": "context_coverage"
+    },
+    {
+      "text": "بعد اذنك شغل النور",
+      "category": "context_coverage"
+    },
+    {
+      "text": "يا ريت تقفل النور",
+      "category": "context_coverage"
+    },
+    {
+      "text": "ياريت تشغل النور",
+      "category": "context_coverage"
+    },
+    {
+      "text": "بالله عليك اقفل النور",
+      "category": "context_coverage"
+    },
+    {
+      "text": "يا مساعد شغل النور",
+      "category": "context_coverage"
+    },
+    {
+      "text": "ليه النور مطفي",
+      "category": "context_coverage"
+    },
+    {
+      "text": "ايه حالة النور",
+      "category": "context_coverage"
+    },
+    {
+      "text": "هل النور شغال",
+      "category": "context_coverage"
+    },
+    {
+      "text": "مفيش مانع تشغل النور",
+      "category": "context_coverage"
+    },
+    {
+      "text": "ينفع تقفل المروحة",
+      "category": "context_coverage"
+    },
+    {
+      "text": "تقدر تشغل النور",
+      "category": "context_coverage"
+    },
+    {
+      "text": "خليه شغال",
+      "category": "context_coverage"
+    },
+    {
+      "text": "خليها شغالة",
+      "category": "context_coverage"
+    },
+    {
+      "text": "هات نور الصالة",
+      "category": "context_coverage"
+    },
+    {
+      "text": "قفل النور",
+      "category": "context_coverage"
+    },
+    {
+      "text": "قفله",
+      "category": "context_coverage"
+    },
+    {
+      "text": "شغلي النور",
+      "category": "context_coverage"
+    },
+    {
+      "text": "شغل النور لحد الصبح",
+      "category": "context_coverage"
+    },
+    {
+      "text": "شغل النور لما أدخل",
+      "category": "context_coverage"
+    },
+    {
+      "text": "اذا النور شغال اقفله",
+      "category": "context_coverage"
+    },
+    {
+      "text": "شغل النور جوا الأوضة",
+      "category": "context_coverage"
+    },
+    {
+      "text": "شغل النور جوه الأوضة",
+      "category": "context_coverage"
+    },
+    {
+      "text": "شغل النور ناحية الباب",
+      "category": "context_coverage"
+    },
+    {
+      "text": "شغل النور عند الباب",
+      "category": "context_coverage"
+    },
+    {
+      "text": "شغل النور بالحمام",
+      "category": "context_coverage"
+    },
+    {
+      "text": "شغل النور بالصالة",
+      "category": "context_coverage"
+    },
+    {
+      "text": "شغل النور بالمطبخ",
+      "category": "context_coverage"
+    },
+    {
+      "text": "شغل النور بأوضة النوم",
+      "category": "context_coverage"
+    },
+    {
+      "text": "شغل النور بغرفة النوم",
+      "category": "context_coverage"
+    },
+    {
+      "text": "غير قناة التلفزيون",
+      "category": "context_coverage"
+    },
+    {
+      "text": "غير وضع التكييف",
+      "category": "context_coverage"
+    },
+    {
+      "text": "غير لون النور للاخضر",
+      "category": "context_coverage"
+    },
+    {
+      "text": "شغل نور صالة واحدة",
+      "category": "context_coverage"
+    },
+    {
+      "text": "خلي النور بنسبة خمسين فالمية",
+      "category": "context_coverage"
+    },
+    {
+      "text": "شغل النور مع المروحة",
+      "category": "context_coverage"
+    },
+    {
+      "text": "النور ولا المروحة",
+      "category": "context_coverage"
+    },
+    {
+      "text": "النور على الآخر",
+      "category": "context_coverage"
+    },
+    {
+      "text": "الأوضة فيها نور",
+      "category": "context_coverage"
+    },
+    {
+      "text": "عايز اللمبة تبقى منورة",
+      "category": "context_coverage"
+    },
+    {
+      "text": "خلي حرارة التكييف على واحد",
+      "category": "number_boundary_and_variants"
+    },
+    {
+      "text": "خلي حرارة التكييف على اتنين",
+      "category": "number_boundary_and_variants"
+    },
+    {
+      "text": "خلي حرارة التكييف على تلاتة",
+      "category": "number_boundary_and_variants"
+    },
+    {
+      "text": "خلي حرارة التكييف على أربعة",
+      "category": "number_boundary_and_variants"
+    },
+    {
+      "text": "خلي حرارة التكييف على خمسة",
+      "category": "number_boundary_and_variants"
+    },
+    {
+      "text": "خلي حرارة التكييف على ستة",
+      "category": "number_boundary_and_variants"
+    },
+    {
+      "text": "خلي حرارة التكييف على سبعة",
+      "category": "number_boundary_and_variants"
+    },
+    {
+      "text": "خلي حرارة التكييف على تمانية",
+      "category": "number_boundary_and_variants"
+    },
+    {
+      "text": "خلي حرارة التكييف على تسعة",
+      "category": "number_boundary_and_variants"
+    },
+    {
+      "text": "خلي حرارة التكييف على عشرة",
+      "category": "number_boundary_and_variants"
+    },
+    {
+      "text": "خلي حرارة التكييف على ستاشر",
+      "category": "number_boundary_and_variants"
+    },
+    {
+      "text": "خلي حرارة التكييف على سبعتاشر",
+      "category": "number_boundary_and_variants"
+    },
+    {
+      "text": "خلي حرارة التكييف على تمنتاشر",
+      "category": "number_boundary_and_variants"
+    },
+    {
+      "text": "خلي حرارة التكييف على تسعتاشر",
+      "category": "number_boundary_and_variants"
+    },
+    {
+      "text": "خلي حرارة التكييف على عشرين",
+      "category": "number_boundary_and_variants"
+    },
+    {
+      "text": "خلي حرارة التكييف على واحد وعشرين",
+      "category": "number_boundary_and_variants"
+    },
+    {
+      "text": "خلي حرارة التكييف على اتنين وعشرين",
+      "category": "number_boundary_and_variants"
+    },
+    {
+      "text": "خلي حرارة التكييف على تلاتة وعشرين",
+      "category": "number_boundary_and_variants"
+    },
+    {
+      "text": "خلي حرارة التكييف على أربعة وعشرين",
+      "category": "number_boundary_and_variants"
+    },
+    {
+      "text": "خلي حرارة التكييف على خمسة وعشرين",
+      "category": "number_boundary_and_variants"
+    },
+    {
+      "text": "خلي حرارة التكييف على ستة وعشرين",
+      "category": "number_boundary_and_variants"
+    },
+    {
+      "text": "خلي حرارة التكييف على سبعة وعشرين",
+      "category": "number_boundary_and_variants"
+    },
+    {
+      "text": "خلي حرارة التكييف على تمانية وعشرين",
+      "category": "number_boundary_and_variants"
+    },
+    {
+      "text": "خلي حرارة التكييف على تسعة وعشرين",
+      "category": "number_boundary_and_variants"
+    },
+    {
+      "text": "خلي حرارة التكييف على تلاتين",
+      "category": "number_boundary_and_variants"
+    },
+    {
+      "text": "خلي حرارة التكييف على صفر",
+      "category": "number_boundary_and_variants"
+    },
+    {
+      "text": "خلي حرارة التكييف على حداشر",
+      "category": "number_boundary_and_variants"
+    },
+    {
+      "text": "خلي حرارة التكييف على خمستاشر",
+      "category": "number_boundary_and_variants"
+    },
+    {
+      "text": "خلي حرارة التكييف على واحد وتلاتين",
+      "category": "number_boundary_and_variants"
+    },
+    {
+      "text": "خلي حرارة التكييف على خمسة واربعين",
+      "category": "number_boundary_and_variants"
+    },
+    {
+      "text": "خلي حرارة التكييف على خمسين",
+      "category": "number_boundary_and_variants"
+    },
+    {
+      "text": "خلي حرارة التكييف على تسعة وتسعين",
+      "category": "number_boundary_and_variants"
+    },
+    {
+      "text": "خلي حرارة التكييف على سالب واحد",
+      "category": "number_boundary_and_variants"
+    },
+    {
+      "text": "خلي حرارة التكييف على اتنين ونص",
+      "category": "number_boundary_and_variants"
+    },
+    {
+      "text": "خلي حرارة التكييف على اثنين",
+      "category": "number_boundary_and_variants"
+    },
+    {
+      "text": "خلي حرارة التكييف على ثلاثة",
+      "category": "number_boundary_and_variants"
+    },
+    {
+      "text": "خلي حرارة التكييف على ثمانية",
+      "category": "number_boundary_and_variants"
+    },
+    {
+      "text": "خلي حرارة التكييف على ثلاثين",
+      "category": "number_boundary_and_variants"
+    },
+    {
+      "text": "عايز اللمبة تتفتح",
+      "category": "intransitive"
+    },
+    {
+      "text": "عايز اللمبة تتقفل",
+      "category": "intransitive"
+    },
+    {
+      "text": "عايز اللمبة تشتغل",
+      "category": "intransitive"
+    },
+    {
+      "text": "عايز اللمبة تقف",
+      "category": "intransitive"
+    },
+    {
+      "text": "عايز اللمبة تنور",
+      "category": "intransitive"
+    },
+    {
+      "text": "عايز النور يتفتح",
+      "category": "intransitive"
+    },
+    {
+      "text": "عايز النور يتقفل",
+      "category": "intransitive"
+    },
+    {
+      "text": "عايز النور يشتغل",
+      "category": "intransitive"
+    },
+    {
+      "text": "عايز النور يقف",
+      "category": "intransitive"
+    },
+    {
+      "text": "عايز النور ينور",
+      "category": "intransitive"
+    },
+    {
+      "text": "عايز النور يطفي",
+      "category": "intransitive"
+    },
+    {
+      "text": "اقفل المروحة واطفي نور الصالة",
+      "category": "multiple_commands"
+    },
+    {
+      "text": "اقفل المروحة وافتح نور الصالة",
+      "category": "multiple_commands"
+    },
+    {
+      "text": "اقفل المروحة واقفل نور الصالة",
+      "category": "multiple_commands"
+    },
+    {
+      "text": "اقفل المروحة وشغل نور الصالة",
+      "category": "multiple_commands"
+    },
+    {
+      "text": "اقفل المروحة وطفي نور الصالة",
+      "category": "multiple_commands"
+    },
+    {
+      "text": "اقفل المروحة ووقف نور الصالة",
+      "category": "multiple_commands"
+    },
+    {
+      "text": "اقفل المروحة وولع نور الصالة",
+      "category": "multiple_commands"
+    },
+    {
+      "text": "اقفل المروحة ووقف نور الصالة",
+      "category": "multiple_commands"
+    },
+    {
+      "text": "اقفل المروحة وقفل نور الصالة",
+      "category": "multiple_commands"
+    },
+    {
+      "text": "اقفل المروحة وفعل نور الصالة",
+      "category": "multiple_commands"
+    },
+    {
+      "text": "اقفل المروحة وتشغل نور الصالة",
+      "category": "multiple_commands"
+    },
+    {
+      "text": "اقفل المروحة وتطفي نور الصالة",
+      "category": "multiple_commands"
+    },
+    {
+      "text": "اقفل المروحة وتفتح نور الصالة",
+      "category": "multiple_commands"
+    },
+    {
+      "text": "اقفل المروحة وتفعل نور الصالة",
+      "category": "multiple_commands"
+    },
+    {
+      "text": "اقفل المروحة وتقفل نور الصالة",
+      "category": "multiple_commands"
+    },
+    {
+      "text": "اقفل المروحة وتوقف نور الصالة",
+      "category": "multiple_commands"
+    },
+    {
+      "text": "اقفل المروحة وتولع نور الصالة",
+      "category": "multiple_commands"
+    },
+    {
+      "text": "اقفل المروحة وخلي النور شغال",
+      "category": "multiple_commands"
+    },
+    {
+      "text": "اقفل المروحة ووطي صوت التلفزيون",
+      "category": "multiple_commands"
+    },
+    {
+      "text": "شغل احد الأنوار",
+      "category": "additional_vocabulary_context"
+    },
+    {
+      "text": "شغل نور أوضة الأولاد",
+      "category": "additional_vocabulary_context"
+    },
+    {
+      "text": "شغل التكيف في الصالة",
+      "category": "additional_vocabulary_context"
+    },
+    {
+      "text": "اقفل تكيف أوضة النوم",
+      "category": "additional_vocabulary_context"
+    },
+    {
+      "text": "خلي النور على خمس درجات",
+      "category": "additional_vocabulary_context"
+    },
+    {
+      "text": "شغل النور بعد خمس دقايق",
+      "category": "additional_vocabulary_context"
+    },
+    {
+      "text": "خلي النور على عشر درجات",
+      "category": "additional_vocabulary_context"
+    },
+    {
+      "text": "شغل النور ف الصالة",
+      "category": "additional_vocabulary_context"
+    },
+    {
+      "text": "شغل النور فالبلكونة",
+      "category": "additional_vocabulary_context"
+    },
+    {
+      "text": "اطفي النور فالحمام",
+      "category": "additional_vocabulary_context"
+    },
+    {
+      "text": "شغل النور فالصالة",
+      "category": "additional_vocabulary_context"
+    },
+    {
+      "text": "اقفل النور فالغرفة",
+      "category": "additional_vocabulary_context"
+    },
+    {
+      "text": "شغل النور فالمطبخ",
+      "category": "additional_vocabulary_context"
+    },
+    {
+      "text": "من فضلك شغل الجرس",
+      "category": "additional_vocabulary_context"
+    },
+    {
+      "text": "ماتشغلش النور",
+      "category": "additional_vocabulary_context"
+    },
+    {
+      "text": "ماتقفلش المروحة",
+      "category": "additional_vocabulary_context"
+    },
+    {
+      "text": "متطفيش النور",
+      "category": "additional_vocabulary_context"
+    },
+    {
+      "text": "متفتحش الشباك",
+      "category": "additional_vocabulary_context"
+    },
+    {
+      "text": "ما تطفيش النور",
+      "category": "additional_vocabulary_context"
+    },
+    {
+      "text": "ما تفتحش الشباك",
+      "category": "additional_vocabulary_context"
+    },
+    {
+      "text": "خلي مستوى النور على خمسة",
+      "category": "additional_vocabulary_context"
+    },
+    {
+      "text": "شغل النور وبعدين اقفل المروحة",
+      "category": "additional_vocabulary_context"
+    },
+    {
+      "text": "شغل النور وكمان التلفزيون",
+      "category": "additional_vocabulary_context"
+    },
+    {
+      "text": "خلي النور على خمسين في المية",
+      "category": "additional_vocabulary_context"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+﻿prompt_id,prompt_text,category,review_status,usage
+p_7011f94cb662,شغل النور في الصالة,light_on_off,pending,train_candidate
+p_668eda0243f4,اطفي النور في الصالة,light_on_off,pending,train_candidate
+p_1592a14a3b1f,افتح النور في الصالة,light_on_off,pending,train_candidate
+p_334f015a9139,اقفل النور في الصالة,light_on_off,pending,train_candidate
+p_f0b89441776b,شغل المروحة في الصالة,device_on_off,pending,train_candidate
+p_3c330e513e02,اقفل المروحة في الصالة,device_on_off,pending,train_candidate
+p_c81508c10560,شغل التلفزيون في الصالة,device_on_off,pending,train_candidate
+p_a7964805b90b,اقفل التلفزيون في الصالة,device_on_off,pending,train_candidate
+p_b0db298fcd88,شغل التكييف في الصالة,device_on_off,pending,train_candidate
+p_f0d583d48dba,اقفل التكييف في الصالة,device_on_off,pending,train_candidate
+p_3bd1a9204833,شغل النور في أوضة النوم,light_on_off,pending,train_candidate
+p_d86967c5a646,اطفي النور في أوضة النوم,light_on_off,pending,train_candidate
+p_c994fe4d9eb1,افتح النور في أوضة النوم,light_on_off,pending,train_candidate
+p_e4869b5cd0d0,اقفل النور في أوضة النوم,light_on_off,pending,train_candidate
+p_a8105673e3a9,شغل المروحة في أوضة النوم,device_on_off,pending,train_candidate
+p_7bd6f25ddfea,اقفل المروحة في أوضة النوم,device_on_off,pending,train_candidate
+p_8c954e37dddc,شغل التلفزيون في أوضة النوم,device_on_off,pending,train_candidate
+p_41dad632f7c4,اقفل التلفزيون في أوضة النوم,device_on_off,pending,train_candidate
+p_094166f16c66,شغل التكييف في أوضة النوم,device_on_off,pending,train_candidate
+p_04892e383bb8,اقفل التكييف في أوضة النوم,device_on_off,pending,train_candidate
+p_0be617fe62b7,شغل النور في المطبخ,light_on_off,pending,train_candidate
+p_022e95bb375c,اطفي النور في المطبخ,light_on_off,pending,train_candidate
+p_130c74c0fcc8,افتح النور في المطبخ,light_on_off,pending,train_candidate
+p_03129e174310,اقفل النور في المطبخ,light_on_off,pending,train_candidate
+p_aff8e91d38a0,شغل المروحة في المطبخ,device_on_off,pending,train_candidate
+p_967f67c30123,اقفل المروحة في المطبخ,device_on_off,pending,train_candidate
+p_bf33ccd505a2,شغل التلفزيون في المطبخ,device_on_off,pending,train_candidate
+p_d2a4db8ccd36,اقفل التلفزيون في المطبخ,device_on_off,pending,train_candidate
+p_4f48421900ee,شغل التكييف في المطبخ,device_on_off,pending,train_candidate
+p_3bc326675f0a,اقفل التكييف في المطبخ,device_on_off,pending,train_candidate
+p_62c8c4275a47,شغل النور في الحمام,light_on_off,pending,train_candidate
+p_c44e41863776,اطفي النور في الحمام,light_on_off,pending,train_candidate
+p_3cffaefd3a89,افتح النور في الحمام,light_on_off,pending,train_candidate
+p_ab252416caaa,اقفل النور في الحمام,light_on_off,pending,train_candidate
+p_456f7ab357b8,شغل المروحة في الحمام,device_on_off,pending,train_candidate
+p_fea852cb2e2a,اقفل المروحة في الحمام,device_on_off,pending,train_candidate
+p_ac8a3f9c7cb8,شغل التلفزيون في الحمام,device_on_off,pending,train_candidate
+p_db63110db216,اقفل التلفزيون في الحمام,device_on_off,pending,train_candidate
+p_5183c69f93e8,شغل التكييف في الحمام,device_on_off,pending,train_candidate
+p_c09d14d2dcc6,اقفل التكييف في الحمام,device_on_off,pending,train_candidate
+p_cc032fbceb96,شغل النور في أوضة الأطفال,light_on_off,pending,train_candidate
+p_04056ada2227,اطفي النور في أوضة الأطفال,light_on_off,pending,train_candidate
+p_da76f53d3e37,افتح النور في أوضة الأطفال,light_on_off,pending,train_candidate
+p_6fb651960647,اقفل النور في أوضة الأطفال,light_on_off,pending,train_candidate
+p_77f3c20eeb17,شغل المروحة في أوضة الأطفال,device_on_off,pending,train_candidate
+p_af5405c1a6e8,اقفل المروحة في أوضة الأطفال,device_on_off,pending,train_candidate
+p_bb8ecd06560c,شغل التلفزيون في أوضة الأطفال,device_on_off,pending,train_candidate
+p_13b77dcf5367,اقفل التلفزيون في أوضة الأطفال,device_on_off,pending,train_candidate
+p_21ca81273532,شغل التكييف في أوضة الأطفال,device_on_off,pending,train_candidate
+p_8bcbd9f847e5,اقفل التكييف في أوضة الأطفال,device_on_off,pending,train_candidate
+p_6624ee0acd33,لو سمحت شغل نور الصالة,polite,pending,train_candidate
+p_496132ef5436,ممكن تقفل المروحة في أوضة النوم,polite,pending,train_candidate
+p_f8fea6653097,عايزك توطي صوت التلفزيون,relative,pending,train_candidate
+p_b90be6aff1b6,زود سرعة المروحة,relative,pending,train_candidate
+p_1cbbecc89089,قلل إضاءة الصالة,relative,pending,train_candidate
+p_05a6f172f174,خلي حرارة التكييف على اتنين وعشرين,number,pending,train_candidate
+p_68ea2e62cc49,خلي حرارة التكييف على خمسة وعشرين,number,pending,train_candidate
+p_cd6f6dacc39a,خلي صوت التلفزيون على خمسة,number,pending,train_candidate
+p_24fcbae06f01,شغل النور في غرفة رقم واحد,number,pending,train_candidate
+p_d4dc7b4eac11,اقفل النور في غرفة رقم اتنين,number,pending,train_candidate
+p_a55bb8e48384,متشغلش النور في الصالة,negation,pending,train_candidate
+p_12bab56a1d2b,متقفلش المروحة في أوضة النوم,negation,pending,train_candidate
+p_4179790ad0c0,بلاش تطفي النور,negation,pending,train_candidate
+p_4640ddc27495,هو النور شغال,status_question,pending,train_candidate
+p_f8426063c343,التلفزيون مقفول,status_statement,pending,train_candidate
+p_8b14bc1528bd,شغل الغسالة,unsupported_device,pending,train_candidate
+p_33252a04ff74,اقفل الشباك,unsupported_device,pending,train_candidate
+p_bb9fe35478ca,شغل النور بعد خمس دقايق,deferred_command,pending,train_candidate
+p_7ffd1e8e7904,شغل النور واقفل المروحة,multiple_commands,pending,train_candidate
+p_33f076f5dbb4,خلي حرارة التكييف على واحد وتلاتين,invalid_setting,pending,train_candidate

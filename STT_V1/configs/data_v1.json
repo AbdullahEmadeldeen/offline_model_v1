@@ -1,0 +1,20 @@
+{
+  "seed": 42,
+  "max_prompts_per_family": 100000,
+  "vocabulary_path": "../data/stt/v1/words_to_select.json",
+  "definitions_path": "data/definitions/prompt_templates.json",
+  "audio": {
+    "sample_rate_hz": 16000,
+    "channels": 1,
+    "pcm_bits": 16
+  },
+  "sources": [
+    "real",
+    "tts"
+  ],
+  "evaluation_sources": [
+    "real"
+  ],
+  "split_policy": "speaker_disjoint_and_original_recording_disjoint",
+  "status": "text_review_only"
+}

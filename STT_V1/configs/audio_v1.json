@@ -1,0 +1,16 @@
+{
+  "provider": "edge-tts",
+  "voices": [
+    "ar-EG-SalmaNeural",
+    "ar-EG-ShakirNeural"
+  ],
+  "rate": "+0%",
+  "sample_rate_hz": 16000,
+  "sample_prompts": 6,
+  "mode": "audition_only",
+  "timeout_seconds": 60,
+  "output_root": "data/audio/tts_audition",
+  "attempts": 2,
+  "retry_delay_seconds": 5,
+  "request_interval_seconds": 2
+}
