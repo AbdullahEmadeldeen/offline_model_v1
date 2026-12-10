@@ -1,3 +1,4 @@
+import json
 import sys
 import unittest
 from pathlib import Path
@@ -5,6 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src'))
 from data_preparation import normalize_transcript, prepare
+from orthography import canonicalize
 
 
 class DataPreparationTests(unittest.TestCase):
@@ -27,8 +29,9 @@ class DataPreparationTests(unittest.TestCase):
         families = {r['family_id'] for r in rows}
         self.assertTrue({'LIGHT_direct', 'LIGHT_location', 'LIGHT_negation',
                          'BELL_direct', 'missing_room', 'question_light'} <= families)
-        texts = {r['prompt_text'] for r in rows}
+        texts = {r['transcript'] for r in rows}
         self.assertTrue({'اطفيه', 'لا متشغلش النور', 'افتح الشباك'} <= texts)
+        self.assertTrue({'اطفيه', 'لا متشغلش النور', 'افتح الشباك'} <= {normalize_transcript(r['prompt_text']) for r in rows})
         self.assertGreater(report['without_standalone_fi'], report['with_standalone_fi'])
         self.assertEqual(report['with_standalone_fi'] + report['without_standalone_fi'], len(rows))
 
@@ -41,6 +44,20 @@ class DataPreparationTests(unittest.TestCase):
         self.assertEqual(report['normalized_unique_entries'],
                          report['covered_entries_count'] + len(report['uncovered_entries']))
         self.assertEqual(report['audio_count'], 0)
+
+    def test_tts_tashkeel_roundtrip_and_coverage(self):
+        tashkeel = json.loads((ROOT / 'data/definitions/tts_tashkeel.json').read_text(encoding='utf-8'))['tokens']
+        for plain, diacritized in tashkeel.items():
+            self.assertEqual(normalize_transcript(diacritized), plain)
+        rows, _, _ = prepare(ROOT)
+        for row in rows:
+            self.assertEqual(canonicalize(row['prompt_text']), row['transcript'])
+            for token in normalize_transcript(row['prompt_text']).split():
+                self.assertIn(token, tashkeel)
+        prompts = {r['transcript']: r['prompt_text'] for r in rows}
+        self.assertEqual(prompts['شغل نور الصالة'], 'شَغَّل نُور الصَّالَة')
+        self.assertEqual(prompts['علي إضاءة نور الصالة'], 'عَلِّي إِضَاءَة نُور الصَّالَة')
+        self.assertEqual(prompts['قوي إضاءة نور الصالة'], 'قَوِّي إِضَاءَة نُور الصَّالَة')
 
 
 if __name__ == '__main__':

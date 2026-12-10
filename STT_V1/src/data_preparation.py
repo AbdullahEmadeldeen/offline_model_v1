@@ -8,7 +8,7 @@ import string
 import unicodedata
 from collections import Counter
 from pathlib import Path
-from orthography import canonicalize
+from orthography import canonicalize, diacritize_for_tts
 
 
 def normalize_transcript(text):
@@ -31,15 +31,16 @@ def make_prompts(definitions, limit=20, seed=42):
         raise ValueError('Duplicate family IDs')
 
     def add(text, family, category):
-        spoken_text = normalize_transcript(text)
-        text = canonicalize(spoken_text)
+        plain_text = normalize_transcript(text)
+        text = canonicalize(plain_text)
         if not text:
             raise ValueError(f'Empty prompt in {family}')
         if text in seen:
             return  # Orthographic aliases are not separate acoustic training targets.
         seen.add(text)
         rows.append({'prompt_id': 'p_' + hashlib.sha256(text.encode()).hexdigest()[:16],
-                     'prompt_text': spoken_text, 'transcript': text, 'family_id': family, 'category': category,
+                     'prompt_text': diacritize_for_tts(plain_text), 'transcript': text,
+                     'family_id': family, 'category': category,
                      'review_status': 'pending', 'usage': 'train_candidate'})
 
     for family in definitions['families']:
@@ -83,7 +84,8 @@ def prepare(root):
         'status': 'draft_text_only_not_full_vocabulary_coverage',
         'source_hashes': {name: hashlib.sha256(path.read_bytes()).hexdigest() for name, path in
                          [('vocabulary', vocab_path), ('definitions', definitions_path), ('config', config_path),
-                          ('orthography', root / 'data/definitions/orthography.json')]},
+                          ('orthography', root / 'data/definitions/orthography.json'),
+                          ('tashkeel', root / 'data/definitions/tts_tashkeel.json')]},
         'raw_entries': len(words), 'normalized_unique_entries': len(normalized),
         'prompt_count': len(rows), 'class_count_including_blank': len(tokens),
         'with_standalone_fi': sum('في' in text.split() for text in texts),
