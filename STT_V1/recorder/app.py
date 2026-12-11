@@ -1,4 +1,4 @@
-"""Anonymous Egyptian Arabic Voice Recorder connected to Google Drive."""
+"""مسجل الصوت المصري المجهول — متوافق مع الهاتف والكمبيوتر ومرتبط بجوجل درايف."""
 
 from __future__ import annotations
 
@@ -7,10 +7,18 @@ from pathlib import Path
 
 import streamlit as st
 
-from audio_utils import decode_base64_wav, normalize_wav_bytes
-from drive_storage import GoogleDriveStorage, LocalRecordingStorage, StorageBackend
-from prompts import PromptItem, load_prompts, select_next_prompt
-from timed_recorder import timed_recorder
+from audio_utils import ProcessedAudio, normalize_wav_bytes
+from drive_storage import (
+    ACCENT_REGIONS,
+    AGE_GROUPS,
+    ENVIRONMENTS,
+    GoogleDriveStorage,
+    LocalRecordingStorage,
+    MIC_DISTANCES,
+    SPEAKING_SPEEDS,
+    StorageBackend,
+)
+from prompts import BUCKET_LABELS_AR, PromptItem, load_prompts, select_next_prompt
 
 APP_DIR = Path(__file__).resolve().parent
 
@@ -34,11 +42,11 @@ def get_storage() -> tuple[StorageBackend, str | None]:
             return backend, None
         except Exception as exc:  # pragma: no cover - runtime credential check
             local = LocalRecordingStorage(APP_DIR / "local_recordings")
-            return local, f"Google Drive connection failed ({exc}); saving locally instead."
+            return local, f"تعذر الاتصال بجوجل درايف ({exc})؛ يتم الحفظ محلياً مؤقتاً."
 
     return (
         LocalRecordingStorage(APP_DIR / "local_recordings"),
-        "Google Drive secrets not configured yet; saving locally in recorder/local_recordings/.",
+        "إعدادات جوجل درايف غير مضافة بعد؛ يتم الحفظ محلياً في local_recordings/.",
     )
 
 
@@ -51,61 +59,207 @@ def _refresh_counts(storage: StorageBackend) -> Counter[str]:
     return st.session_state.recorded_counts
 
 
-def _pick_new_prompt(prompts: list[PromptItem], counts: Counter[str], mode: str) -> None:
+def _pick_new_prompt(
+    prompts: list[PromptItem],
+    counts: Counter[str],
+    bucket_filter: str = "all",
+) -> None:
     seen: set[str] = st.session_state.setdefault("seen_prompt_ids", set())
-    if len(seen) >= len(prompts):
-        seen.clear()
-    chosen = select_next_prompt(prompts, counts, session_seen_ids=seen, mode=mode)
+    pool = (
+        [p for p in prompts if p.collection_bucket == bucket_filter]
+        if bucket_filter != "all"
+        else [p for p in prompts if not p.is_non_speech]
+    )
+    if pool and all(p.prompt_id in seen for p in pool):
+        seen.difference_update({p.prompt_id for p in pool})
+    chosen = select_next_prompt(
+        prompts,
+        counts,
+        session_seen_ids=seen,
+        mode="balanced_random",
+        bucket_filter=bucket_filter,
+    )
     seen.add(chosen.prompt_id)
     st.session_state.current_prompt = chosen
-    st.session_state.last_processed_capture_id = None
-    st.session_state.pending_audio = None
+    st.session_state.rec_nonce = st.session_state.get("rec_nonce", 0) + 1
+
+
+def _save_and_advance(
+    storage: StorageBackend,
+    pending: ProcessedAudio,
+    prompt: PromptItem,
+    age_group: str,
+    accent_region: str,
+    speaking_speed: str,
+    mic_distance: str,
+    environment: str,
+    counts: Counter[str],
+    prompts: list[PromptItem],
+    bucket_filter: str,
+) -> None:
+    with st.spinner("جاري رفع وحفظ التسجيل..."):
+        storage.save_recording(
+            wav_bytes=pending.wav_bytes,
+            prompt_id=prompt.prompt_id,
+            sentence=prompt.prompt_text,
+            category=prompt.category,
+            age_group=age_group,
+            duration_sec=pending.duration_sec,
+            sample_rate_hz=pending.sample_rate_hz,
+            actual_transcript=prompt.transcript,
+            transcript=prompt.transcript,
+            collection_bucket=prompt.collection_bucket,
+            accent_region=accent_region,
+            speaking_speed=speaking_speed,
+            mic_distance=mic_distance,
+            environment=environment,
+            is_non_speech=prompt.is_non_speech,
+            proposed_split=prompt.proposed_split,
+        )
+    counts[prompt.prompt_id] += 1
+    st.session_state.session_saved_count = st.session_state.get("session_saved_count", 0) + 1
+    st.session_state.last_saved_msg = "✅ تم حفظ التسجيل بنجاح! شكراً لمشاركتك."
+    _pick_new_prompt(prompts, counts, bucket_filter=bucket_filter)
+    st.rerun()
 
 
 def main() -> None:
     st.set_page_config(
-        page_title="Egyptian Arabic Voice Recorder",
+        page_title="مسجل الصوت المصري",
         page_icon="🎙️",
         layout="centered",
+        initial_sidebar_state="collapsed",
     )
 
     st.markdown(
         """
         <style>
+        .block-container {
+            padding-top: 0.75rem !important;
+            padding-bottom: 1.25rem !important;
+            max-width: 640px;
+        }
+        h1, .privacy-note, .bucket-badge,
+        div[data-testid="stMarkdownContainer"],
+        div[data-testid="stAlert"],
+        div[data-testid="stButtonGroup"],
+        div[data-testid="stCaptionContainer"],
+        div[data-testid="stSelectbox"],
+        div[data-testid="stAudioInput"] > label {
+            direction: rtl;
+            text-align: right;
+        }
+        h1 {
+            text-align: center !important;
+            font-size: 1.5rem !important;
+            margin: 0 0 0.15rem 0 !important;
+            padding: 0 !important;
+        }
+        /* Keep audio waveform & playback timeline left-to-right on phones and Windows */
+        div[data-testid="stAudioInput"] > div,
+        audio {
+            direction: ltr !important;
+        }
+        div[data-testid="stAudioInput"] > div {
+            min-height: 76px !important;
+            padding: 10px 14px !important;
+            border: 2px solid rgba(239, 68, 68, 0.38) !important;
+            border-radius: 16px !important;
+            align-items: center !important;
+        }
+        button[data-testid="stAudioInputActionButton"] {
+            width: 56px !important;
+            height: 56px !important;
+            min-width: 56px !important;
+            min-height: 56px !important;
+            border-radius: 999px !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            transition: transform 0.1s ease, box-shadow 0.15s ease !important;
+        }
+        button[data-testid="stAudioInputActionButton"][aria-label="Record"] {
+            background-color: #ef4444 !important;
+            color: #ffffff !important;
+            box-shadow: 0 4px 16px rgba(239, 68, 68, 0.42) !important;
+        }
+        button[data-testid="stAudioInputActionButton"][aria-label="Stop recording"] {
+            background-color: #b91c1c !important;
+            color: #ffffff !important;
+            box-shadow: 0 0 0 6px rgba(239, 68, 68, 0.25) !important;
+        }
+        button[data-testid="stAudioInputActionButton"][aria-label="Play"],
+        button[data-testid="stAudioInputActionButton"][aria-label="Pause"] {
+            background-color: #2563eb !important;
+            color: #ffffff !important;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.32) !important;
+        }
+        button[data-testid="stAudioInputActionButton"] svg {
+            width: 28px !important;
+            height: 28px !important;
+        }
+        .privacy-note {
+            font-size: 0.85rem;
+            opacity: 0.82;
+            text-align: center !important;
+            margin-bottom: 0.5rem;
+        }
+        .bucket-badge {
+            display: inline-block;
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: rgba(37, 99, 235, 0.12);
+            color: #1d4ed8;
+            margin-bottom: 4px;
+        }
         .prompt-card {
             direction: rtl;
             text-align: center;
-            padding: 28px 20px;
-            margin: 12px 0 18px 0;
-            border-radius: 16px;
+            padding: 16px 14px;
+            margin: 4px 0 8px 0;
+            border-radius: 14px;
             border: 1px solid rgba(148, 163, 184, 0.35);
-            background: rgba(241, 245, 249, 0.75);
-            font-size: 2rem;
+            background: rgba(241, 245, 249, 0.8);
+            font-size: 1.65rem;
             font-weight: 700;
-            line-height: 1.55;
+            line-height: 1.5;
             color: #0f172a;
+        }
+        @media (max-width: 640px) {
+            .prompt-card {
+                font-size: 1.35rem;
+                padding: 14px 10px;
+            }
+            h1 {
+                font-size: 1.35rem !important;
+            }
         }
         @media (prefers-color-scheme: dark) {
             .prompt-card {
-                background: rgba(30, 41, 59, 0.75);
+                background: rgba(30, 41, 59, 0.8);
                 color: #f8fafc;
             }
+            .bucket-badge {
+                background: rgba(96, 165, 250, 0.18);
+                color: #93c5fd;
+            }
         }
-        .privacy-note {
-            font-size: 0.88rem;
-            opacity: 0.8;
-            text-align: center;
-            margin-bottom: 10px;
+        div[data-testid="stButton"] button {
+            min-height: 44px;
+            font-size: 0.98rem;
+            font-weight: 600;
         }
         </style>
         """,
         unsafe_allow_html=True,
     )
 
-    st.title("🎙️ Anonymous Egyptian Voice Recorder")
+    st.title("🎙️ مسجل الصوت المصري")
     st.markdown(
         '<div class="privacy-note">'
-        "No sign-in and no personal data collected — only the audio clip, timestamp, and random ID are saved."
+        "مجهول تماماً بدون تسجيل دخول — نجمع صوتك بصيغة طبيعية لبناء موديل تعرّف صوتي مصري."
         "</div>",
         unsafe_allow_html=True,
     )
@@ -114,162 +268,170 @@ def main() -> None:
     storage, storage_notice = get_storage()
     counts = _refresh_counts(storage)
 
-    with st.sidebar:
-        st.header("Recording Settings")
-        duration_sec = st.select_slider(
-            "Auto-stop duration (seconds)",
-            options=[3.0, 3.5, 4.0],
-            value=4.0,
-        )
-        sampling_mode = st.radio(
-            "Sentence selection",
-            options=["balanced_random", "pure_random"],
-            format_func=lambda m: (
-                "Balanced Random (prioritizes unrecorded)"
-                if m == "balanced_random"
-                else "Pure Random"
-            ),
-            index=0,
-        )
-        auto_save = st.checkbox(
-            "Auto-save & advance after recording",
-            value=False,
-            help="When enabled, valid clips upload automatically and jump to the next sentence.",
-        )
-        use_fallback_mic = st.checkbox(
-            "Use manual Start/Stop mic fallback",
-            value=False,
-            help="Enable if your browser blocks the timed recorder microphone permission.",
-        )
+    selected_age_group: str | None = st.pills(
+        "اختر الفئة العمرية:",
+        options=list(AGE_GROUPS.keys()),
+        selection_mode="single",
+        default=None,
+        width="stretch",
+        key="selected_age_group",
+    )
 
-        st.divider()
+    available_buckets = ["all"] + [
+        b for b in BUCKET_LABELS_AR if b != "all" and any(p.collection_bucket == b for p in prompts)
+    ]
+
+    with st.sidebar:
+        st.header("إحصائيات المساهمة")
         session_saved = st.session_state.get("session_saved_count", 0)
         covered_prompts = sum(1 for p in prompts if counts.get(p.prompt_id, 0) > 0)
-        st.metric("Saved in this session", session_saved)
-        st.metric("Sentences covered", f"{covered_prompts} / {len(prompts)}")
-        st.caption(f"Storage mode: `{storage.mode_name}`")
+        st.metric("تسجيلاتك في هذه الجلسة", session_saved)
+        st.metric("الجمل المسجلة", f"{covered_prompts} / {len(prompts)}")
+        st.divider()
+        st.subheader("تصفية نوع الجمل")
+        chosen_bucket = st.selectbox(
+            "اختر نوع التسجيل:",
+            options=available_buckets,
+            format_func=lambda k: BUCKET_LABELS_AR.get(k, k),
+            key="bucket_filter",
+        )
         if storage_notice:
             st.info(storage_notice)
 
+    bucket_filter = st.session_state.get("bucket_filter", "all")
+    if st.session_state.get("active_bucket_filter") != bucket_filter:
+        st.session_state.active_bucket_filter = bucket_filter
+        _pick_new_prompt(prompts, counts, bucket_filter=bucket_filter)
+
     if "current_prompt" not in st.session_state:
-        _pick_new_prompt(prompts, counts, sampling_mode)
+        _pick_new_prompt(prompts, counts, bucket_filter=bucket_filter)
 
     prompt: PromptItem = st.session_state.current_prompt
+    rec_nonce: int = st.session_state.get("rec_nonce", 0)
 
+    badge_text = BUCKET_LABELS_AR.get(prompt.collection_bucket, prompt.collection_bucket)
+    st.markdown(f'<div style="text-align:center;"><span class="bucket-badge">{badge_text}</span></div>', unsafe_allow_html=True)
     st.markdown(
         f'<div class="prompt-card" lang="ar" dir="rtl">{prompt.prompt_text}</div>',
         unsafe_allow_html=True,
     )
 
-    col_skip, col_info = st.columns([1, 2])
+    col_skip, col_info = st.columns([1, 1])
     with col_skip:
-        if st.button("🔀 Skip / New Sentence", use_container_width=True):
-            _pick_new_prompt(prompts, counts, sampling_mode)
+        if st.button("🔀 جملة أخرى", use_container_width=True):
+            _pick_new_prompt(prompts, counts, bucket_filter=bucket_filter)
             st.rerun()
     with col_info:
         existing_n = counts.get(prompt.prompt_id, 0)
-        st.caption(
-            f"Prompt ID: `{prompt.prompt_id}` · Category: `{prompt.category}` · Existing takes: **{existing_n}**"
-        )
+        st.caption(f"التسجيلات السابقة للعنصر: **{existing_n}**")
+
+    with st.expander("⚙️ سياق التسجيل (اختياري — لتحسين تنوع اللهجة والمسافة والسرعة)"):
+        c1, c2 = st.columns(2)
+        with c1:
+            accent_region = st.selectbox(
+                "اللهجة / المنطقة:",
+                options=list(ACCENT_REGIONS.keys()),
+                index=0,
+                key="accent_region",
+            )
+            mic_distance = st.selectbox(
+                "بُعد الميكروفون:",
+                options=list(MIC_DISTANCES.keys()),
+                index=0,
+                key="mic_distance",
+            )
+        with c2:
+            speaking_speed = st.selectbox(
+                "سرعة الكلام:",
+                options=list(SPEAKING_SPEEDS.keys()),
+                index=0,
+                key="speaking_speed",
+            )
+            environment = st.selectbox(
+                "بيئة التسجيل:",
+                options=list(ENVIRONMENTS.keys()),
+                index=0,
+                key="environment",
+            )
 
     if st.session_state.get("last_saved_msg"):
         st.success(st.session_state.pop("last_saved_msg"))
 
-    # Capture audio either via timed auto-stop component or standard manual mic input.
-    if not use_fallback_mic:
-        capture = timed_recorder(
-            prompt_id=prompt.prompt_id,
-            duration_sec=duration_sec,
-            key=f"rec_{prompt.prompt_id}",
-        )
-        if isinstance(capture, dict) and capture.get("wav_b64"):
-            capture_id = capture.get("capture_id")
-            if capture_id != st.session_state.get("last_processed_capture_id"):
-                st.session_state.last_processed_capture_id = capture_id
-                try:
-                    processed = decode_base64_wav(capture["wav_b64"])
-                    st.session_state.pending_audio = processed
-                except Exception as exc:
-                    st.error(f"Could not decode recording: {exc}")
-                    st.session_state.pending_audio = None
-    else:
-        uploaded_mic = st.audio_input(
-            "Record the sentence manually, then click Stop",
-            key=f"fallback_mic_{prompt.prompt_id}",
-        )
-        if uploaded_mic is not None:
-            raw_bytes = uploaded_mic.getvalue()
-            capture_id = f"fb_{prompt.prompt_id}_{len(raw_bytes)}"
-            if capture_id != st.session_state.get("last_processed_capture_id"):
-                st.session_state.last_processed_capture_id = capture_id
-                try:
-                    st.session_state.pending_audio = normalize_wav_bytes(raw_bytes)
-                except Exception as exc:
-                    st.error(f"Could not read audio: {exc}")
-                    st.session_state.pending_audio = None
+    if selected_age_group is None:
+        st.info("👆 اختر الفئة العمرية بالأعلى أولاً لتفعيل التسجيل.")
+        return
 
-    pending = st.session_state.get("pending_audio")
+    instruction_text = (
+        "1️⃣ اضغط الميكروفون لتسجيل الصمت/الضوضاء المطلوبة · 2️⃣ إيقاف · 3️⃣ حفظ"
+        if prompt.is_non_speech
+        else "1️⃣ اضغط الميكروفون للتسجيل بصوتك الطبيعي · 2️⃣ اضغط إيقاف · 3️⃣ اضغط حفظ أو حذف"
+    )
+    audio_file = st.audio_input(
+        instruction_text,
+        sample_rate=16000,
+        key=f"mic_{prompt.prompt_id}_{rec_nonce}",
+    )
+
+    pending: ProcessedAudio | None = None
+    decode_error: str | None = None
+    if audio_file is not None:
+        try:
+            pending = normalize_wav_bytes(audio_file.getvalue())
+        except Exception as exc:
+            decode_error = str(exc)
+
+    save_col, discard_col = st.columns(2)
+    with save_col:
+        save_clicked = st.button(
+            "✅ حفظ والانتقال للجملة التالية",
+            type="primary",
+            disabled=(pending is None),
+            use_container_width=True,
+        )
+    with discard_col:
+        discard_clicked = st.button(
+            "🗑️ حذف وإعادة التسجيل",
+            disabled=(audio_file is None),
+            use_container_width=True,
+        )
+
+    if discard_clicked:
+        st.session_state.rec_nonce = rec_nonce + 1
+        st.rerun()
+
+    if decode_error:
+        st.error(f"تعذر قراءة التسجيل ({decode_error}). اضغط حذف وحاول مرة أخرى.")
+        return
+
     if pending is not None:
-        if pending.is_too_short:
-            st.warning(f"Recording is very short ({pending.duration_sec:.2f}s). Please record again.")
-        elif pending.is_too_quiet:
-            st.warning("Recording looks almost silent — check your microphone or speak closer.")
-        elif pending.is_clipped:
-            st.warning("Audio clipped slightly; consider speaking slightly softer or farther from the mic.")
-
-        is_valid = not pending.is_too_short and not pending.is_too_quiet
-
-        if auto_save and is_valid:
-            with st.spinner("Saving recording..."):
-                saved = storage.save_recording(
-                    wav_bytes=pending.wav_bytes,
-                    prompt_id=prompt.prompt_id,
-                    sentence=prompt.prompt_text,
-                    category=prompt.category,
-                    duration_sec=pending.duration_sec,
-                    sample_rate_hz=pending.sample_rate_hz,
+        if save_clicked:
+            if pending.is_too_short:
+                st.error("التسجيل قصير جداً للحفظ. من فضلك أعد التسجيل.")
+            else:
+                _save_and_advance(
+                    storage=storage,
+                    pending=pending,
+                    prompt=prompt,
+                    age_group=selected_age_group,
+                    accent_region=accent_region,
+                    speaking_speed=speaking_speed,
+                    mic_distance=mic_distance,
+                    environment=environment,
+                    counts=counts,
+                    prompts=prompts,
+                    bucket_filter=bucket_filter,
                 )
-            counts[prompt.prompt_id] += 1
-            st.session_state.session_saved_count = st.session_state.get("session_saved_count", 0) + 1
-            st.session_state.last_saved_msg = (
-                f"Saved `{saved.audio_filename}` ({pending.duration_sec:.1f}s) to {saved.storage_mode}."
-            )
-            _pick_new_prompt(prompts, counts, sampling_mode)
-            st.rerun()
 
-        st.audio(pending.wav_bytes, format="audio/wav")
-        st.caption(
-            f"Format: 16,000 Hz · Mono · 16-bit PCM WAV · Duration: {pending.duration_sec:.2f}s"
-        )
-
-        save_col, discard_col = st.columns([2, 1])
-        with save_col:
-            if st.button("✅ Save & Next Sentence", type="primary", use_container_width=True):
-                if pending.is_too_short:
-                    st.error("Clip is too short to save. Please re-record.")
-                else:
-                    with st.spinner("Uploading recording..."):
-                        saved = storage.save_recording(
-                            wav_bytes=pending.wav_bytes,
-                            prompt_id=prompt.prompt_id,
-                            sentence=prompt.prompt_text,
-                            category=prompt.category,
-                            duration_sec=pending.duration_sec,
-                            sample_rate_hz=pending.sample_rate_hz,
-                        )
-                    counts[prompt.prompt_id] += 1
-                    st.session_state.session_saved_count = (
-                        st.session_state.get("session_saved_count", 0) + 1
-                    )
-                    st.session_state.last_saved_msg = (
-                        f"Saved `{saved.audio_filename}` ({pending.duration_sec:.1f}s) to {saved.storage_mode}."
-                    )
-                    _pick_new_prompt(prompts, counts, sampling_mode)
-                    st.rerun()
-        with discard_col:
-            if st.button("🗑️ Discard", use_container_width=True):
-                st.session_state.pending_audio = None
-                st.rerun()
+        if pending.is_too_short:
+            st.warning(f"التسجيل قصير جداً ({pending.duration_sec:.2f} ثانية). يفضل إعادة التسجيل.")
+        elif prompt.is_non_speech:
+            st.caption(f"مدة تسجيل الصمت/الضوضاء (VAD): {pending.duration_sec:.2f} ثانية — جاهز للحفظ.")
+        elif pending.is_too_quiet:
+            st.warning("الصوت منخفض جداً أو صامت — تأكد من الميكروفون واقترب قليلاً.")
+        elif pending.is_clipped:
+            st.warning("الصوت مرتفع جداً وقد يحتوي على تشويش بسيط.")
+        else:
+            st.caption(f"مدة التسجيل: {pending.duration_sec:.2f} ثانية — جاهز للحفظ.")
 
 
 if __name__ == "__main__":

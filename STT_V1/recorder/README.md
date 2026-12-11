@@ -4,11 +4,13 @@ A minimal, anonymous Streamlit web app for collecting real Egyptian Arabic voice
 
 ## Features
 
+- **Mobile-first Arabic RTL UI:** Responsive layout with native `st.audio_input` (no nested iframe mic issues on iOS Safari / Android Chrome) and touch-friendly buttons.
 - **Completely anonymous:** No sign-in, no names, no speaker IDs, no personal metadata collected.
-- **3–4 second auto-stop recorder:** One click starts a timed recording (3.0s / 3.5s / 4.0s) with a live timer and level meter, encoding directly to 16 kHz mono 16-bit PCM `.wav` (plus a manual `st.audio_input` fallback toggle).
-- **Balanced random sentence viewer:** Prioritizes under-recorded sentences randomly and avoids repeating sentences within a session (with a Pure Random option and Skip button).
-- **Google Drive folder + CSV sync:** Saves `{YYYYMMDD_HHMMSS}_{unique_id}.wav` in your configured Drive folder and updates `recordings.csv` with `recording_id`, `date_utc`, `audio_filename`, `drive_file_id`, `prompt_id`, `sentence`, `category`, `duration_sec`, and `sample_rate_hz`.
-- **Local fallback:** If `.streamlit/secrets.toml` is not configured, saves locally under `recorder/local_recordings/` for easy testing.
+- **Anonymous metadata selectors:** Single-tap age pills (`أقل من 20`, `20`, `30`, `40`, `50`, `60+`) embedded directly in `recording_id` / `.wav` filenames (`{YYYYMMDD_HHMMSS}_age{tag}_{uid}.wav`), plus optional anonymous acoustic metadata (`accent_region`, `speaking_speed`, `mic_distance`, `environment`) in `recordings.csv` for balanced dataset stratification.
+- **Manual Start / Stop & Save / Discard:** Native mobile-compatible Start/Stop recording at 16 kHz normalized to 16 kHz mono 16-bit PCM `.wav`, followed by playback and explicit `حفظ والانتقال للجملة التالية` or `حذف وإعادة التسجيل`.
+- **Bucket-aware balanced sentence viewer:** Balances recordings across the 7 Egyptian speech buckets (`smart_home_commands`, `general_egyptian`, `negation_self_correction`, `numbers_timing_queries`, `routines_care_emergency`, `confirmations_short`, `individual_words`) plus a dedicated `vad_non_speech` mode for silence and background-noise collection, always prioritizing under-recorded prompts and displaying clean un-diacritized `prompt_text`.
+- **Google Drive folder + CSV sync:** Saves `{YYYYMMDD_HHMMSS}_age{tag}_{uid}.wav` in your configured Drive folder (`1ArRAv2pTnX3ss3XzkTDjSrtBtww-vN5s`) and updates `recordings.csv` with `recording_id`, `age_group`, `accent_region`, `speaking_speed`, `mic_distance`, `environment`, `date_utc`, `audio_filename`, `drive_file_id`, `prompt_id`, `sentence`, `actual_transcript`, `transcript`, `category`, `collection_bucket`, `is_non_speech`, `proposed_split`, `duration_sec`, and `sample_rate_hz`.
+- **Local fallback:** If `.streamlit/secrets.toml` is not configured, saves locally under `local_recordings/` for easy testing.
 
 ## Quick Local Run
 

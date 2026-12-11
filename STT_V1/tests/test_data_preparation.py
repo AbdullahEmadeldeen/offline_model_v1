@@ -49,15 +49,65 @@ class DataPreparationTests(unittest.TestCase):
         tashkeel = json.loads((ROOT / 'data/definitions/tts_tashkeel.json').read_text(encoding='utf-8'))['tokens']
         for plain, diacritized in tashkeel.items():
             self.assertEqual(normalize_transcript(diacritized), plain)
-        rows, _, _ = prepare(ROOT)
+        rows, _, report = prepare(ROOT)
         for row in rows:
+            self.assertEqual(row['prompt_text'], normalize_transcript(row['prompt_text']))
+            self.assertEqual(canonicalize(row['actual_transcript']), row['transcript'])
             self.assertEqual(canonicalize(row['prompt_text']), row['transcript'])
-            for token in normalize_transcript(row['prompt_text']).split():
+            self.assertEqual(normalize_transcript(row['tts_text']), row['transcript'])
+            for token in row['transcript'].split():
                 self.assertIn(token, tashkeel)
-        prompts = {r['transcript']: r['prompt_text'] for r in rows}
-        self.assertEqual(prompts['شغل نور الصالة'], 'شَغَّل نُور الصَّالَة')
-        self.assertEqual(prompts['علي إضاءة نور الصالة'], 'عَلِّي إِضَاءَة نُور الصَّالَة')
-        self.assertEqual(prompts['قوي إضاءة نور الصالة'], 'قَوِّي إِضَاءَة نُور الصَّالَة')
+        self.assertEqual(report['missing_tts_tashkeel_tokens'], [])
+        by_transcript = {r['transcript']: r for r in rows}
+        self.assertEqual(by_transcript['شغل نور الصالة']['tts_text'], 'شَغَّل نُور الصَّالَة')
+        self.assertEqual(by_transcript['متشغلش نور الصالة']['tts_text'], 'مَتْشَغَّلْش نُور الصَّالَة')
+        self.assertEqual(by_transcript['شغل النور في الصالة']['tts_text'], 'شَغَّل النُّور فِي الصَّالَة')
+
+    def test_balanced_buckets_splits_phonetics_and_immutable_ids(self):
+        rows, _, report = prepare(ROOT)
+        self.assertEqual(len(rows), 1400)
+        self.assertEqual(report['vad_non_speech_prompt_count'], 16)
+        self.assertEqual(
+            report['bucket_counts'],
+            {
+                'confirmations_short': 140,
+                'general_egyptian': 280,
+                'individual_words': 70,
+                'negation_self_correction': 140,
+                'numbers_timing_queries': 140,
+                'routines_care_emergency': 140,
+                'smart_home_commands': 490,
+            },
+        )
+        self.assertEqual(report['uncovered_entries'], [])
+        self.assertEqual(report['encoder_uncovered_tokens'], [])
+        self.assertEqual(report['spelling_inconsistencies'], [])
+        self.assertEqual(report['word_frequency_stats']['vocab_entries_under_2_occurrences'], [])
+        self.assertEqual(report['phonetic_audit']['missing_arabic_letters'], [])
+        self.assertEqual(report['split_audit']['train_val_group_overlap'], 0)
+        self.assertEqual(report['split_audit']['train_test_group_overlap'], 0)
+        self.assertEqual(report['split_audit']['val_test_group_overlap'], 0)
+        self.assertEqual(report['split_audit']['tts_on_eval_leaks'], 0)
+
+        forbidden_nlu_keys = {
+            'target', 'action', 'device', 'room', 'intent',
+            'status', 'reason', 'installed', 'expected_json', 'valid',
+        }
+        for row in rows:
+            self.assertTrue(forbidden_nlu_keys.isdisjoint(row.keys()))
+
+        registry = json.loads((ROOT / 'data/definitions/prompt_id_registry.json').read_text(encoding='utf-8'))
+        matched_registry = 0
+        for row in rows:
+            expected_id = registry.get(row['transcript']) or registry.get(row['prompt_text'])
+            if expected_id is not None:
+                self.assertEqual(row['prompt_id'], expected_id)
+                matched_registry += 1
+        self.assertGreaterEqual(matched_registry, 100)
+        self.assertEqual(
+            next(r['prompt_id'] for r in rows if r['transcript'] == 'شغل النور في الصالة'),
+            'p_7011f94cb66206fa',
+        )
 
 
 if __name__ == '__main__':

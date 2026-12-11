@@ -17,54 +17,46 @@ The optional CLI is `python STT_V1/scripts/prepare_data.py` from repository root
 | Folder | Purpose |
 |---|---|
 | configs | Editable data settings |
-| data/definitions | Editable sentence templates and authored examples |
-| data/generated | Reproducible draft CSV, JSONL and alphabet |
+| data/definitions | Editable sentence templates, authored examples, VAD items and immutable ID registry |
+| data/generated | Reproducible balanced CSV/JSONL prompts, VAD set and character alphabet |
 | data/reviewed | Human-reviewed copies; never overwritten by generation |
+| data/auxiliary | Separated encoder-only noisy variants (`encoder_noisy_variants.jsonl`), excluded from STT training |
 | data/recordings.csv | Manifest header for future real recordings and TTS |
 | notebooks | Main interactive workflow |
-| src | Shared preparation functions |
+| src | Preparation, split/leakage checks, raw-preserving preprocessing, train-only augmentation and STT metrics |
 | scripts | Optional CLI wrappers |
-| reports | Counts, source hashes, missing entries and new words |
-| tests | Data integrity and meaning-preservation checks |
+| reports | Coverage summary markdown, data audit JSON, source hashes, missing checks and leakage checks |
+| tests | Data integrity, split/leakage, preprocessing/augmentation, metrics and meaning-preservation checks |
 | artifacts | Reserved for future checkpoints and TFLite exports |
 
-The current draft contains 3491 unique normalized prompts. The original
-364 vocabulary entries map through explicit spelling aliases to 341 canonical
-entries, all now represented in context. Raw-to-canonical mappings, new words and
-per-entry frequencies are reported in `reports/data_audit.json`. Coverage is not
-an accuracy claim and does not imply enough audio or balanced training data.
-Numeric templates are currently a large part of this review pool; do not synthesize
-the whole pool before reviewing category balance and real-user phrasing.
+The corpus contains **1,400 unique balanced speech prompts** plus **16 dedicated VAD silence/background/non-speech items** (`data/generated/vad_non_speech.*`):
+- `35%` (`490`) Smart-home commands (including valid, multi-command, and intentionally unrealistic/unsupported edge commands)
+- `20%` (`280`) General Egyptian daily conversation & spontaneous/dialect speech
+- `10%` (`140`) Negation & self-correction pairs (trailing `-ش` minimal pairs & mid-utterance repairs)
+- `10%` (`140`) Numbers, fractions, timing & queries (written as spoken Arabic words)
+- `10%` (`140`) Routines, presence, care & emergency phrases
+- `10%` (`140`) Confirmations & short phrases
+- `5%` (`70`) Individual words & critical acoustic confusions
 
-Device/room bindings replace unrestricted Cartesian products. BELL, numbered
-rooms, all supported levels and AC temperatures, verbs and object pronouns are
-included. Binding defaults derive from the mock installation matrix; they are not
-STT validity rules. Unsupported/incomplete utterances still have literal transcripts.
-`prompt_text` is the proposed reading, `transcript` its canonical spelling. Actual
-recordings must be transcribed/reviewed against audio, not assumed to match prompts.
-See `data/definitions/orthography.json` for explicit aliases; no global ya/ha folding
-or substitution between pronounced lexical variants is used.
+The original 364 vocabulary entries map through explicit spelling aliases (`data/definitions/orthography.json`) to 341 canonical entries, and all 341 canonical STT entries plus all 337 non-digit encoder vocabulary tokens appear >= 2 times in natural acoustic context. Every generated row keeps four distinct text columns:
+- `prompt_text`: Clean Egyptian text without heavy tashkeel for human speakers.
+- `tts_text`: Reviewed Egyptian diacritized text for synthetic speech generation (`train` split only when `tts_allowed=true`).
+- `actual_transcript`: Verbatim expected transcription of what was spoken.
+- `transcript`: Canonical CTC training target.
 
-Use mixed real Egyptian speech and supplemental TTS for training. Validation and
-test must be real-only, speaker-disjoint, with separately authored utterances too.
-See `data/README.md` for transcription and recording requirements.
+Existing `prompt_id` values are preserved immutably via `data/definitions/prompt_id_registry.json`. Raw-to-canonical mappings, per-token counts, phonetic coverage, duplicate checks, spelling consistency checks and split audits are written to `reports/data_audit.json` and `reports/coverage_report.md`.
 
-## Model direction
+Use mixed real Egyptian speech, supplemental TTS and public speech only in `train`. `val` and `test` must stay 100% real human audio, speaker-disjoint, parent-recording-disjoint and include held-out `unseen_eval` sentences (`tts_allowed=false`). `split_and_leakage.py` enforces this contract. See `data/README.md` for transcription and recording requirements.
 
-Confirmed family: six-block temporal Depthwise Separable CNN + character CTC.
-Planned path: TensorFlow/Keras training in notebooks, INT8 TFLite export, then
-TensorFlow Lite Micro on ESP32-S3. Operator compatibility and memory/latency must
-be validated on hardware. No TensorFlow model/export has been implemented yet.
-`src/model.py` and `scripts/check_model.py` are the earlier three-block PyTorch
-prototype only; the data notebook does not import them. They are not the agreed
-training/deployment implementation.
+## Model & Pipeline Direction
+
+The dataset, 16 kHz mono PCM16 preprocessing (`audio_preprocessing.py`, raw-preserving), train-only waveform/SpecAugment augmentation (`audio_augmentation.py`) and STT-only evaluation metrics (`evaluation_metrics.py`: CER, WER, Sentence Accuracy, Negation Error Rate, Number Accuracy, Critical Word Accuracy and VAD Hallucination Rate) are modular and architecture-independent to support both DS-CNN + CTC (ESP32-S3 TFLite Micro target) and Conformer-CTC without regenerating transcripts.
+`src/model.py` and `scripts/check_model.py` are the earlier three-block PyTorch prototype only; the data notebook does not import them.
 
 ## Verification
 
-Run `python -m unittest discover -s STT_V1/tests -v` from repository root.
-The draft alphabet currently has 36 classes including space and blank; freeze
-spelling conventions before training. Unknown transcript characters must later
-be flagged, never silently discarded.
+Run `python -m unittest discover -s STT_V1/tests -v` or `pytest STT_V1/tests STT_V1/recorder/tests` from repository root.
+The generated character alphabet currently has 38 classes (`<blank>`, space, and 36 Arabic letters). Unknown transcript characters must always be flagged, never silently discarded.
 
 The old `data/preparation/` files are the superseded 70-sentence pilot, retained
 for reference only. Use `data/generated/` for the current drafts.

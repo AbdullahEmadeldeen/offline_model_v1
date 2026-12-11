@@ -1,8 +1,37 @@
 {
   "seed": 42,
+  "target_speech_prompts": 1400,
   "max_prompts_per_family": 100000,
+  "bucket_quotas": {
+    "smart_home_commands": 490,
+    "general_egyptian": 280,
+    "negation_self_correction": 140,
+    "numbers_timing_queries": 140,
+    "routines_care_emergency": 140,
+    "confirmations_short": 140,
+    "individual_words": 70
+  },
+  "split_ratios": {
+    "train": 0.8,
+    "val": 0.1,
+    "test": 0.1
+  },
+  "unseen_eval_fraction_of_eval": 0.5,
   "vocabulary_path": "../data/stt/v1/words_to_select.json",
   "definitions_path": "data/definitions/prompt_templates.json",
+  "vad_definitions_path": "data/definitions/vad_non_speech.json",
+  "registry_path": "data/definitions/prompt_id_registry.json",
+  "encoder_reference_paths": {
+    "lexicon": "../data/definitions/lexicon.yaml",
+    "templates": "../data/definitions/templates.yaml",
+    "negative_templates": "../data/definitions/negative_templates.yaml",
+    "generated_splits": [
+      "../data/generated/train.jsonl",
+      "../data/generated/val.jsonl",
+      "../data/generated/test.jsonl"
+    ],
+    "challenge_dir": "../data/challenge"
+  },
   "audio": {
     "sample_rate_hz": 16000,
     "channels": 1,
@@ -10,11 +39,12 @@
   },
   "sources": [
     "real",
-    "tts"
+    "tts",
+    "public"
   ],
   "evaluation_sources": [
     "real"
   ],
-  "split_policy": "speaker_disjoint_and_original_recording_disjoint",
-  "status": "text_review_only"
+  "split_policy": "speaker_disjoint_and_parent_recording_disjoint",
+  "status": "stt_final_collection_ready"
 }

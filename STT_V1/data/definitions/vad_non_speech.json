@@ -1,0 +1,118 @@
+{
+  "version": "vad-non-speech-v1",
+  "note": "Silence, ambient noise, and non-speech recordings for VAD evaluation and CTC hallucination testing. Target transcript is always empty string.",
+  "items": [
+    {
+      "prompt_id": "vad_silence_quiet_3s",
+      "prompt_text": "[صمت تام — اسكت لمدة ٣ إلى ٥ ثواني في مكان هادئ]",
+      "vad_label": "silence",
+      "category": "vad_silence",
+      "duration_hint_sec": "3-5"
+    },
+    {
+      "prompt_id": "vad_silence_room_tone",
+      "prompt_text": "[صمت الغرفة الطبيعي — بدون أي كلام لمدة ٤ ثواني]",
+      "vad_label": "silence",
+      "category": "vad_silence",
+      "duration_hint_sec": "4"
+    },
+    {
+      "prompt_id": "vad_silence_mic_close",
+      "prompt_text": "[صمت مع تقريب الميكروفون — نفس هادئ فقط بدون كلام]",
+      "vad_label": "silence",
+      "category": "vad_silence",
+      "duration_hint_sec": "3-4"
+    },
+    {
+      "prompt_id": "vad_noise_fan_running",
+      "prompt_text": "[ضوضاء خلفية — صوت المروحة أو التكييف بدون كلام]",
+      "vad_label": "noise",
+      "category": "vad_ambient_noise",
+      "duration_hint_sec": "4-6"
+    },
+    {
+      "prompt_id": "vad_noise_ac_hum",
+      "prompt_text": "[ضوضاء خلفية — صوت هواء أو موتور ثلاجة في الخلفية]",
+      "vad_label": "noise",
+      "category": "vad_ambient_noise",
+      "duration_hint_sec": "4-6"
+    },
+    {
+      "prompt_id": "vad_noise_tv_background",
+      "prompt_text": "[ضوضاء خلفية — صوت تلفزيون أو فيديو بعيد بدون توجيه أمر]",
+      "vad_label": "noise",
+      "category": "vad_ambient_noise",
+      "duration_hint_sec": "4-6"
+    },
+    {
+      "prompt_id": "vad_noise_street_window",
+      "prompt_text": "[ضوضاء خلفية — صوت شارع أو سيارات من الشباك بدون كلام]",
+      "vad_label": "noise",
+      "category": "vad_ambient_noise",
+      "duration_hint_sec": "4-6"
+    },
+    {
+      "prompt_id": "vad_noise_kitchen_water",
+      "prompt_text": "[ضوضاء خلفية — صوت مياه أو حركة في المطبخ بدون كلام]",
+      "vad_label": "noise",
+      "category": "vad_ambient_noise",
+      "duration_hint_sec": "4-6"
+    },
+    {
+      "prompt_id": "vad_nonspeech_cough",
+      "prompt_text": "[غير كلامي — كحة خفيفة أو تنحنح بدون أي كلمات]",
+      "vad_label": "non_speech",
+      "category": "vad_non_speech_vocal",
+      "duration_hint_sec": "2-4"
+    },
+    {
+      "prompt_id": "vad_nonspeech_sigh_breath",
+      "prompt_text": "[غير كلامي — تنهيدة أو نفس مسموع بدون كلمات]",
+      "vad_label": "non_speech",
+      "category": "vad_non_speech_vocal",
+      "duration_hint_sec": "2-4"
+    },
+    {
+      "prompt_id": "vad_nonspeech_laugh",
+      "prompt_text": "[غير كلامي — ضحكة طبيعية بدون كلمات]",
+      "vad_label": "non_speech",
+      "category": "vad_non_speech_vocal",
+      "duration_hint_sec": "2-4"
+    },
+    {
+      "prompt_id": "vad_nonspeech_clap_tap",
+      "prompt_text": "[غير كلامي — تسقيفة أو خبطة خفيفة على المكتب]",
+      "vad_label": "non_speech",
+      "category": "vad_non_speech_event",
+      "duration_hint_sec": "2-4"
+    },
+    {
+      "prompt_id": "vad_nonspeech_door_keys",
+      "prompt_text": "[غير كلامي — صوت مفاتيح أو قفل باب أو تحريك كرسي]",
+      "vad_label": "non_speech",
+      "category": "vad_non_speech_event",
+      "duration_hint_sec": "3-5"
+    },
+    {
+      "prompt_id": "vad_nonspeech_keyboard_mouse",
+      "prompt_text": "[غير كلامي — صوت كتابة على الكيبورد أو الموبايل]",
+      "vad_label": "non_speech",
+      "category": "vad_non_speech_event",
+      "duration_hint_sec": "3-5"
+    },
+    {
+      "prompt_id": "vad_nonspeech_distant_chatter",
+      "prompt_text": "[غير كلامي — همهمة أو كلام جانبي بعيد غير موجه للجهاز]",
+      "vad_label": "non_speech",
+      "category": "vad_non_speech_background",
+      "duration_hint_sec": "4-6"
+    },
+    {
+      "prompt_id": "vad_nonspeech_mic_rustle",
+      "prompt_text": "[غير كلامي — لمس الميكروفون أو احتكاك بسيط]",
+      "vad_label": "non_speech",
+      "category": "vad_non_speech_event",
+      "duration_hint_sec": "2-4"
+    }
+  ]
+}

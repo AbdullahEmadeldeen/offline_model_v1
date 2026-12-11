@@ -83,9 +83,10 @@ def generate(root, selected, loaded):
     output.mkdir(parents=True, exist_ok=True)
     for index, row in enumerate(selected):
         seed = 42 + index
+        tts_input = row.get('tts_text') or row['prompt_text']
         identity = {**metadata, 'settings': settings, 'seed': seed,
                     'prompt_id': row['prompt_id'], 'prompt_text': row['prompt_text'],
-                    'transcript': row['transcript'],
+                    'tts_text': tts_input, 'transcript': row['transcript'],
                     'coqui_version': importlib.metadata.version('coqui-tts'), 'torch_version': torch.__version__}
         rid = hashlib.sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()[:20]
         sidecar = output / f'{rid}.json'
@@ -101,7 +102,7 @@ def generate(root, selected, loaded):
             raise FileExistsError(f'Incomplete output requires inspection: {rid}')
         torch.manual_seed(seed)
         with torch.inference_mode():
-            result = model.inference(text=row['prompt_text'], gpt_cond_latent=conditioning,
+            result = model.inference(text=tts_input, gpt_cond_latent=conditioning,
                                      speaker_embedding=speaker, **settings)
         samples = np.asarray(result['wav'], dtype=np.float32).reshape(-1)
         if not samples.size or not np.isfinite(samples).all():

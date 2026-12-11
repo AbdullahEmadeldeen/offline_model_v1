@@ -133,8 +133,10 @@ async def synthesize_audition(root, rows, config):
         for voice in config['voices']:
             if voice in unavailable_voices:
                 continue
+            tts_input = row.get('tts_text') or row['prompt_text']
             identity = {'prompt_id': row['prompt_id'], 'prompt_text': row['prompt_text'],
-                        'transcript': row['transcript'], 'voice': voice, 'rate': config['rate'],
+                        'tts_text': tts_input, 'transcript': row['transcript'],
+                        'voice': voice, 'rate': config['rate'],
                         'provider': 'edge-tts', 'provider_version': version}
             recording_id = hashlib.sha256(json.dumps(identity, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:20]
             sidecar = output / f'{recording_id}.json'
@@ -158,7 +160,7 @@ async def synthesize_audition(root, rows, config):
                 with tempfile.TemporaryDirectory(prefix='tts-sample-', dir=output) as temporary:
                     staged_mp3 = Path(temporary) / 'speech.mp3'
                     staged_wav = Path(temporary) / 'speech.wav'
-                    await download_speech(row['prompt_text'], voice, staged_mp3, config)
+                    await download_speech(tts_input, voice, staged_mp3, config)
                     quality = convert_to_wav(staged_mp3, staged_wav, ffmpeg)
                     staged_mp3.rename(mp3)
                     staged_wav.rename(wav)

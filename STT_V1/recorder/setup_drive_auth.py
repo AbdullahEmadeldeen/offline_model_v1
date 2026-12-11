@@ -49,9 +49,14 @@ def main() -> None:
         help="Path to OAuth Desktop Client JSON downloaded from Google Cloud Console.",
     )
     parser.add_argument(
+        "--folder-id",
+        default="1ArRAv2pTnX3ss3XzkTDjSrtBtww-vN5s",
+        help="Existing Google Drive folder ID (skips creating a new folder if set).",
+    )
+    parser.add_argument(
         "--folder-name",
         default="Egyptian_STT_Recordings",
-        help="Folder name to create or reuse in your Google Drive.",
+        help="Folder name to create or reuse if --folder-id is empty.",
     )
     parser.add_argument(
         "--csv-filename",
@@ -69,7 +74,7 @@ def main() -> None:
         )
 
     service = build("drive", "v3", credentials=creds, cache_discovery=False)
-    folder_id = get_or_create_folder(service, args.folder_name)
+    folder_id = args.folder_id.strip() or get_or_create_folder(service, args.folder_name)
 
     secrets_dir = Path(__file__).resolve().parent / ".streamlit"
     secrets_dir.mkdir(parents=True, exist_ok=True)

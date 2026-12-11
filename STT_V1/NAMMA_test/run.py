@@ -86,7 +86,8 @@ def generate_audio(rows):
             try:
                 torch.manual_seed(SEED)
                 with torch.inference_mode():
-                    wav = model.generate(row["prompt_text"], language_id="ar", audio_prompt_path=REFERENCE_AUDIO)
+                    tts_input = row.get("tts_text") or row["prompt_text"]
+                    wav = model.generate(tts_input, language_id="ar", audio_prompt_path=REFERENCE_AUDIO)
                 break
             except torch.cuda.OutOfMemoryError:
                 if device != "cuda" or not CPU_FALLBACK:

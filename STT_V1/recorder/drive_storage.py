@@ -14,15 +14,60 @@ from typing import Any, Mapping, Protocol
 
 CSV_FIELDNAMES = [
     "recording_id",
+    "age_group",
+    "accent_region",
+    "speaking_speed",
+    "mic_distance",
+    "environment",
     "date_utc",
     "audio_filename",
     "drive_file_id",
     "prompt_id",
     "sentence",
+    "actual_transcript",
+    "transcript",
     "category",
+    "collection_bucket",
+    "is_non_speech",
+    "proposed_split",
     "duration_sec",
     "sample_rate_hz",
 ]
+
+AGE_GROUPS = {
+    "أقل من 20": "lt20",
+    "20": "20",
+    "30": "30",
+    "40": "40",
+    "50": "50",
+    "60+": "60",
+}
+
+ACCENT_REGIONS = {
+    "القاهرة / الجيزة": "cairo_giza",
+    "إسكندرية / الساحل": "alexandria",
+    "الدلتا / بحري": "delta",
+    "الصعيد": "upper_egypt",
+    "أخرى / غير محدد": "unspecified",
+}
+
+SPEAKING_SPEEDS = {
+    "عادي": "normal",
+    "سريع": "fast",
+    "بطيء": "slow",
+}
+
+MIC_DISTANCES = {
+    "قريب (طبيعي)": "near",
+    "متوسط (1–2 متر)": "medium",
+    "بعيد (3+ متر)": "far",
+}
+
+ENVIRONMENTS = {
+    "هادئ": "quiet",
+    "دوشة خفيفة": "mild_noise",
+    "ضوضاء / خلفية": "noisy",
+}
 
 DRIVE_SCOPE = "https://www.googleapis.com/auth/drive"
 _GLOBAL_CSV_LOCK = threading.Lock()
@@ -31,6 +76,7 @@ _GLOBAL_CSV_LOCK = threading.Lock()
 @dataclass(frozen=True)
 class SavedRecording:
     recording_id: str
+    age_group: str
     date_utc: str
     audio_filename: str
     drive_file_id: str
@@ -52,20 +98,75 @@ class StorageBackend(Protocol):
         prompt_id: str,
         sentence: str,
         category: str,
+        age_group: str,
         duration_sec: float,
         sample_rate_hz: int,
+        actual_transcript: str = "",
+        transcript: str = "",
+        collection_bucket: str = "",
+        accent_region: str = "unspecified",
+        speaking_speed: str = "normal",
+        mic_distance: str = "near",
+        environment: str = "quiet",
+        is_non_speech: bool = False,
+        proposed_split: str = "train",
     ) -> SavedRecording: ...
 
 
-def build_recording_identity() -> tuple[str, str, str]:
-    """Return (recording_id, date_utc_iso, audio_filename) with zero user info."""
+def build_recording_identity(age_group: str) -> tuple[str, str, str, str]:
+    """Return (recording_id, age_tag, date_utc_iso, audio_filename) with zero user PII."""
+    age_tag = AGE_GROUPS.get(age_group, "unknown")
     now = datetime.now(timezone.utc)
     stamp = now.strftime("%Y%m%d_%H%M%S")
     uid = uuid.uuid4().hex[:12]
-    recording_id = f"{stamp}_{uid}"
+    recording_id = f"{stamp}_age{age_tag}_{uid}"
     date_utc = now.strftime("%Y-%m-%dT%H:%M:%SZ")
     audio_filename = f"{recording_id}.wav"
-    return recording_id, date_utc, audio_filename
+    return recording_id, age_tag, date_utc, audio_filename
+
+
+def _build_metadata_row(
+    recording_id: str,
+    age_tag: str,
+    date_utc: str,
+    audio_filename: str,
+    drive_file_id: str,
+    prompt_id: str,
+    sentence: str,
+    category: str,
+    duration_sec: float,
+    sample_rate_hz: int,
+    actual_transcript: str,
+    transcript: str,
+    collection_bucket: str,
+    accent_region: str,
+    speaking_speed: str,
+    mic_distance: str,
+    environment: str,
+    is_non_speech: bool,
+    proposed_split: str,
+) -> dict[str, str]:
+    return {
+        "recording_id": recording_id,
+        "age_group": age_tag,
+        "accent_region": ACCENT_REGIONS.get(accent_region, accent_region or "unspecified"),
+        "speaking_speed": SPEAKING_SPEEDS.get(speaking_speed, speaking_speed or "normal"),
+        "mic_distance": MIC_DISTANCES.get(mic_distance, mic_distance or "near"),
+        "environment": ENVIRONMENTS.get(environment, environment or "quiet"),
+        "date_utc": date_utc,
+        "audio_filename": audio_filename,
+        "drive_file_id": drive_file_id,
+        "prompt_id": prompt_id,
+        "sentence": sentence,
+        "actual_transcript": "" if is_non_speech else (actual_transcript or sentence),
+        "transcript": "" if is_non_speech else (transcript or sentence),
+        "category": category,
+        "collection_bucket": collection_bucket,
+        "is_non_speech": "true" if is_non_speech else "false",
+        "proposed_split": proposed_split,
+        "duration_sec": f"{duration_sec:.3f}",
+        "sample_rate_hz": str(sample_rate_hz),
+    }
 
 
 def _parse_csv_rows(csv_text: str) -> list[dict[str, str]]:
@@ -114,24 +215,44 @@ class LocalRecordingStorage:
         prompt_id: str,
         sentence: str,
         category: str,
+        age_group: str,
         duration_sec: float,
         sample_rate_hz: int,
+        actual_transcript: str = "",
+        transcript: str = "",
+        collection_bucket: str = "",
+        accent_region: str = "unspecified",
+        speaking_speed: str = "normal",
+        mic_distance: str = "near",
+        environment: str = "quiet",
+        is_non_speech: bool = False,
+        proposed_split: str = "train",
     ) -> SavedRecording:
-        recording_id, date_utc, audio_filename = build_recording_identity()
+        recording_id, age_tag, date_utc, audio_filename = build_recording_identity(age_group)
         audio_path = self.audio_dir / audio_filename
         audio_path.write_bytes(wav_bytes)
 
-        new_row = {
-            "recording_id": recording_id,
-            "date_utc": date_utc,
-            "audio_filename": audio_filename,
-            "drive_file_id": "",
-            "prompt_id": prompt_id,
-            "sentence": sentence,
-            "category": category,
-            "duration_sec": f"{duration_sec:.3f}",
-            "sample_rate_hz": str(sample_rate_hz),
-        }
+        new_row = _build_metadata_row(
+            recording_id=recording_id,
+            age_tag=age_tag,
+            date_utc=date_utc,
+            audio_filename=audio_filename,
+            drive_file_id="",
+            prompt_id=prompt_id,
+            sentence=sentence,
+            category=category,
+            duration_sec=duration_sec,
+            sample_rate_hz=sample_rate_hz,
+            actual_transcript=actual_transcript,
+            transcript=transcript,
+            collection_bucket=collection_bucket,
+            accent_region=accent_region,
+            speaking_speed=speaking_speed,
+            mic_distance=mic_distance,
+            environment=environment,
+            is_non_speech=is_non_speech,
+            proposed_split=proposed_split,
+        )
         with _GLOBAL_CSV_LOCK:
             rows = self._read_rows()
             rows.append(new_row)
@@ -139,6 +260,7 @@ class LocalRecordingStorage:
 
         return SavedRecording(
             recording_id=recording_id,
+            age_group=age_tag,
             date_utc=date_utc,
             audio_filename=audio_filename,
             drive_file_id="",
@@ -274,12 +396,22 @@ class GoogleDriveStorage:
         prompt_id: str,
         sentence: str,
         category: str,
+        age_group: str,
         duration_sec: float,
         sample_rate_hz: int,
+        actual_transcript: str = "",
+        transcript: str = "",
+        collection_bucket: str = "",
+        accent_region: str = "unspecified",
+        speaking_speed: str = "normal",
+        mic_distance: str = "near",
+        environment: str = "quiet",
+        is_non_speech: bool = False,
+        proposed_split: str = "train",
     ) -> SavedRecording:
         from googleapiclient.http import MediaIoBaseUpload
 
-        recording_id, date_utc, audio_filename = build_recording_identity()
+        recording_id, age_tag, date_utc, audio_filename = build_recording_identity(age_group)
         wav_media = MediaIoBaseUpload(
             io.BytesIO(wav_bytes), mimetype="audio/wav", resumable=False
         )
@@ -295,17 +427,27 @@ class GoogleDriveStorage:
         )
         drive_file_id = uploaded_wav["id"]
 
-        new_row = {
-            "recording_id": recording_id,
-            "date_utc": date_utc,
-            "audio_filename": audio_filename,
-            "drive_file_id": drive_file_id,
-            "prompt_id": prompt_id,
-            "sentence": sentence,
-            "category": category,
-            "duration_sec": f"{duration_sec:.3f}",
-            "sample_rate_hz": str(sample_rate_hz),
-        }
+        new_row = _build_metadata_row(
+            recording_id=recording_id,
+            age_tag=age_tag,
+            date_utc=date_utc,
+            audio_filename=audio_filename,
+            drive_file_id=drive_file_id,
+            prompt_id=prompt_id,
+            sentence=sentence,
+            category=category,
+            duration_sec=duration_sec,
+            sample_rate_hz=sample_rate_hz,
+            actual_transcript=actual_transcript,
+            transcript=transcript,
+            collection_bucket=collection_bucket,
+            accent_region=accent_region,
+            speaking_speed=speaking_speed,
+            mic_distance=mic_distance,
+            environment=environment,
+            is_non_speech=is_non_speech,
+            proposed_split=proposed_split,
+        )
 
         with _GLOBAL_CSV_LOCK:
             csv_id = self._find_csv_file_id()
@@ -332,6 +474,7 @@ class GoogleDriveStorage:
 
         return SavedRecording(
             recording_id=recording_id,
+            age_group=age_tag,
             date_utc=date_utc,
             audio_filename=audio_filename,
             drive_file_id=drive_file_id,

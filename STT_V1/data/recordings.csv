@@ -1,1 +1,1 @@
-recording_id,prompt_id,audio_path,transcript,speaker_id,source,tts_engine,tts_voice_id,session_id,parent_recording_id,split,review_status
+recording_id,prompt_id,audio_path,actual_transcript,transcript,speaker_id,age_group,accent_region,speaking_speed,mic_distance,environment,is_non_speech,collection_bucket,source,tts_engine,tts_voice_id,session_id,parent_recording_id,split,review_status

@@ -1,15 +1,17 @@
 {
-  "status": "draft_not_frozen",
+  "status": "reviewed_stt_alphabet_v2",
   "blank_id": 0,
   "space_id": 1,
-  "num_classes": 36,
+  "num_classes": 38,
   "tokens": [
     "<blank>",
     " ",
     "ء",
     "آ",
     "أ",
+    "ؤ",
     "إ",
+    "ئ",
     "ا",
     "ب",
     "ة",
@@ -41,5 +43,5 @@
     "ى",
     "ي"
   ],
-  "source": "selected vocabulary and draft prompts; review before training"
+  "source": "Egyptian Arabic STT final balanced corpus (digits written as spoken Arabic words)"
 }
