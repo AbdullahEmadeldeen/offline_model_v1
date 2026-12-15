@@ -1,6 +1,6 @@
 {
   "source": "STT_V1/prompts_revised.csv (training, tts_allowed only)",
-  "count": 7158,
-  "sha256": "eca55c9647ce8b8b1a992f1c7ab08ffe33770a0ac34b892df4372cef9d9d0772",
-  "source_sha256": "ef03810f45c21d6f625679cd3ad41fa7b9c0f77001fd75ea87e2628c3ef2a976"
+  "count": 2560,
+  "sha256": "1f42cfed02688a0f1975544985af80b65172c6e18cea029e38585f852565fb17",
+  "source_sha256": "a2c0c939a24fbff471b11294ddf674e0e395e4c05f8b3af5ee5fe254d9303c78"
 }

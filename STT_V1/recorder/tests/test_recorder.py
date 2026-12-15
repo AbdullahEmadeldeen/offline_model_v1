@@ -128,9 +128,9 @@ class ExtendedStorageMetadataTests(unittest.TestCase):
 class PromptSelectionTests(unittest.TestCase):
     def test_load_bundled_prompts(self) -> None:
         items = load_prompts(RECORDER_DIR / "prompts.csv")
-        self.assertEqual(len(items), 1400)
+        self.assertEqual(len(items), 3200)
         all_items = load_prompts(RECORDER_DIR / "prompts.csv", vad_csv_path=RECORDER_DIR / "vad_non_speech.csv")
-        self.assertEqual(len(all_items), 1416)
+        self.assertEqual(len(all_items), 3216)
         self.assertEqual(sum(1 for item in all_items if item.is_non_speech), 16)
 
     def test_bucket_filter_vad_and_balanced_bucket_parity(self) -> None:

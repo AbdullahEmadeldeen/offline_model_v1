@@ -1,15 +1,12 @@
 {
   "seed": 42,
-  "target_speech_prompts": 1400,
+  "target_speech_prompts": 3200,
   "max_prompts_per_family": 100000,
   "bucket_quotas": {
-    "smart_home_commands": 490,
-    "general_egyptian": 280,
-    "negation_self_correction": 140,
-    "numbers_timing_queries": 140,
-    "routines_care_emergency": 140,
-    "confirmations_short": 140,
-    "individual_words": 70
+    "smart_home_commands": 2240,
+    "negation_self_correction": 160,
+    "routines_care_emergency": 480,
+    "confirmations_short": 320
   },
   "split_ratios": {
     "train": 0.8,

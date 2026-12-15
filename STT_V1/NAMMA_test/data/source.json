@@ -1,5 +1,6 @@
 {
-  "source": "STT_V1\\data\\generated\\prompts_draft.jsonl (tts_allowed=true only)",
-  "count": 1122,
-  "sha256": "5918706a507e43ed33f0e4fa4a55535d1334e0335a1c62467d68eadf8aad2a91"
+  "source": "STT_V1/prompts_revised.csv (training, tts_allowed only)",
+  "count": 2560,
+  "sha256": "1f42cfed02688a0f1975544985af80b65172c6e18cea029e38585f852565fb17",
+  "source_sha256": "a2c0c939a24fbff471b11294ddf674e0e395e4c05f8b3af5ee5fe254d9303c78"
 }

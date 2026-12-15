@@ -1,48 +1,35 @@
-# Egyptian Arabic STT Final Dataset — Coverage & Integrity Report
+# Egyptian Arabic STT v2 Dataset — Coverage & Integrity Report
 
-- **Speech Prompts:** 1400
-- **VAD Non-Speech Prompts:** 16
-- **CTC Alphabet Classes (incl. `<blank>` & space):** 38
-- **Standalone `في` / Without Standalone `في`:** 253 / 1147
+- **Total Speech Prompts:** 3200
+- **Splits (80/10/10):** train=2560 (`tts_allowed=True`), val=320 (real-only), test=320 (real-only)
+- **Audio-Ready TTS File:** `STT_V1/NAMMA_colab/data/prompts_full.jsonl` (2560 diacritized prompts)
+- **Unique Spoken Tokens:** 373 (Total occurrences: 18670)
+- **Word Frequency Min / Median / Max:** 10 / 12 / 2043 (Singletons: 0, Tokens < 10: 0)
+- **Target Encoder Non-Digit Coverage:** 285 / 285 (100%)
 
-## 1. Bucket Balance (Target vs Actual)
-| Bucket | Count | Actual % | Target |
-|---|---:|---:|---:|
-| `confirmations_short` | 140 | 10.0% | 140 |
-| `general_egyptian` | 280 | 20.0% | 280 |
-| `individual_words` | 70 | 5.0% | 70 |
-| `negation_self_correction` | 140 | 10.0% | 140 |
-| `numbers_timing_queries` | 140 | 10.0% | 140 |
-| `routines_care_emergency` | 140 | 10.0% | 140 |
-| `smart_home_commands` | 490 | 35.0% | 490 |
+## Bucket Distribution
+| Bucket | Count | Share |
+|---|---:|---:|
+| `smart_home_commands` | 2240 | 70.0% |
+| `routines_care_emergency` | 480 | 15.0% |
+| `confirmations_short` | 320 | 10.0% |
+| `negation_self_correction` | 160 | 5.0% |
 
-## 2. Splits & Leakage Audit
-- **Split counts:** `{'test': 138, 'train': 1122, 'val': 140}`
-- **Unseen-eval real-only counts:** `{'test': 138, 'val': 140}`
-- **Split-group overlaps (train∩val / train∩test / val∩test):** `0 / 0 / 0`
-- **TTS leakage on held-out eval prompts:** `0`
-
-## 3. Vocabulary & Encoder Coverage
-- **`words_to_select.json` canonical coverage:** `341 / 341` (raw: `364 / 364`)
-- **Missing `words_to_select.json` entries:** `[]`
-- **Encoder non-digit vocabulary coverage:** `337 / 337`
-- **Missing encoder tokens:** `[]`
-- **Missing `tts_tashkeel.json` tokens:** `[]`
-
-## 4. Word Frequency & Imbalance Diagnostics
-- **Unique spoken tokens:** 1385
-- **Total word occurrences:** 6116
-- **Min / Median / Mean / P95 / Max:** 1 / 1 / 4.42 / 13 / 265
-- **Singletons (`count == 1`):** 757
-- **`words_to_select` entries with `< 2` prompts:** `0` -> `[]`
-
-## 5. Phonetic Coverage & Gaps
-- **Arabic letters covered:** `36 / 36`
-- **Missing Arabic letters:** `[]`
-
-## 6. Duplicates & Spelling Consistency
-- **Exact `prompt_text` duplicates:** `0`
-- **Canonical `transcript` duplicates:** `0`
-- **Prompt ID duplicates:** `0`
-- **Unintended spelling inconsistencies (`أ/إ/ا/ة/ه/ى/ي`):** `[]`
-- **Folded minimal-pair / near-duplicate groups (intentional contrasts):** `2`
+## Routines, Care & Emergency Families
+| Family | Prompts |
+|---|---:|
+| `care_akhadt_eldawa` | 24 |
+| `care_ana_tamam` | 24 |
+| `care_kwayes` | 24 |
+| `care_tamam` | 24 |
+| `care_tamam_akhadt_eldawa` | 27 |
+| `emergency_help` | 54 |
+| `routine_going_down` | 34 |
+| `routine_going_out` | 30 |
+| `routine_going_sleep` | 35 |
+| `routine_going_study` | 35 |
+| `routine_going_work` | 34 |
+| `routine_good_evening` | 35 |
+| `routine_good_morning` | 35 |
+| `routine_returned` | 33 |
+| `routine_woke_up` | 32 |

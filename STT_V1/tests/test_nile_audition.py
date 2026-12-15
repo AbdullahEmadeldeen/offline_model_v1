@@ -15,7 +15,7 @@ class NileAuditionTests(unittest.TestCase):
         self.assertEqual(len(rows), 20)
         self.assertEqual(len({r['prompt_id'] for r in rows}), 20)
         categories = {r['category'] for r in rows}
-        self.assertTrue({'negation', 'number', 'incomplete', 'question', 'self_correction'} <= categories)
+        self.assertTrue({'negation', 'set_numeric', 'status_question', 'self_correction', 'routine', 'care'} <= categories)
 
     def test_reference_validation(self):
         with self.assertRaises(ValueError):
