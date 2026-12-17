@@ -1,0 +1,15 @@
+﻿prompt_id,category,prompt_text,tts_text,transcript,split,review_status,subset,template,device,action,room,setting,scope,estimated_seconds,split_group,tts_allowed,unseen_template
+v2_c990d4ccbe0e746f,care,كويس,كُوَيِّس,كويس,fixed,pending_review,fixed,fixed_care,,,,,transcript_only,0.77,g_c3eb1e325188a6d0,false,false
+v2_373a0d8adc6dd78e,routine,انا داخل اذاكر,اَنَا دَاخِل اَذَاكِر,انا داخل اذاكر,fixed,pending_review,fixed,fixed_routine,,,,,transcript_only,1.85,g_9a23609b7705e106,false,false
+v2_b401a61a42e013c6,routine,صباح الخير,صَبَاح الخِير,صباح الخير,fixed,pending_review,fixed,fixed_routine,,,,,transcript_only,1.42,g_aced969cba54211a,false,false
+v2_67bb4f97fcc3f92b,routine,انا داخل اشتغل,اَنَا دَاخِل اَشْتَغَل,انا داخل اشتغل,fixed,pending_review,fixed,fixed_routine,,,,,transcript_only,1.85,g_6c9d620313588e01,false,false
+v2_99dd06e75a94c86f,routine,انا داخل نام,اَنَا دَاخِل نَام,انا داخل نام,fixed,pending_review,fixed,fixed_routine,,,,,transcript_only,1.61,g_0884999e55345b3a,false,false
+v2_c8834f942a848914,routine,مساء الخير,مَسَاء الخِير,مساء الخير,fixed,pending_review,fixed,fixed_routine,,,,,transcript_only,1.42,g_cfbcd7a0c186c81f,false,false
+v2_2d1b5eaab76bec06,care,تمام اخدت الدوا,تَمَام اَخَدْت الدَّوَا,تمام اخدت الدوا,fixed,pending_review,fixed,fixed_care,,,,,transcript_only,1.96,g_bf3a4f197ece231f,false,false
+v2_715f81dae77b73aa,routine,انا صحيت,اَنَا صِحِيت,انا صحيت,fixed,pending_review,fixed,fixed_routine,,,,,transcript_only,1.19,g_c12f8b80c56b8ff7,false,false
+v2_eed23c41f63cfee6,care,اخدت الدوا,اَخَدْت الدَّوَا,اخدت الدوا,fixed,pending_review,fixed,fixed_care,,,,,transcript_only,1.42,g_c8089dc722762c08,false,false
+v2_65d25b44502393bc,care,تمام,تَمَام,تمام,fixed,pending_review,fixed,fixed_care,,,,,transcript_only,0.77,g_98efbd5171031a69,false,false
+v2_dc38e818e9801a0a,routine,انا نازل,اَنَا نَازِل,انا نازل,fixed,pending_review,fixed,fixed_routine,,,,,transcript_only,1.19,g_0bdc82742be0d9f6,false,false
+v2_b991acf60aef3875,care,انا تمام,اَنَا تَمَام,انا تمام,fixed,pending_review,fixed,fixed_care,,,,,transcript_only,1.19,g_66d036a7de655ce2,false,false
+v2_491a2890dec4769b,routine,انا رجعت,اَنَا رِجِعْت,انا رجعت,fixed,pending_review,fixed,fixed_routine,,,,,transcript_only,1.19,g_e0d34504bb5583a5,false,false
+v2_36e5209cc7a9af46,routine,انا خارج,اَنَا خَارِج,انا خارج,fixed,pending_review,fixed,fixed_routine,,,,,transcript_only,1.19,g_223b3c4bd16f90fb,false,false

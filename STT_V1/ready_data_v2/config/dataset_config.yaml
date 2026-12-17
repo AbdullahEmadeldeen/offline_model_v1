@@ -1,0 +1,11 @@
+{
+  "seed": 42,
+  "counts": {"home": 2300, "numbers": 300, "short": 200, "everyday": 186},
+  "ratios": {"train": 0.80, "validation": 0.10, "test": 0.10},
+  "home_weights": {"LIGHT": 800, "FAN": 520, "AC": 480, "TV": 460, "BELL": 40},
+  "duration": {"max_seconds": 5, "review_seconds": 4, "letters_per_second": 8.6, "word_gap_seconds": 0.075, "margin_seconds": 0.3},
+  "template_warning_fraction": 0.09,
+  "audio": {"sample_rate_hz": 16000, "channels": 1, "pcm_bits": 16},
+  "routine": ["صباح الخير","مساء الخير","انا نازل","انا خارج","انا رجعت","انا صحيت","انا داخل نام","انا داخل اذاكر","انا داخل اشتغل"],
+  "care": ["تمام","انا تمام","كويس","اخدت الدوا","تمام اخدت الدوا"]
+}

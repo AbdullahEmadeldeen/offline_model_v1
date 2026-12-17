@@ -1,8 +1,8 @@
 # NAMAA Egyptian TTS on Google Colab
 
-Standalone Colab-ready copy of `STT_V1/NAMMA_test`, using the full 3,491-prompt
-snapshot from `STT_V1/data/generated/prompts_draft.jsonl` (with Egyptian Arabic
-تشكيل on `prompt_text` and multi-voice auto-switching).
+Standalone Colab-ready copy of `STT_V1/NAMMA_test`, using the 2,388-prompt training
+snapshot from `STT_V1/ready_data_v2/data/train.csv` (with Egyptian Arabic
+تشكيل on `tts_text` and multi-voice auto-switching).
 No sampling, shortening, text rewriting or training is performed.
 
 ## How to run on Google Colab

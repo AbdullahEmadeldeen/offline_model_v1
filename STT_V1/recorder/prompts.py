@@ -38,26 +38,13 @@ class PromptItem:
 
 
 def default_prompts_path() -> Path:
-    """Prefer synced repo generated prompts when present; fall back to bundled prompts.csv."""
-    here = Path(__file__).resolve().parent
-    for candidate in (
-        here.parent / "data" / "generated" / "prompts_draft.csv",
-        here.parent / "STT_V1" / "data" / "generated" / "prompts_draft.csv",
-    ):
-        if candidate.exists():
-            return candidate
-    return here / "prompts.csv"
+    """Use the bundled prompts.csv in the recorder folder."""
+    return Path(__file__).resolve().parent / "prompts.csv"
 
 
 def default_vad_prompts_path() -> Path:
-    here = Path(__file__).resolve().parent
-    for candidate in (
-        here.parent / "data" / "generated" / "vad_non_speech.csv",
-        here.parent / "STT_V1" / "data" / "generated" / "vad_non_speech.csv",
-    ):
-        if candidate.exists():
-            return candidate
-    return here / "vad_non_speech.csv"
+    """Use the bundled vad_non_speech.csv in the recorder folder."""
+    return Path(__file__).resolve().parent / "vad_non_speech.csv"
 
 
 def _parse_bool(val: str | None) -> bool:
@@ -96,11 +83,11 @@ def load_prompts(
                         collection_bucket=bucket,
                         tts_text=(row.get("tts_text") or text).strip(),
                         transcript=(row.get("transcript") or ("" if is_ns else text)).strip(),
-                        proposed_split=(row.get("proposed_split") or "train").strip(),
+                        proposed_split=(row.get("proposed_split") or row.get("split") or "train").strip(),
                         acoustic_tags=(row.get("acoustic_tags") or "").strip(),
                         is_non_speech=is_ns,
                         vad_label=(row.get("vad_label") or "").strip(),
-                        duration_hint_sec=(row.get("duration_hint_sec") or "").strip(),
+                        duration_hint_sec=(row.get("duration_hint_sec") or row.get("estimated_seconds") or "").strip(),
                     )
                 )
 

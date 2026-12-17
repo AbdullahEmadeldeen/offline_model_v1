@@ -1,6 +1,6 @@
 # NAMAA Egyptian TTS test on Windows 11
 
-Full snapshot: 3,491 prompts from STT_V1/data/generated/prompts_draft.jsonl.
+Training snapshot: 2,388 prompts from STT_V1/ready_data_v2/data/train.csv.
 No sampling, shortening, text rewriting or training is performed.
 This folder can be copied independently to your laptop.
 
@@ -16,7 +16,7 @@ py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe run.py
 ```
 
-Edit MAX_PROMPTS at the top of run.py: None selects all 3491; an integer
+Edit MAX_PROMPTS at the top of run.py: None selects all 2388; an integer
 selects that many. START_INDEX allows an offset. The notebook is an optional
 alternative; select the same virtual environment as its kernel.
 Use --preview to check selection without importing torch or downloading weights.
